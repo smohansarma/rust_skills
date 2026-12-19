@@ -1,0 +1,149 @@
+{
+  "artifact_language": "English",
+  "build_id": "v2s-53e9381bf98bd83f8df8",
+  "curriculum": {
+    "selected_kind": "thematic",
+    "selected_path_id": "thematic-capability-layers"
+  },
+  "edition_lineage": null,
+  "generator": {
+    "name": "video-to-skill",
+    "renderer_contract_version": 3,
+    "version": "0.1.0"
+  },
+  "managed_files": {
+    "SKILL.md": {
+      "sha256": "e8362439e31b904e6b4360fb2796b718e3640e5e9fae1875072d289dd3f98164"
+    },
+    "assets/graceful-shutdown-cancellation-token.png": {
+      "sha256": "a524a1b9e0aef7393601e5e15169485fc42d25aa5f58321b09fc27fdfddb65a6"
+    },
+    "assets/refcell-borrow-guards.png": {
+      "sha256": "8746ea7457fbde5ef0b233c40dfe7eb7cd99ea17686c0037eaa2731bd38264e9"
+    },
+    "assets/threads-vs-async-waiting.png": {
+      "sha256": "f00c873ad0a89887ed3170e52e8b5fcc3b85eabee11e988facd6a67d2dec7c33"
+    },
+    "assets/weak-pointer-upgrade.png": {
+      "sha256": "e29445502eab42c29996fa991bc8d97268ae837fbe9739efe3bc6815e3ee1a68"
+    },
+    "chapters/01-single-threaded-smart-pointers.md": {
+      "artifact_id": "ch01-single-threaded-smart-pointers",
+      "sha256": "f58907ae7de8950440bdc3e003b9d6ad4618cd254e18aabad56a7e9de65272e1"
+    },
+    "chapters/02-threads-send-sync-and-channels.md": {
+      "artifact_id": "ch02-threads-send-sync-and-channels",
+      "sha256": "ea1485c397f22d38134172524350329c38c8919b8dc771cce298c44612656a3b"
+    },
+    "chapters/03-shared-state-atomics-and-deadlocks.md": {
+      "artifact_id": "ch03-shared-state-atomics-and-deadlocks",
+      "sha256": "6ed3801cf98bcc6635c52dc6e30f74d371835e60d5ddbb8f13183f78d54a5948"
+    },
+    "chapters/04-sync-tcp-server-parcels.md": {
+      "artifact_id": "ch04-sync-tcp-server-parcels",
+      "sha256": "cc25fa265b380efc5cff0f9d342882906afb0a62c9b1f683524b706c6b7b58ec"
+    },
+    "chapters/05-async-waiting-model-and-syntax.md": {
+      "artifact_id": "ch05-async-waiting-model-and-syntax",
+      "sha256": "e979da27d7cb9837b40d860dd90334e614d003a9770fb9a94da2b6f1efa59d0c"
+    },
+    "chapters/06-future-internals-and-executors.md": {
+      "artifact_id": "ch06-future-internals-and-executors",
+      "sha256": "7c8213f51eb86cea1cb1f0151c6a029aaf38ffd4be28142e258a70b6eba7dbad"
+    },
+    "chapters/07-tokio-runtime-tasks-and-join.md": {
+      "artifact_id": "ch07-tokio-runtime-tasks-and-join",
+      "sha256": "7ec3ecb6a21ea156cafdd57f5db6fdf9b2ef111983951eb6002e9ef8fa649a3d"
+    },
+    "chapters/08-async-pitfalls-blocking-and-locks.md": {
+      "artifact_id": "ch08-async-pitfalls-blocking-and-locks",
+      "sha256": "184d16fba165f6ac269f6aa9721a9a09ac7d7ddf9eb815b928d05f5b14ddffc0"
+    },
+    "chapters/09-future-cancellation-joinset-and-pin.md": {
+      "artifact_id": "ch09-future-cancellation-joinset-and-pin",
+      "sha256": "a42f977758298de4a92d89d0a282224b7e499496ae4f967778d525655404f5aa"
+    },
+    "chapters/10-axum-http-api-middleware-and-shutdown.md": {
+      "artifact_id": "ch10-axum-http-api-middleware-and-shutdown",
+      "sha256": "1c82a878615c7b761bbf8bce50a419c0020cc051041663e7e035d225ba332165"
+    },
+    "cheatsheet.md": {
+      "artifact_id": "cheatsheet",
+      "sha256": "dcb8b3f6b0625e2f68e87d90f674998ca92c4a4a17edf6bea9f9d9c8851cbc93"
+    },
+    "exercises/01-smart-pointers-diagnostics.md": {
+      "artifact_id": "ex01-smart-pointers-diagnostics",
+      "sha256": "52ab2dad65bd3fe52fea925ef301399a9cb7a6894452628dab0c5422a67bda34"
+    },
+    "exercises/02-threads-and-send-sync.md": {
+      "artifact_id": "ex02-threads-and-send-sync",
+      "sha256": "bda261a70d8eba1b5467a876f968275db9271ec181a3879a3e07838dd1c8f997"
+    },
+    "exercises/03-shared-state-and-concurrency.md": {
+      "artifact_id": "ex03-shared-state-and-concurrency",
+      "sha256": "43980226a274aac5fc06d0eb20be2ea0b7297a093ee5727fcc8a14623b68556b"
+    },
+    "exercises/04-async-axum-service-lab.md": {
+      "artifact_id": "ex04-async-axum-service-lab",
+      "sha256": "cdb6056c2fac21c4679c04410d8777af0b0ab578eba401d34c247be07003847d"
+    },
+    "learning-path.md": {
+      "artifact_id": "learning-path",
+      "sha256": "ccca5854449918e6cf4322c38ebb78edc2796a3f4ce5d930747d9db44c092128"
+    },
+    "patterns.md": {
+      "artifact_id": "patterns",
+      "sha256": "1f9db8e0b94a30051fa1e2bc87054635b8f26467ba7dfe207858d0188dd806be"
+    },
+    "playbooks/01-sync-tcp-scanner-intake.md": {
+      "artifact_id": "pb01-sync-tcp-scanner-intake",
+      "sha256": "19a4597510a37c81d0cf8ad1ff54081bf75fc6c7f33b90c1d24e4b259f10f0fb"
+    },
+    "playbooks/02-tokio-scanner-timeouts-and-concurrency.md": {
+      "artifact_id": "pb02-tokio-scanner-timeouts-and-concurrency",
+      "sha256": "7f4842849f012c2fdfbf05e7cd83ebf77fa93431a91034aada44b38a5e8d7269"
+    },
+    "playbooks/03-axum-service-operations-and-shutdown.md": {
+      "artifact_id": "pb03-axum-service-operations-and-shutdown",
+      "sha256": "178b0c14135de2a54c64c7119902e9b15711bc5e40297c19503d7266e7ce041b"
+    },
+    "provenance.json": {
+      "sha256": "97150f6cec5d4860e1614991ddd2c098b10dde4c6d465de064fbc0f10a07c697"
+    },
+    "reference/01-async-runtime-and-future-reference.md": {
+      "artifact_id": "ref01-async-runtime-and-future-reference",
+      "sha256": "87692d8e81b28ea1e7d44a4c6b8979b69ce84597fa19d6831a24d6617f49c390"
+    },
+    "reference/02-smart-pointers-sync-and-diagnostics.md": {
+      "artifact_id": "ref02-smart-pointers-sync-and-diagnostics",
+      "sha256": "5b60f68e1a9011d545560e2617aa12fed2b5fda07d11417dc750fcfa20b5a847"
+    },
+    "solutions/01-smart-pointers-diagnostics.md": {
+      "artifact_id": "sol01-smart-pointers-diagnostics",
+      "sha256": "15eeb21ad54aba64f023fe02b09f32a0b90be7a42f96018c6f9709be669283cf"
+    },
+    "solutions/02-threads-and-send-sync.md": {
+      "artifact_id": "sol02-threads-and-send-sync",
+      "sha256": "e7ed99f1053b39ae84a45de4f5b5094b2339eb9956ec4eda07a2decdc22026e0"
+    },
+    "solutions/03-shared-state-and-concurrency.md": {
+      "artifact_id": "sol03-shared-state-and-concurrency",
+      "sha256": "6cbb784d7bb57fa34c17acb7eb780ae39005584ec3dd0ee633762bc47b815d55"
+    },
+    "solutions/04-async-axum-service-lab.md": {
+      "artifact_id": "sol04-async-axum-service-lab",
+      "sha256": "7d769a4cfcf11d0a64578626d37a593c81b139b61fed3602b854cbad1bbb5afa"
+    },
+    "source-map.md": {
+      "sha256": "36813de019c4b29b2d6412c40862c73a29b9b78748b9baafb15f12c908e02784"
+    },
+    "sources.md": {
+      "sha256": "a8a490757d7ff2acd2116f006e602834afd194c73fee68dcdf4eb87cda9b18be"
+    }
+  },
+  "parent_build_id": null,
+  "schema_version": 2,
+  "semantic_map_digest": "66ac41315a441244aeb6977e",
+  "source_snapshot_digest": "4cb4b12292e0e35b4643a63d",
+  "workspace_snapshot_digest": "74ec76a5c95128a97914a266"
+}

@@ -1,0 +1,116 @@
+{
+  "artifact_language": "English",
+  "build_id": "v2s-e71bb42a25d48e2d2bcb",
+  "curriculum": {
+    "selected_kind": "thematic",
+    "selected_path_id": "thematic-memory-to-utf8-strings"
+  },
+  "edition_lineage": null,
+  "generator": {
+    "name": "video-to-skill",
+    "renderer_contract_version": 3,
+    "version": "0.1.0"
+  },
+  "managed_files": {
+    "SKILL.md": {
+      "sha256": "6e0d9fc36face4faf23447a3c06c5fe3dc086df735d0c97be9714e622273f6f9"
+    },
+    "assets/string-stack-heap-layout.png": {
+      "sha256": "8dc1f76c9aec166c4d71de319d3c2283fc8e0c9bcfe861361f0520ec37468ce0"
+    },
+    "assets/string-vs-str-memory-diagram.png": {
+      "sha256": "20dd5804ce4b4780585b5721a436a1546698a86acfc60dd3c5190256257c962d"
+    },
+    "assets/three-ownership-rules.png": {
+      "sha256": "c2b0c060df7a1d95801160458158d3e0673894f50612c32e795a4eedcc817195"
+    },
+    "assets/utf8-zurich-bytes-vs-chars.png": {
+      "sha256": "3af3ccc7ecba03943fbcfecb0207b597d46fad37c6775fc15fe666732179edd1"
+    },
+    "assets/vec-reallocation-e0502-and-fixes.png": {
+      "sha256": "5e6d7615c301bf629a86c7853c151cc457e0b0279871ac3607d6bd9649b28ea8"
+    },
+    "chapters/01-stack-and-heap.md": {
+      "artifact_id": "ch01-stack-heap",
+      "sha256": "a7560ba3ca231dc6c16d00fa92aed02fe67bbab093bc9b88856333facdbcb00c"
+    },
+    "chapters/02-ownership-and-scopes.md": {
+      "artifact_id": "ch02-ownership-scopes",
+      "sha256": "fc91985b50a032d4407ad84c2aac1833a5dc158915f985c4cac7d8cb1646302d"
+    },
+    "chapters/03-raii-and-deterministic-drop.md": {
+      "artifact_id": "ch03-raii-drop",
+      "sha256": "95c2526639b780d68fcf99737e4444b1971f4cc5713f9ff9efb0505cb419ff1b"
+    },
+    "chapters/04-moves-and-e0382.md": {
+      "artifact_id": "ch04-moves-e0382",
+      "sha256": "9742b39e509d8eb22cf234a16e08577348776298c219d2101213cefa8e77a650"
+    },
+    "chapters/05-copy-vs-clone.md": {
+      "artifact_id": "ch05-copy-clone",
+      "sha256": "543ef018ce4a4e23c4eb37bd6976e5f8c0520e68022653e2428d22cd14f042fa"
+    },
+    "chapters/06-shared-borrowing.md": {
+      "artifact_id": "ch06-shared-borrowing",
+      "sha256": "2f7ac231bd4a7ed65c9fe6ae171327290cb66fe407366fb3d4c7af047474d761"
+    },
+    "chapters/07-mutable-borrowing-and-nll.md": {
+      "artifact_id": "ch07-mutable-borrowing",
+      "sha256": "c689ffd9c5047562af752df49d1e7d74397de7b65778996d9bb1db42ef764fc3"
+    },
+    "chapters/08-string-vs-str-and-slices.md": {
+      "artifact_id": "ch08-string-vs-str",
+      "sha256": "19c7820d32911f53a9e34df062001a18ca6a0a7517dc2a0a17c8d7ed85bc533e"
+    },
+    "chapters/09-utf8-and-string-methods.md": {
+      "artifact_id": "ch09-utf8-methods",
+      "sha256": "536115d1572a2a9753b9439fac9a0cd3441dafc36316ab0a5c9567ebf80ea303"
+    },
+    "exercises/ownership-borrowing-and-strings.md": {
+      "artifact_id": "ex-ownership-strings",
+      "sha256": "db65ebb9f2dcefb79348f86770ff182e429c57b9e83ad650ca1706f7fb0b6539"
+    },
+    "learning-path.md": {
+      "artifact_id": "learning-path",
+      "sha256": "4e86d42477ca4e9a0dd65e37250c7f08f079d308f2be8eee3a6fae02a781160c"
+    },
+    "playbooks/borrow-checker-recovery.md": {
+      "artifact_id": "pb-borrow-checker-errors",
+      "sha256": "9e2241a284488404746ba690207a42ff107ce40084b0d4be627b1f901ff63cd0"
+    },
+    "playbooks/early-drop-and-cleanup.md": {
+      "artifact_id": "pb-early-drop",
+      "sha256": "22b0150beb456cddca0b056ac304afa1cd4a376a2fb8e6c5947399172bc401e0"
+    },
+    "playbooks/string-and-utf8-playbook.md": {
+      "artifact_id": "pb-string-utf8-apis",
+      "sha256": "5547b8e13b3ad3db4ff5687e9b51be4cf6cdbfa76b3c48ac6bee55677e1c49f1"
+    },
+    "provenance.json": {
+      "sha256": "d59388ac26f1e02120f8a1112d6aee3c04358474dadb2d0a39818b829cb27255"
+    },
+    "reference/drop-trait-and-safety-boundaries.md": {
+      "artifact_id": "ref-drop-boundaries",
+      "sha256": "f212ce8133aeb09f0903293340b0d22eb1a0fa7d9143f0740f9eab74a7d76f32"
+    },
+    "reference/ownership-and-string-decision-rules.md": {
+      "artifact_id": "ref-decision-rules",
+      "sha256": "cefbbc60878b4ab604663643d1721164a74812f4f4b20293e0dd364249c6a4ed"
+    },
+    "solutions/ownership-borrowing-and-strings.md": {
+      "artifact_id": "sol-ownership-strings",
+      "sha256": "9412408c261f1e6e39732b217edd890abc717a7e81a65169f47c1ac3bb90be30"
+    },
+    "source-map.md": {
+      "sha256": "df2bb6e926198e647afedb45dc887ca660da3cd629ac044c3caed37999a6da6a"
+    },
+    "sources.md": {
+      "sha256": "fc425a3d3183a2f4beb4b1c541fbc9a4ba73be6d1e711cf0b808cd9fe492afbf"
+    }
+  },
+  "parent_build_id": null,
+  "schema_version": 2,
+  "semantic_map_digest": "f958a63a9618684660ed2ed3",
+  "source_snapshot_digest": "4cb4b12292e0e35b4643a63d",
+  "workspace_snapshot_digest": "74ec76a5c95128a97914a266"
+}

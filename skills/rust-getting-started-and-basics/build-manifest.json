@@ -1,0 +1,149 @@
+{
+  "artifact_language": "English",
+  "build_id": "v2s-176bbcfbeeca13822549",
+  "curriculum": {
+    "selected_kind": "thematic",
+    "selected_path_id": "thematic-toolchain-to-cli"
+  },
+  "edition_lineage": null,
+  "generator": {
+    "name": "video-to-skill",
+    "renderer_contract_version": 3,
+    "version": "0.1.0"
+  },
+  "managed_files": {
+    "SKILL.md": {
+      "sha256": "c0db6105f2f27c744bb508f53428805aa35c17d0ecb06c9678d3a38dd10d8282"
+    },
+    "assets/cxb-parcels-progression.png": {
+      "sha256": "2e872ecb3c53fb7acc5241d93483ceaffd6d75f7a3dd8c769370bdb21228d3cc"
+    },
+    "assets/use-after-free-c-diagram.png": {
+      "sha256": "b8394f2f13a89f4617034ce0220910569fd84f382e8c349de8bdde0406afe90b"
+    },
+    "assets/vis-07-cargo-check-pipeline.png": {
+      "sha256": "4869ec1d02f4ebcbd7a0c91ee9fd2b66ed70d6ff9068383a90293075fa0ed504"
+    },
+    "assets/vis-08-match-price-bands-range.png": {
+      "sha256": "a7dceb279ea3cf5bc0fc44fed45aa0dd0482237d2fc1c06dbe14f1dd14e28858"
+    },
+    "chapters/01-rust-promise-and-domains.md": {
+      "artifact_id": "ch01-rust-promise-and-domains",
+      "sha256": "e5b848b649d322eb1bccc6e3f6805f3c3934a682a50eca53ebaa34668167f8d5"
+    },
+    "chapters/02-memory-management-models.md": {
+      "artifact_id": "ch02-memory-management-models",
+      "sha256": "b4f15a505c79202c439306b317f5e67e9cc1b8f6567d062628250060627c88d2"
+    },
+    "chapters/03-first-program-and-println.md": {
+      "artifact_id": "ch03-first-program-and-println",
+      "sha256": "5cb85c8b64414ecd7107e0c77a5c6deab77e338acc90933f5beab838e64f4a30"
+    },
+    "chapters/04-compilation-and-panics.md": {
+      "artifact_id": "ch04-compilation-and-panics",
+      "sha256": "fa7c2530f91bbc3cb1515e682a39f420dfc2f30d8e892f2891a1d1642235b639"
+    },
+    "chapters/05-terminal-and-shell-basics.md": {
+      "artifact_id": "ch05-terminal-and-shell-basics",
+      "sha256": "850e607402073c6fad6e0be0daf9833efd4f71f20cb12c8da33da5e2318c6891"
+    },
+    "chapters/06-editors-rust-analyzer-and-playground.md": {
+      "artifact_id": "ch06-editors-rust-analyzer-playground",
+      "sha256": "5dc81c756bbb491e22af52e1307ca84100d982bffc3e71de5ab1fab1f66c2223"
+    },
+    "chapters/07-variables-types-and-money-cents.md": {
+      "artifact_id": "ch07-variables-types-money-cents",
+      "sha256": "d3708643fbdfc373013fef85ce9a7ccdac8409229ff71db5f9a9573b244343d3"
+    },
+    "chapters/08-integer-overflow-and-conversions.md": {
+      "artifact_id": "ch08-integer-overflow-conversions",
+      "sha256": "d8aac2bec11df0c3ccf31d6b056f5271956c086d486816892c4f32c243fbc17e"
+    },
+    "chapters/09-control-flow-functions-and-formatting.md": {
+      "artifact_id": "ch09-control-flow-functions-formatting",
+      "sha256": "36bc4b01728e2e3a40a301cb2949cb3cdfda1a9951efd8830404667102610ad8"
+    },
+    "chapters/10-macros-vs-functions.md": {
+      "artifact_id": "ch10-macros-vs-functions",
+      "sha256": "f100c27e471008fddc713157bee9df35b3d85ae8e6dbf8bbb6d648160089698f"
+    },
+    "chapters/11-terminal-io-and-input-validation.md": {
+      "artifact_id": "ch11-terminal-io-input-validation",
+      "sha256": "853f83980a4e81741e8ff79136c6e409b57999a1fe14710aeb5cbf45b2713160"
+    },
+    "cheatsheet.md": {
+      "artifact_id": "cheatsheet-module1-synthesis",
+      "sha256": "0f1e0ca3c305776938f265d20e0d55724319a626cfe6fcb27728c5698db0e7a6"
+    },
+    "exercises/module1-2-practice-drills.md": {
+      "artifact_id": "practice-module1-2-drills",
+      "sha256": "e25593875995d6fa866d8efd9c628c6427ebadc1ca205d6ca62d8f47c20ef24f"
+    },
+    "learning-path.md": {
+      "artifact_id": "learning-path-roadmap",
+      "sha256": "60eff97b41fb3003d81d3fc69080b5a9f9f1229732e09c114fb7aade6eae160a"
+    },
+    "patterns.md": {
+      "artifact_id": "patterns-cents-div-mod",
+      "sha256": "f38f4c167c07d30907c8c9cad60c8ea8b180a7dce917b286258add23aaefde3a"
+    },
+    "playbooks/cargo-project-workflow.md": {
+      "artifact_id": "pb-cargo-project-workflow",
+      "sha256": "5ac8cd03f55c4cf2b3ee3d99d78452d7fd53ebc10bc278afc566b20d5e1e4837"
+    },
+    "playbooks/directory-navigation-basics.md": {
+      "artifact_id": "pb-directory-navigation-basics",
+      "sha256": "68a96fcba70e11d23fa67ac3705d1d2eb9ecf0da5d963fb75be6a60327686c8b"
+    },
+    "playbooks/install-rustup-and-verify.md": {
+      "artifact_id": "pb-install-rustup-and-verify",
+      "sha256": "7b05db26a0cefecfd26f4ae5a9f2ccbfe8933a52f525a463a562c794a969bc2a"
+    },
+    "playbooks/manual-rustc-and-path-recovery.md": {
+      "artifact_id": "pb-manual-rustc-and-path-recovery",
+      "sha256": "f71d91c39bbd8ed6331ada60fd45f04872cd7673ed64ad04b4c5e9798df6f9ae"
+    },
+    "playbooks/reading-compiler-diagnostics.md": {
+      "artifact_id": "pb-reading-compiler-diagnostics",
+      "sha256": "ceb0e1137607e523dbb00106b4b815e63941adff686aa5f4b4140a389afb9b4f"
+    },
+    "playbooks/terminal-project-root-workflow.md": {
+      "artifact_id": "pb-terminal-project-root-workflow",
+      "sha256": "9332a2e6451555792b3b98fec91842972f59b247719415154feaadc9c4664584"
+    },
+    "provenance.json": {
+      "sha256": "3703b0cb0bba980de186bfbe101fb92fc4690f753bbea2be85b41969e302288e"
+    },
+    "reference/comments-and-doc-comments.md": {
+      "artifact_id": "ref-comments-and-doc-comments",
+      "sha256": "3ac96ae572d56e2125263a1c96aad66d8cbc0e0baf5895daf72391d16ed46cd0"
+    },
+    "reference/release-channels-toolchains-and-editions.md": {
+      "artifact_id": "ref-release-channels-toolchains-editions",
+      "sha256": "515cb5e844b2fae4a839f307d2b0061f9343c9f78c4f86ff424ff994a4b1a664"
+    },
+    "reference/rust-origins-and-ecosystem.md": {
+      "artifact_id": "ref-rust-origins-and-ecosystem",
+      "sha256": "1efcc3e134d84c01bdafae00c158605d03ecfcfa2233805806be949030a8c0b5"
+    },
+    "reference/when-to-use-rust.md": {
+      "artifact_id": "ref-when-to-use-rust",
+      "sha256": "e21b611fdeafe9954f8a22666f8dfd06f53c4a5a0734e8b4eb5c34c716ee5c24"
+    },
+    "solutions/module1-2-solutions-and-rubric.md": {
+      "artifact_id": "solutions-module1-2-rubric",
+      "sha256": "ce714f4a3c3e4820c8f8de8a5da4c8b4e178650dd18b48dd8b5e687a37d9676f"
+    },
+    "source-map.md": {
+      "sha256": "5f3541c1a0c7d354e75951a77b0a39f9e9b961f9ea8f9af972522e6f91f871d6"
+    },
+    "sources.md": {
+      "sha256": "65d05d635920cb191e83f9fe971be7bd3591f70de0a4348bcd06a21d7c50b6d0"
+    }
+  },
+  "parent_build_id": null,
+  "schema_version": 2,
+  "semantic_map_digest": "e49f6f6d38e8e44be9a33af4",
+  "source_snapshot_digest": "4cb4b12292e0e35b4643a63d",
+  "workspace_snapshot_digest": "74ec76a5c95128a97914a266"
+}

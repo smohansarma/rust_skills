@@ -1,0 +1,147 @@
+{
+  "artifact_language": "English",
+  "build_id": "v2s-5374c08469d2a6d14bd9",
+  "curriculum": {
+    "selected_kind": "thematic",
+    "selected_path_id": "thematic-type-safety-pipeline"
+  },
+  "edition_lineage": null,
+  "generator": {
+    "name": "video-to-skill",
+    "renderer_contract_version": 3,
+    "version": "0.1.0"
+  },
+  "managed_files": {
+    "SKILL.md": {
+      "sha256": "667a22e06a88c6adbf3ca54d9eaec89de884928fb37306d1788953e3c14267ff"
+    },
+    "apply/collections-and-pipelines.md": {
+      "artifact_id": "apply-collections-pipelines",
+      "sha256": "e86b8eb01cadd966aaa927b42301dfe46e1195c18ab93e8802a3f23458e80685"
+    },
+    "apply/depot-domain-models.md": {
+      "artifact_id": "apply-depot-domain-models",
+      "sha256": "e308221370ed408d0add976ad6ed01240b9a49d10413ff0609b51c07291619cb"
+    },
+    "apply/error-boundaries.md": {
+      "artifact_id": "apply-error-boundaries",
+      "sha256": "53e387f99b42da32703ecbb56d4273c2d091e0d72054a23219991481561a64ac"
+    },
+    "assets/closure-three-capture-kinds.png": {
+      "sha256": "e1001bbdc410d059ad34bb7dff53372fef189c01e0d7e591c3ecf9ea80680cae"
+    },
+    "assets/enum-memory-layout-discriminant.png": {
+      "sha256": "543699ac4ba87da6a046063ab694b0d79579e21be97f1adea2b56830249565c2"
+    },
+    "assets/iterator-pull-diagram.png": {
+      "sha256": "9124e3cc79133de3b747c2b984240753416b03aa861882d572d2a17c19f18ff3"
+    },
+    "assets/l25-option-ref-memory-layout.png": {
+      "sha256": "410ce8e3d0340ac460a22bf547720f1c2968bab39536b2e95a06870cdfe13489"
+    },
+    "assets/match-vs-question-mark-flow.png": {
+      "sha256": "8e002bc82b799d0a9264b2e7db0afc567e8822ac4e13806dd91d1f54b1a3bfa6"
+    },
+    "assets/thiserror-vs-anyhow-split.png": {
+      "sha256": "95ae0fad7577b2a69bf0eacb75b1e36a3e6d4dcaec54280a91fe354e98053536"
+    },
+    "cheatsheet.md": {
+      "artifact_id": "cheatsheet",
+      "sha256": "648c32ee9da8c40c1f8d419520e44ab405676e66c61bdc5d98a0dfb8ce2843a3"
+    },
+    "glossary.md": {
+      "artifact_id": "glossary",
+      "sha256": "9c760cb362fdf57adb8d870ce0b5777b1cec5822c3c3e4916fba6e2a7b28ab2f"
+    },
+    "learn/closures-and-capture-modes.md": {
+      "artifact_id": "learn-closures",
+      "sha256": "0c994284d16713c0ec3402ff70a92573a2399cb5160ed11b02e1423024dd333e"
+    },
+    "learn/collections-vec-maps-and-queues.md": {
+      "artifact_id": "learn-collections",
+      "sha256": "9b9ab7cc20aa096fa7b1082ecd850e18a34049336e3d5936c83f108973c14f72"
+    },
+    "learn/error-propagation-and-custom-errors.md": {
+      "artifact_id": "learn-error-propagation",
+      "sha256": "56a011bcb8b4afd8c6833cebf8d8e372831e20eba388555e210b0cd88016b76b"
+    },
+    "learn/iterators-and-pipelines.md": {
+      "artifact_id": "learn-iterators",
+      "sha256": "4680a9748947ba095728601c28961c41210867424f1bcd067e852b9c37f27867"
+    },
+    "learn/module4-type-safety-recap.md": {
+      "artifact_id": "learn-module4-recap",
+      "sha256": "5151398b6fe49564477f3ab6d3947a26037c1bb6739f3b0817503948051fca72"
+    },
+    "learn/module6-collections-recap.md": {
+      "artifact_id": "learn-collections-recap",
+      "sha256": "049eee3918c0c266269d8468867cf45d8c21b96d114a8222683ffdb5ba374032"
+    },
+    "learn/newtypes-and-boundary-validation.md": {
+      "artifact_id": "learn-newtypes-boundary",
+      "sha256": "1d227cc8fee5467a4b50d7b9864ccf9082bd4c98fe9293c523234944cd0585a1"
+    },
+    "learn/option-and-result-fundamentals.md": {
+      "artifact_id": "learn-option-result",
+      "sha256": "c8eb7e7a72567abb552009c17c810e40028a8a91b9b813f5acb6fbd04bbb59de"
+    },
+    "learn/pattern-matching-control-flow.md": {
+      "artifact_id": "learn-pattern-matching",
+      "sha256": "26b1601ea668deffd401c0a3d0b6d92eaa663e4009e06e2f784945d17c2d3596"
+    },
+    "learn/state-machine-transitions.md": {
+      "artifact_id": "learn-state-machine",
+      "sha256": "82cc0a5b71d387e3801451bd1c43c4d0c74d486444da3553b4721cd5e936d0b2"
+    },
+    "learn/structs-and-enums.md": {
+      "artifact_id": "learn-structs-enums",
+      "sha256": "fc076c1510085230cadd9d7e61d9c3319e08f9ee49e73b758944891bf0d2fbc5"
+    },
+    "learning-path.md": {
+      "artifact_id": "learning-path",
+      "sha256": "0cf990c877b0dce5f967d7e93bb34844e356ee953205f488155779eb063867c2"
+    },
+    "patterns.md": {
+      "artifact_id": "patterns",
+      "sha256": "daad33707eddd707ed3e1c781be263ab789efeb69efc9b35aa2e9e7c4aaef635"
+    },
+    "practice/collections-sorting-drills-solutions.md": {
+      "artifact_id": "practice-collections-sorting-drills-solutions",
+      "sha256": "e31db89af41a4bba4452c3e24674c17d6e3d5a0533fede1f2c75dd983fd3b324"
+    },
+    "practice/collections-sorting-drills.md": {
+      "artifact_id": "practice-collections-sorting-drills",
+      "sha256": "0c8b587abd6ce82b2e2071204f39d8358331626fc4f9a2ac11a07b538c4792b7"
+    },
+    "practice/errors-and-iterators-drills-solutions.md": {
+      "artifact_id": "practice-errors-and-iterators-drills-solutions",
+      "sha256": "e4515f8880163ef5171dc3ffabd4311000bcf353dfd2b02f80090c3697c44181"
+    },
+    "practice/errors-and-iterators-drills.md": {
+      "artifact_id": "practice-errors-and-iterators-drills",
+      "sha256": "af5f725ca04e026af261cc71028e24273a34bff35144589f324b8d1070db85c5"
+    },
+    "practice/type-modeling-drills-solutions.md": {
+      "artifact_id": "practice-type-modeling-drills-solutions",
+      "sha256": "111fe24cc4cfc2b6e31d03ac8e6e907c56a0d3ca2033c7317e3d0366ee4579d8"
+    },
+    "practice/type-modeling-drills.md": {
+      "artifact_id": "practice-type-modeling-drills",
+      "sha256": "3c0b0416fa78c6d91f8ae76c681ee948b694075181bff711c6843dbd3a332317"
+    },
+    "provenance.json": {
+      "sha256": "06ff56bdd4f6f8712c13b0f161b14625092905bdc350f8ff06f0951324119afb"
+    },
+    "source-map.md": {
+      "sha256": "5662c3979b7d1143a558073b0ca02686ce0a21d39a41d4448d7653d9f1b3665e"
+    },
+    "sources.md": {
+      "sha256": "d06ab839597231260620bf4b37d15a7694a8b2abd4f40a38d02dcb93b55ed2fb"
+    }
+  },
+  "parent_build_id": null,
+  "schema_version": 2,
+  "semantic_map_digest": "a8d91400a74f1bb5e360a8b8",
+  "source_snapshot_digest": "4cb4b12292e0e35b4643a63d",
+  "workspace_snapshot_digest": "74ec76a5c95128a97914a266"
+}

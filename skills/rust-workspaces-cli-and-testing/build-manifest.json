@@ -1,0 +1,75 @@
+{
+  "artifact_language": "English",
+  "build_id": "v2s-742fd330f3ba20d2c17e",
+  "curriculum": {
+    "selected_kind": "thematic",
+    "selected_path_id": "thematic-workspace-persistence-cli-quality"
+  },
+  "edition_lineage": null,
+  "generator": {
+    "name": "video-to-skill",
+    "renderer_contract_version": 3,
+    "version": "0.1.0"
+  },
+  "managed_files": {
+    "SKILL.md": {
+      "sha256": "390a2aa01a70f8497cf1662dd18e9b46e2b82b94dbada702ca9970c4f907884f"
+    },
+    "assets/m9-ci-four-command-gate.png": {
+      "sha256": "958047d5d112d5b8ee2d5a69f2ceaca327dc27108dd7c59a9db85c5758e1e1c5"
+    },
+    "assets/workspace-cxb-parcels-layout.png": {
+      "sha256": "c847fc5544c8a7f53961f0e47786abf1d3bfe901a788b2130c3b94a8a7dc60e9"
+    },
+    "chapters/01-modules-and-cargo-workspaces.md": {
+      "artifact_id": "ch01-modules-and-cargo-workspaces",
+      "sha256": "72eaf4201733cdf4152c3db0b5a048defc0467fc9aa9e61be47cc6b5281344e4"
+    },
+    "chapters/02-crates-io-semver-and-supply-chain.md": {
+      "artifact_id": "ch02-crates-io-semver-and-supply-chain",
+      "sha256": "93ccc89012f06be2f0135bcdacd776d5cb35306a189a8b68f5039ab28ae2b808"
+    },
+    "chapters/03-files-and-validated-json-persistence.md": {
+      "artifact_id": "ch03-files-and-validated-json-persistence",
+      "sha256": "35d44694a8a7a55cd3a806a12130a3e1b8cf9886a571cd2db7ada1506449544a"
+    },
+    "chapters/04-clap-clis-and-process-conventions.md": {
+      "artifact_id": "ch04-clap-clis-and-process-conventions",
+      "sha256": "5a2f3f790d099ffa78b2973ec2c62e88c880e325caa625b0bdfb82e8c51318e3"
+    },
+    "chapters/05-testing-linting-docs-and-ci.md": {
+      "artifact_id": "ch05-testing-linting-docs-and-ci",
+      "sha256": "f0ba4b7afcb326a6106eb3e4667665972612b71fbee27f131d9e58be0b3ea957"
+    },
+    "exercises/workspace-persistence-cli-practice.md": {
+      "artifact_id": "ex01-workspace-persistence-cli-practice",
+      "sha256": "e905bdb6f2f2bcdd252eee039ba8f004064497874372d218c0bf23aaf0876447"
+    },
+    "playbooks/workspace-cli-ci-playbook.md": {
+      "artifact_id": "pb01-workspace-cli-ci-playbook",
+      "sha256": "ba171aa560cbb262f65f0bf48ab61c060b79d35b011d228b29b3d0b792369b79"
+    },
+    "provenance.json": {
+      "sha256": "3edc128892ee9e872e650ccd350243e1abf4cd28d50bbc1b2253292602747e64"
+    },
+    "reference/workspace-io-clap-testing-reference.md": {
+      "artifact_id": "ref01-workspace-io-clap-testing-reference",
+      "sha256": "b4329f6c39bdb8e7cbabdbe449d71f0d30b2e34cc1baaa6d374061c7665c1aa2"
+    },
+    "solutions/workspace-persistence-cli-solutions.md": {
+      "artifact_id": "sol01-workspace-persistence-cli-solutions",
+      "sha256": "47312b9a43362335c0baf1ca8f0fa10111a55405f0e8292d6d84bdb9214032c3"
+    },
+    "source-map.md": {
+      "sha256": "97792f0b1f5181effef8ce106442d55dece2ee8bff8b13e32e10da16c79f9ba7"
+    },
+    "sources.md": {
+      "sha256": "1cd631f3e21d18692be1e1e50b8d4e434b1105554cfb54ca6548a2c47df04422"
+    }
+  },
+  "parent_build_id": null,
+  "schema_version": 2,
+  "semantic_map_digest": "c52ea9f4e00eb711a44cb1fe",
+  "source_snapshot_digest": "4cb4b12292e0e35b4643a63d",
+  "workspace_snapshot_digest": "74ec76a5c95128a97914a266"
+}

@@ -1,0 +1,171 @@
+{
+  "artifact_language": "English",
+  "build_id": "v2s-91093235d27e68b08767",
+  "curriculum": {
+    "selected_kind": "thematic",
+    "selected_path_id": "thematic-type-system-pillars"
+  },
+  "edition_lineage": null,
+  "generator": {
+    "name": "video-to-skill",
+    "renderer_contract_version": 3,
+    "version": "0.1.0"
+  },
+  "managed_files": {
+    "SKILL.md": {
+      "sha256": "10e028b2d56b3d6048bf8ea00de702cfdcfdef837a00da21d55cbe224aae0763"
+    },
+    "assets/box-dyn-label-vtable.png": {
+      "sha256": "587b66793f3c0ed628064e4570bee2560a5b84e5f25c8764bbf72dbab6c2f208"
+    },
+    "assets/lifetime-elision-three-rules.png": {
+      "sha256": "a1a08250799fb209eaae277eb1e8c903ece3dd3afc288f54da015b6321ac765c"
+    },
+    "chapters/01-generic-functions-and-syntax.md": {
+      "artifact_id": "ch01-generic-functions",
+      "sha256": "42ff38f093edca582e04f8382d071f9d9834c2978861be2fc33042dd594ce724"
+    },
+    "chapters/02-generic-structs-and-aliases.md": {
+      "artifact_id": "ch02-generic-structs-aliases",
+      "sha256": "199eff2c1dc7442d98414e8d683b3aa30593482913b0516a7ed18c9b84f7645f"
+    },
+    "chapters/03-trait-bounds-and-e0277.md": {
+      "artifact_id": "ch03-trait-bounds",
+      "sha256": "3fd9abf0058f29c809154cd18b4ad0fca690c83907966dd634f43f21f920f74d"
+    },
+    "chapters/04-monomorphization-and-custom-traits.md": {
+      "artifact_id": "ch04-custom-traits",
+      "sha256": "45f4991182684e484673130aa34e43d2a4ce48f4cbf351e4d0db21e9092f28de"
+    },
+    "chapters/05-trait-bounds-impl-trait-and-orphan-rule.md": {
+      "artifact_id": "ch05-where-impl-trait-orphan",
+      "sha256": "79d5354a63efd4799dd1fd54c31afd0c9ad4b9e90138cab52fe26c79b7cb71a2"
+    },
+    "chapters/06-standard-library-traits.md": {
+      "artifact_id": "ch06-stdlib-traits",
+      "sha256": "7758a24c4d97739ad0b517ddc08d13beed1a0aa1b88c0821659becfde5f40adc"
+    },
+    "chapters/07-default-and-struct-updates.md": {
+      "artifact_id": "ch07-default-and-updates",
+      "sha256": "5c4d83b716e040b57e522b045f70dd3897bf870e6ff684eaa212de9dbb194f02"
+    },
+    "chapters/08-conversions-deref-and-cow.md": {
+      "artifact_id": "ch08-conversions-deref-cow",
+      "sha256": "28967d3e07663ccd3ad3a98848eede8f161fbd7d0ff6adf1c0567e61b72b31ee"
+    },
+    "chapters/09-static-vs-dynamic-dispatch.md": {
+      "artifact_id": "ch09-dispatch",
+      "sha256": "9b1f4c44c7ffb86b020b321bd4958f2bb9723e7d2324c763409f32fa957412db"
+    },
+    "chapters/10-lifetimes-and-elision.md": {
+      "artifact_id": "ch10-lifetimes-elision",
+      "sha256": "96c2d282b327f91ae1fc0ada7041e16f7a2b0935fade73db063da7711d449a4b"
+    },
+    "chapters/11-zero-copy-scanline-parsing.md": {
+      "artifact_id": "ch11-zero-copy-scanline",
+      "sha256": "c6aa76551262bbbc35049f6bbd9cae080b8c1294f14d62accf8ce48c9947bfaf"
+    },
+    "chapters/12-static-lifetimes-and-module8-recap.md": {
+      "artifact_id": "ch12-static-and-module8-recap",
+      "sha256": "9ca386b754fed29ba405f9ef525a8e150aab95528ba193689e7c80a8637f1637"
+    },
+    "exercises/01-generic-bounds-e0369-drill.md": {
+      "artifact_id": "ex01-generic-bounds-e0369",
+      "sha256": "f86810f9019a9f87bd16867c41e4f91ea2757ce7683ebfb5cfabc1ff0a54fc6c"
+    },
+    "exercises/02-trait-bound-e0277-drill.md": {
+      "artifact_id": "ex02-trait-bound-e0277",
+      "sha256": "73b076de48add4bc521a89252b0739ae31298980841f5e14acd0dd1351c2792e"
+    },
+    "exercises/03-lifetime-e0106-drill.md": {
+      "artifact_id": "ex03-lifetime-e0106-annotation",
+      "sha256": "3f9daee741a44b761e38e4e6679efd6d5670685a4e84996032459046789ac5fd"
+    },
+    "exercises/04-lifetime-e0597-drill.md": {
+      "artifact_id": "ex04-lifetime-e0597-borrow-check",
+      "sha256": "d30e1b8e1f549c32bbe9934ccced54c5c46f6081310ba483aead922ded35cf4f"
+    },
+    "exercises/05-static-anti-pattern-drill.md": {
+      "artifact_id": "ex05-static-anti-pattern",
+      "sha256": "989c527b3603296651b786131e52e1a85e14401b7150dfce4af9c960564d85db"
+    },
+    "playbooks/01-string-api-constructors.md": {
+      "artifact_id": "pb01-string-api-constructors",
+      "sha256": "1b4607178f149150cff7d71c3db7d4556b2a7ed9fd42af149ee5fe0a24b6e384"
+    },
+    "playbooks/02-cow-conditional-allocation.md": {
+      "artifact_id": "pb02-cow-conditional-alloc",
+      "sha256": "99483c7e5ec8ab27a8a60d2540ce36fbb847456f5c0b9edbb56d4466eefb2100"
+    },
+    "playbooks/03-heterogeneous-box-dyn-manifest.md": {
+      "artifact_id": "pb03-heterogeneous-box-dyn",
+      "sha256": "1a34c541d78f8f27b1d0d759217a0694bf974319b843dd4b2fe8a2c4599c69fc"
+    },
+    "playbooks/04-zero-copy-log-inspection.md": {
+      "artifact_id": "pb04-zero-copy-log-motivation",
+      "sha256": "21d87562c0cbcd4c8ae5ba5e0bebf5da812a346113d6f54d7a58c02200dd35c9"
+    },
+    "provenance.json": {
+      "sha256": "90c74ef975da028c74c5a79eee65812e2d4fd91a1c3dafab03b0c8a4aef54506"
+    },
+    "reference/01-stdlib-traits-and-sort-e0277.md": {
+      "artifact_id": "ref01-stdlib-overview-and-sort",
+      "sha256": "d2ce6217aa8b06ed5935816f92c0e3743735960899c98d321418674ed1b23fc1"
+    },
+    "reference/02-ordering-partialord-vs-ord.md": {
+      "artifact_id": "ref02-ordering-ord-vs-partialord",
+      "sha256": "83f3184bc1c02ffc672a49e255735960eb057aebfd0794080d60a0b147801072"
+    },
+    "reference/03-derived-ord-field-order.md": {
+      "artifact_id": "ref03-derive-ord-field-order",
+      "sha256": "e097eb7c0d75a6a3ef1495d72b1525535e2f6b437703a50df7856239358bb50d"
+    },
+    "reference/04-equality-and-hashing-rules.md": {
+      "artifact_id": "ref04-equality-and-hashing",
+      "sha256": "d8b3abe6f0349d84e2685ea12d87c6ae51151279f8883648b7a8385dbed54c29"
+    },
+    "reference/05-debug-display-clone-copy.md": {
+      "artifact_id": "ref05-formatting-and-copying",
+      "sha256": "2c2dcc8a45c170dd9a3d105462628ec5b2b89a9321294a4d1a3191656b89bc29"
+    },
+    "reference/06-from-and-into-conversions.md": {
+      "artifact_id": "ref06-from-into-conversions",
+      "sha256": "89b8d58dabb27cbdf45f40a20b7b3e57ac9c6c55e21add59cf6c3ab2ae202c6e"
+    },
+    "reference/07-asref-borrowed-parameters.md": {
+      "artifact_id": "ref07-asref-lending",
+      "sha256": "408797ae629302246d6d141733b8f678b7424663520058417299ccae6380751d"
+    },
+    "reference/08-trait-objects-and-dst-e0277.md": {
+      "artifact_id": "ref08-trait-object-dst-e0277",
+      "sha256": "e1b5f077968f251f06ab9714d4eb8ee648e862f6eea2105553d43cbabc898b4e"
+    },
+    "reference/09-dyn-compatibility-and-e0038.md": {
+      "artifact_id": "ref09-dyn-compatibility-e0038",
+      "sha256": "910204414d17466db08c5f7bfadb542995760162efc82cd16d61b5636f2be1d0"
+    },
+    "reference/10-static-vs-dynamic-dispatch-rules.md": {
+      "artifact_id": "ref10-dispatch-selection-guide",
+      "sha256": "b36d70826a1fde472184f9225ac87b6bb8f02b52677792caf63d2ece1abbd98e"
+    },
+    "reference/11-lifetime-scope-invariant.md": {
+      "artifact_id": "ref11-lifetime-scope-invariant",
+      "sha256": "749b4e0b94d7221c1b60ec5fc4aaa5b294a389ea1b9c1aa6ae8ebbd4d4ce7b1d"
+    },
+    "solutions/01-module8-drills-solutions-and-rubric.md": {
+      "artifact_id": "sol01-module8-solutions-rubric",
+      "sha256": "f0fc821e426190e31a7a272dee8f7536ee97cf6325dfe6cbae3a124f689a4f09"
+    },
+    "source-map.md": {
+      "sha256": "46c1fdf06014dc5ef39746fb5b1b6818ac163202fea96062b7e2976929bdb5e3"
+    },
+    "sources.md": {
+      "sha256": "f7d2a604a045b3612fe7fa7443d2116ab34fa4ec34e3c326d94c40391a3b0ccc"
+    }
+  },
+  "parent_build_id": null,
+  "schema_version": 2,
+  "semantic_map_digest": "8a9b09fe80581b0f8aa35536",
+  "source_snapshot_digest": "4cb4b12292e0e35b4643a63d",
+  "workspace_snapshot_digest": "74ec76a5c95128a97914a266"
+}

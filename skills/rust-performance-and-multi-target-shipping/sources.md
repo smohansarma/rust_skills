@@ -1,0 +1,52 @@
+# Sources and coverage
+
+Check course coverage, find original timestamps, or verify a claim. Partial or failed sources are listed explicitly.
+
+## Course sources
+
+| Source | Creator | Platform | Coverage | Notes |
+|---|---|---|---|---|
+| [RUST Full Course in 4 Hours [FREE]](https://www.youtube.com/watch?v=7eInvwz7m7U) | Cloud X Berry | youtube | complete | — |
+
+## Course accounting
+
+- Course coverage: **complete**
+- Inputs checked: 1
+- Inspection reports: 1
+
+| Item | Kind | Status | Coverage | Source ID |
+|---|---|---|---|---|
+| RUST Full Course in 4 Hours [FREE] | active-source | accessible | complete | youtube-7eInvwz7m7U |
+| RUST Full Course in 4 Hours [FREE] | inspection-entry | accessible | — | youtube-7eInvwz7m7U |
+
+
+## Claim timestamps
+
+- `claim-skill-measure-first` — Measure slow Rust code in --release before rewriting: daily-report dropped from 128.4 s (dev) to 15.21 s (--release), and replacing an O(n) Iterator::find scan across 40,000 parcels with a HashMap dropped runtime below 1 second. _(high, observed; [RUST Full Course in 4 Hours [FREE] 04:10:42-04:12:37](https://www.youtube.com/watch?v=7eInvwz7m7U&t=15041) (speech+visual))_
+- `claim-skill-release-profile-and-bench` — Cargo ignores [profile.release] in member crates; place lto = true and codegen-units = 1 in the workspace root Cargo.toml, avoid strip = true when debugging backtraces/flame graphs and panic = "abort" on multi-task servers, and verify gains with criterion and measured rayon. _(high, observed; [RUST Full Course in 4 Hours [FREE] 04:12:37-04:14:30](https://www.youtube.com/watch?v=7eInvwz7m7U&t=15156) (speech+visual))_
+- `claim-skill-musl-containers` — Target x86_64-unknown-linux-musl (using cross or cargo-zigbuild when cross-linking from another host OS) and package in a multi-stage FROM scratch (~6 MB) or distroless (with CA certs/tzdata) container running as USER 10001 on 0.0.0.0 with SIGTERM handling. _(high, observed; [RUST Full Course in 4 Hours [FREE] 04:14:57-04:18:33](https://www.youtube.com/watch?v=7eInvwz7m7U&t=15296) (speech+visual))_
+- `claim-skill-multi-target-core` — Restricting shared domain crates (parcels-core) to core and alloc enables one source of truth across Linux servers, browser WASM (wasm32-unknown-unknown via wasm-bindgen), #![no_std] firmware boundaries, and batched PyO3 Python extensions over the C ABI. _(high, observed; [RUST Full Course in 4 Hours [FREE] 04:19:28-04:26:11](https://www.youtube.com/watch?v=7eInvwz7m7U&t=15567) (speech+visual))_
+- `claim-skill-adoption-and-synthesis` — Safe Rust removes use-after-free, double-free, data races, and null references without GC, yet leaves logic bugs, deadlocks, Rc leaks, release integer wraparound, panics, and unsafe/C risks—so evaluate Rust against project fit via a small, measurable, timeboxed trial. _(high, observed; [RUST Full Course in 4 Hours [FREE] 04:26:34-04:29:55](https://www.youtube.com/watch?v=7eInvwz7m7U&t=15993) (speech+visual))_
+- `claim-ch01-flamegraph-hashmap` — Enabling debug = true in [profile.release] lets sampling profilers (cargo flamegraph, samply) display function names so hotspots like 300,000 linear Iterator::find scans over 40,000 parcels can be replaced with O(1) HashMap lookups. _(high, observed; [RUST Full Course in 4 Hours [FREE] 04:11:40-04:12:37](https://www.youtube.com/watch?v=7eInvwz7m7U&t=15099) (speech+visual))_
+- `claim-ch03-criterion-rayon` — Criterion microbenchmarks on stable Rust report confidence intervals and p-values (e.g., [-12.4% -11.6% -10.8%], p = 0.00 < 0.05) to validate changes, while Rayon .par_iter() must be measured because thread coordination can slow cheap workloads. _(high, observed; [RUST Full Course in 4 Hours [FREE] 04:13:40-04:14:30](https://www.youtube.com/watch?v=7eInvwz7m7U&t=15220) (speech+visual))_
+- `claim-ch04-musl-docker-ops` — Multi-stage Dockerfiles compile x86_64-unknown-linux-musl in rust:1.92 (1.5 GB) and copy /parcel-server into FROM scratch (~6 MB) or distroless, using USER 10001, /data VOLUME, 0.0.0.0 binding, docker run -p, and SIGTERM handling. _(high, observed; [RUST Full Course in 4 Hours [FREE] 04:17:00-04:18:33](https://www.youtube.com/watch?v=7eInvwz7m7U&t=15420) (speech+visual))_
+- `claim-ch05-one-library-three-places` — Architecture diagram of parcels-core (pricing and tracking_code::parse restricted to core + alloc) serving Linux server, browser WASM (cxbparcels.com), and handheld scanner firmware boundaries. _(high, observed; [RUST Full Course in 4 Hours [FREE] 04:21:37-04:22:26](https://www.youtube.com/watch?v=7eInvwz7m7U&t=15696) (speech+visual))_
+- `claim-ch06-pyo3-batching` — Calling a PyO3 function inside a 20M-row Python loop pays FFI boundary overhead per item; passing a Vec to a batched price_all function built with maturin develop --release keeps the loop in Rust over the C ABI. _(high, observed; [RUST Full Course in 4 Hours [FREE] 04:22:28-04:26:11](https://www.youtube.com/watch?v=7eInvwz7m7U&t=15747) (speech+visual))_
+- `claim-ch08-cxb-synthesis-next` — cxb-parcels unites validated types, Result/?, multi-crate workspaces, traits, JSON tests, concurrent locks, Tokio/Axum, safe C FFI, WASM, and PyO3; post-course mastery continues via The Rust Programming Language, Rustlings, and a small weekly tool. _(high, observed; [RUST Full Course in 4 Hours [FREE] 04:30:55-04:33:14](https://www.youtube.com/watch?v=7eInvwz7m7U&t=16254) (speech+visual))_
+- `claim-ex-synthesized-practice` — Author-synthesized exercises, progressive hints, capstone, and 12-point rubric derived from Module 13 verified CLI outputs, Dockerfiles, and cross-target demonstrations. _(medium, inferred; [RUST Full Course in 4 Hours [FREE] 04:10:42-04:26:34](https://www.youtube.com/watch?v=7eInvwz7m7U&t=15041) (speech+visual))_
+- `claim-learning-path-roadmap` — Module 13 roadmap covers profiling, release tuning, static musl containers, WebAssembly, no_std, Python bindings via PyO3, and Rust adoption criteria across three study paths. _(high, observed; [RUST Full Course in 4 Hours [FREE] 04:10:06-04:10:42](https://www.youtube.com/watch?v=7eInvwz7m7U&t=15005) (speech+visual))_
+- `claim-ch02-release-profile` — [profile.release] must be placed in workspace root Cargo.toml (lto = true, codegen-units = 1), while strip = true drops flame graph/backtrace symbols and panic = "abort" stops the whole multi-task server on any panic. _(high, observed; [RUST Full Course in 4 Hours [FREE] 04:12:37-04:13:40](https://www.youtube.com/watch?v=7eInvwz7m7U&t=15156) (speech+visual))_
+- `claim-ch07-adoption-criteria` — Evaluate Rust for new projects by weighing eliminated memory/data-race bugs (without GC) against remaining risks (logic bugs, deadlocks, Rc leaks, release integer wraparound, panics, unsafe/C), engineering costs, and bounded trials. _(high, observed; [RUST Full Course in 4 Hours [FREE] 04:26:14-04:29:55](https://www.youtube.com/watch?v=7eInvwz7m7U&t=15973) (speech+visual))_
+- `claim-pb-profiling-tuning` — Step-by-step profiling and release tuning workflow: measure --release, capture symbolized flame graphs (debug = true), replace linear scans with HashMap, tune root [profile.release], and validate with criterion and rayon. _(high, observed; [RUST Full Course in 4 Hours [FREE] 04:10:42-04:14:30](https://www.youtube.com/watch?v=7eInvwz7m7U&t=15041) (speech+visual))_
+- `claim-pb-musl-containers` — Container delivery workflow: build x86_64-unknown-linux-musl (using cross or cargo-zigbuild when cross-linking), copy into FROM scratch or distroless, run as USER 10001 with /data volume, bind 0.0.0.0, and handle SIGTERM. _(high, observed; [RUST Full Course in 4 Hours [FREE] 04:15:53-04:18:33](https://www.youtube.com/watch?v=7eInvwz7m7U&t=15353) (speech+visual))_
+- `claim-pb-cross-target-pyo3` — Cross-target delivery workflow: keep parcels-core within core and alloc, export browser WASM with wasm-bindgen/wasm-pack, and expose batched PyO3 functions built with maturin develop --release. _(high, observed; [RUST Full Course in 4 Hours [FREE] 04:19:28-04:25:08](https://www.youtube.com/watch?v=7eInvwz7m7U&t=15567) (speech+visual))_
+- `claim-pb-adoption-trial` — Adoption pilot workflow: match workload fit, control remaining failure modes (logic, deadlocks, release wraparound, unsafe/C), and run a bounded few-week trial with upfront metrics. _(high, observed; [RUST Full Course in 4 Hours [FREE] 04:27:16-04:29:55](https://www.youtube.com/watch?v=7eInvwz7m7U&t=16035) (speech+visual))_
+- `claim-ref-performance-recap` — Module 13 performance workflow recap: --release, Instant::now(), flamegraph.svg, HashMap lookup, root lto/codegen-units, criterion, and measured rayon. _(high, observed; [RUST Full Course in 4 Hours [FREE] 04:29:52-04:30:18](https://www.youtube.com/watch?v=7eInvwz7m7U&t=16191) (speech+visual))_
+- `claim-ref-shipping-recap` — Module 13 shipping and adoption recap: static musl container (9.8 MB shown) on 0.0.0.0:8080 with SIGTERM, WASM calculator, #![no_std] constraints, batched PyO3, and weighed trials. _(high, observed; [RUST Full Course in 4 Hours [FREE] 04:30:18-04:30:58](https://www.youtube.com/watch?v=7eInvwz7m7U&t=16217) (speech+visual))_
+- `claim-ref-next-steps` — Post-course mastery path: read The Rust Programming Language, practice compiler diagnostics in Rustlings, and build a small weekly utility starting from rustc error messages. _(high, observed; [RUST Full Course in 4 Hours [FREE] 04:32:36-04:33:14](https://www.youtube.com/watch?v=7eInvwz7m7U&t=16356) (speech+visual))_
+- `claim-ref-targets-and-limits` — Quick-reference tables and decision rules for [profile.release] settings, Linux/WASM target triples, core/alloc/std capabilities, PyO3 boundaries, and Rust adoption criteria. _(high, observed; [RUST Full Course in 4 Hours [FREE] 04:12:37-04:29:19](https://www.youtube.com/watch?v=7eInvwz7m7U&t=15156) (speech+visual))_
+- `claim-sol-synthesized-rubric` — After-attempt worked answers and author-synthesized 12-point scored rubric grounded in Module 13 CLI, Dockerfile, WASM, no_std, PyO3, and adoption demonstrations. _(medium, inferred; [RUST Full Course in 4 Hours [FREE] 04:10:42-04:26:34](https://www.youtube.com/watch?v=7eInvwz7m7U&t=15041) (speech+visual))_
+
+## Included visual evidence
+
+- [Visual: Architecture diagram of parcels-core (pricing, tracking_code::parse with core + alloc) targeting server, browser WASM, and handheld scanner.](assets/one-library-three-places.png) (supports `claim-ch05-one-library-three-places`)

@@ -1,0 +1,3975 @@
+{
+  "assets": [],
+  "claims": [
+    {
+      "anchor": "su-34",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 13974.23,
+          "evidence_ids": [
+            "69d0732338cc7728e38ccaa7",
+            "e7d2bd5751f48d8fc4d94aab",
+            "99f32c104c870302c4ea7fb8",
+            "bb57f86755cbdd86bdeaa38e"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 13967.11
+        }
+      ],
+      "file": "references/01-unsafe-and-miri.md",
+      "id": "claim-su-34",
+      "inferred": false,
+      "kind": "claim",
+      "semantic_unit_ids": [
+        "su-34"
+      ],
+      "summary": "Module 12 introduces a label printer driven by a C library and shows how Rust interfaces with it safely."
+    },
+    {
+      "anchor": "su-35",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14006.0,
+          "evidence_ids": [
+            "67e84b9c04e0d5f798900750",
+            "6172bc9b4c59e9cc73f2b832",
+            "53b48c100f2a842a239d0c2c",
+            "662e8c478235f4866cf63537",
+            "ce6bcee7b41393896218d813",
+            "2fb48173c2f398749d1fa2c8",
+            "d3c2a3dfaf9fc27bee0aa22f",
+            "45c62a4d42474e197778b0a8",
+            "5705019712ea3fa6570790bf",
+            "6fa1e751056afae1931e1ddf",
+            "fcbfdcf8e6c5542c2adc6c58",
+            "57513efd12403649e3d963fe",
+            "b900635bad2cfaf85b309e97",
+            "c4484b1f4f8320dbd32935c9",
+            "4c07101a8e1da1696c713f01"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 13973.0
+        }
+      ],
+      "file": "references/01-unsafe-and-miri.md",
+      "id": "claim-su-35",
+      "inferred": false,
+      "kind": "claim",
+      "semantic_unit_ids": [
+        "su-35"
+      ],
+      "summary": "Module 12 covers what unsafe allows and still checks, wrapping a C library inside one safe crate (e.g., scan-safe over libscan), multi-pattern declarative macros, and compilation from text to machine code."
+    },
+    {
+      "anchor": "su-37",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14051.99,
+          "evidence_ids": [
+            "56465758b85c09b3de4c5c62",
+            "93028c8b9393904a9ed33618",
+            "fa6da1c144f69da8350c0a76",
+            "b03d354a83bce2b84e9420d7",
+            "a3b802c4bb87b2d32d31a991",
+            "801f5c909912c3ccddac3145",
+            "c93055904b4f0a9a3d047b56",
+            "19468fd12f00c953fe0c8875",
+            "8f67e8397b225a8ce7b3a2f1",
+            "145e13fbf5a7c08fb16534fc",
+            "ab327df837b51c2436e86e7b",
+            "17507cbe4106409b7eb07c8c",
+            "b166f664601aa81f4477c636"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14020.71
+        }
+      ],
+      "file": "references/01-unsafe-and-miri.md",
+      "id": "claim-su-37",
+      "inferred": false,
+      "kind": "counterpoint",
+      "semantic_unit_ids": [
+        "su-37"
+      ],
+      "summary": "An unsafe block does not disable Rust's borrow checker or other checks; it only unlocks five extra operations, so two &mut borrows inside unsafe still fail cargo check with E0499."
+    },
+    {
+      "anchor": "su-38",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14081.43,
+          "evidence_ids": [
+            "b7045f09dd13f9c0a8968c9f",
+            "8853fb6be1380f0fddcb4e80",
+            "f5eed4e4c1b51876f5793041",
+            "370d00b40ff52e3e23655076",
+            "84e84d48045d682219e2088e",
+            "20def97b6a9713c83ae0a476",
+            "b939bc70ae2cb73edb31a5b2",
+            "e116af579bf96af250f40e9a",
+            "115143f28b2e69206c1e6744",
+            "c53c237bc4274c2f3c7c3b95",
+            "1b62cb93e9bc973923180d03",
+            "de231f803bc42407373b99c7",
+            "1c7ffb493fa11cc0a5d8e01e"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14051.99
+        }
+      ],
+      "file": "references/01-unsafe-and-miri.md",
+      "id": "claim-su-38",
+      "inferred": false,
+      "kind": "definition",
+      "semantic_unit_ids": [
+        "su-38"
+      ],
+      "summary": "unsafe permits exactly five extra operations: dereferencing a raw pointer, calling an unsafe fn, reading/writing a static mut, implementing an unsafe trait (e.g., Send), and reading union fields."
+    },
+    {
+      "anchor": "su-36",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14020.71,
+          "evidence_ids": [
+            "c4484b1f4f8320dbd32935c9",
+            "9b7e5cf0002ae663080069bc",
+            "159056eeebf467018180d1a3",
+            "a57badf8b108de88784e0994",
+            "da19712bb3f8aef48db7ff4e",
+            "3ad857d962885425d177dec5",
+            "0fae03e64f9eb033afb589fa"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14005.67
+        }
+      ],
+      "file": "references/01-unsafe-and-miri.md",
+      "id": "claim-su-36",
+      "inferred": false,
+      "kind": "example",
+      "semantic_unit_ids": [
+        "su-36"
+      ],
+      "summary": "Calling a vendor's C library (such as CXB Parcels' labelkit function lk_print_label) requires an unsafe block because the Rust compiler cannot check C code."
+    },
+    {
+      "anchor": "su-39",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14113.35,
+          "evidence_ids": [
+            "98e04caba1733149e9de7f4b",
+            "e411af516359786a77760f43",
+            "347f096631390d636a495769",
+            "a0b400e392b1e40a136dbbd7",
+            "dbd08ca9cb6b66a2faf1e31e",
+            "2afc95a104fa6537a28fb2b3",
+            "e53abfb493f9c73939e9d1a4",
+            "9b8a8f80b41681e3c14cb1c4",
+            "47ed429ec1a745feba712e22",
+            "e12391c85ccfb3c5dd82c526",
+            "387b616f096f83b4409cd113",
+            "61c3466da2e93a93192810f8",
+            "a7ada8f18db7c924dd88fa6f",
+            "b6f3be01ee81da22b3efa174",
+            "12b69459f1b8f42a0d7ae4ef",
+            "a05898f320001a543effc058"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14081.43
+        }
+      ],
+      "file": "references/01-unsafe-and-miri.md",
+      "id": "claim-su-39",
+      "inferred": false,
+      "kind": "distinction",
+      "semantic_unit_ids": [
+        "su-39"
+      ],
+      "summary": "Unlike references, raw pointers (*const T and *mut T) carry no guarantees of being live, non-null, or exclusive; creating one (&raw const weight) is safe, while dereferencing (*p) requires unsafe."
+    },
+    {
+      "anchor": "su-44",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14216.71,
+          "evidence_ids": [
+            "69e5079a1b526e5e4d76ed89",
+            "3d830a9ad7a02c3cedf36334",
+            "d83a2ae38687fe76592d991d",
+            "686b75f400532227c38de9ca",
+            "db6250ee3c68b5c7d4a04731",
+            "1c7e455ecf4867f3c8c81f42",
+            "d266d25fb132d7aa2d283c35"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14200.07
+        }
+      ],
+      "file": "references/01-unsafe-and-miri.md",
+      "id": "claim-su-44",
+      "inferred": false,
+      "kind": "warning",
+      "semantic_unit_ids": [
+        "su-44"
+      ],
+      "summary": "Avoid static mut globals because concurrent access causes data races, and in Rust 2024 taking a reference to a static mut is an error by default; use atomics or Mutexes instead."
+    },
+    {
+      "anchor": "su-40",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14137.03,
+          "evidence_ids": [
+            "47e6d23c7e43156a68f98ce9",
+            "3f02bd2a3b32f7f178182ba3",
+            "9c4b10e5466196e58f6be965",
+            "34a2c2fafa2f5d78c6f8085d",
+            "67cf5916239873eecbd5e0a3",
+            "e944579078641e892ced313b",
+            "71f843e0a34c11b1d02d1606",
+            "a2eac1b03444c17332694198",
+            "6f71e81f343bdca0e600378e",
+            "300fab4db90b1d55c1ea0ef2"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14113.35
+        }
+      ],
+      "file": "references/01-unsafe-and-miri.md",
+      "id": "claim-su-40",
+      "inferred": false,
+      "kind": "warning",
+      "semantic_unit_ids": [
+        "su-40"
+      ],
+      "summary": "Violating rules in unsafe code causes Undefined Behavior (UB): tests can pass while release builds miscompile due to optimizer assumptions, producing crashes or silent corruption far from the bug."
+    },
+    {
+      "anchor": "su-41",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14167.67,
+          "evidence_ids": [
+            "4814fad5d130d82ddab3f857",
+            "6acf8681389ec7503d357d78",
+            "9d2f1b77b856a9401fc3e134",
+            "13241330b231fa6c0c6121e6",
+            "2372a7661a976b64b6d96935",
+            "2e78c129b781f626f9c46006",
+            "dd3f85af9c99a19469fc2cb7",
+            "253615e9296baacd6afd7079",
+            "958882a4df8e0e059b068cb0",
+            "77a6e0ae4e72bf564a8cb8d0",
+            "e611d94eb4ef68e2829f470f",
+            "039b8345242e86f944dc2447",
+            "16a77adbf64d5c8fcdc0dbd1",
+            "041ed1377f9afde7a4e0e645",
+            "a23b7edb8409ec6495214012"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14137.03
+        }
+      ],
+      "file": "references/01-unsafe-and-miri.md",
+      "id": "claim-su-41",
+      "inferred": false,
+      "kind": "recommendation",
+      "semantic_unit_ids": [
+        "su-41"
+      ],
+      "summary": "Confine small unsafe blocks inside safe functions that enforce invariants (like Vec and String do), and write an uppercase // SAFETY: comment above every unsafe block for reviewers."
+    },
+    {
+      "anchor": "su-42",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14177.83,
+          "evidence_ids": [
+            "0915719167612edfd488629f",
+            "2a557d77347b9e459ad44181",
+            "17cf4f40b9ad36075c3a3fde",
+            "16a77adbf64d5c8fcdc0dbd1"
+          ],
+          "modalities": [
+            "speech"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14167.67
+        }
+      ],
+      "file": "references/01-unsafe-and-miri.md",
+      "id": "claim-su-42",
+      "inferred": false,
+      "kind": "qualification",
+      "semantic_unit_ids": [
+        "su-42"
+      ],
+      "summary": "In real code, use safe .get(0) rather than .get_unchecked(0) because the optimizer often eliminates the bounds check anyway; first_weight only demonstrates the safe-wrapper shape."
+    },
+    {
+      "anchor": "su-43",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14200.07,
+          "evidence_ids": [
+            "d1ff8048b70e091df560fd41",
+            "eeb8cdf79368ba8269b4e79d",
+            "c3dafea9c122125b24b9fb6e",
+            "4405d580bb9d44fb73ce0958",
+            "44b3c75d22f393181677e70b",
+            "943898c2f3267dbddd882336",
+            "894f5d1a610082c3c7bbb8ee",
+            "e871f2f395e2a5109c9517f6",
+            "d6bd6c2612ecd511097d8209"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14177.83
+        }
+      ],
+      "file": "references/01-unsafe-and-miri.md",
+      "id": "claim-su-43",
+      "inferred": false,
+      "kind": "definition",
+      "semantic_unit_ids": [
+        "su-43"
+      ],
+      "summary": "An unsafe fn (documented with /// # Safety) shifts unchecked preconditions to callers; in the Rust 2024 edition, unsafe steps inside an unsafe fn still require an explicit unsafe block or warn."
+    },
+    {
+      "anchor": "su-45",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14242.87,
+          "evidence_ids": [
+            "44459d30743ac343adf6f7c1",
+            "7cb2b35d21d0ae237b563b90",
+            "ad874205c603cce621e634fe",
+            "2f0f0668e8620f07795784f1",
+            "7bdd980bad9741038c162659",
+            "796fab10a32a7b3aed45d160",
+            "db6f60fbad026226945be1b6",
+            "8d51420205786faa67a33a26",
+            "bfa64a442e93e1010290f8cc",
+            "58afc76c859c5c33397d225b",
+            "ce910cd8f9e9cb4409faa963",
+            "371c2d3295a7f5b98db7f71b"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14216.71
+        }
+      ],
+      "file": "references/01-unsafe-and-miri.md",
+      "id": "claim-su-45",
+      "inferred": false,
+      "kind": "qualification",
+      "semantic_unit_ids": [
+        "su-45"
+      ],
+      "summary": "Miri (cargo +nightly miri test) interprets tests step-by-step to catch UB like dangling-pointer reads, but only covers tested execution paths and cannot prove the absence of UB."
+    },
+    {
+      "anchor": "u-s3-01",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "end": 14960.63,
+          "evidence_ids": [
+            "15f0ec9b0a85720bac8a7388",
+            "335fe87cbe45a73d71f74896",
+            "ca8ec72dcae5324bafeadd26",
+            "1a87ee3682b6c77af1909813",
+            "38c6da69f4d7984d23877971",
+            "46645db4f8f87b735f024be8",
+            "44157b268b518ffd394f1f66",
+            "4bc5c4adf84d128055ae44c9",
+            "d7d63c20bc87fcbd35e7bee3"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14939.83
+        }
+      ],
+      "file": "references/01-unsafe-and-miri.md",
+      "id": "claim-u-s3-01",
+      "inferred": false,
+      "kind": "claim",
+      "semantic_unit_ids": [
+        "u-s3-01"
+      ],
+      "summary": "Recap: `unsafe` unlocks five extra operations while keeping normal checks; breaking invariants causes undefined behavior, tested with safety comments and Miri."
+    },
+    {
+      "anchor": "u-s0-01",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14273.19,
+          "evidence_ids": [
+            "ce910cd8f9e9cb4409faa963",
+            "de00ec3a4cba7962f6e244dd",
+            "5ce1323df703ef0774f859b9",
+            "27fdafe669a272ab7ff06c03",
+            "8c6743cded57f77d91bc2aa9",
+            "f01371d109a3faa47edd08c1",
+            "f7a1e9a5ecff2c31c86777bb",
+            "288a4712ef3799b2d6c2d6c8",
+            "cb9462aebead0865bbc6b330",
+            "6f9a4506355dd749bb90a27a",
+            "bd562f203e8e73f31a6a341f",
+            "d2d251bc297e4802348e9d0c",
+            "c760783ff8be641d85841b3a"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14240.55
+        }
+      ],
+      "file": "references/02-safe-c-ffi-wrappers.md",
+      "id": "claim-u-s0-01",
+      "inferred": false,
+      "kind": "example",
+      "semantic_unit_ids": [
+        "u-s0-01"
+      ],
+      "summary": "Vendor C printer library ships compiled archive libcxb_label and header cxb_label.h with three C functions."
+    },
+    {
+      "anchor": "u-s0-02",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14278.71,
+          "evidence_ids": [
+            "d2d251bc297e4802348e9d0c",
+            "ce6ffb53c61948fb7e4bbbf4",
+            "6cadb40b63779251c29cd734",
+            "705e00a7f78eb634ea139434"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14273.19
+        }
+      ],
+      "file": "references/02-safe-c-ffi-wrappers.md",
+      "id": "claim-u-s0-02",
+      "inferred": false,
+      "kind": "recommendation",
+      "semantic_unit_ids": [
+        "u-s0-02"
+      ],
+      "summary": "Isolate all unsafe FFI bindings in a dedicated workspace crate (`parcels-printer`) so consumer crates stay safe."
+    },
+    {
+      "anchor": "u-s0-03",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14295.11,
+          "evidence_ids": [
+            "cb21fd8b35b5f5f843ce3eff",
+            "ec66f77ceb07b7e69ffbe6c8",
+            "7180606a45f4dce934fe64e0",
+            "03316929a24b914260aae49f",
+            "b3983fb4b45a71670b16a705",
+            "6a25ecc33c157331ef44d61e",
+            "6cadb40b63779251c29cd734"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14278.71
+        }
+      ],
+      "file": "references/02-safe-c-ffi-wrappers.md",
+      "id": "claim-u-s0-03",
+      "inferred": false,
+      "kind": "definition",
+      "semantic_unit_ids": [
+        "u-s0-03"
+      ],
+      "summary": "`extern \"C\"` declares foreign functions using the C ABI (Application Binary Interface)."
+    },
+    {
+      "anchor": "u-s0-04",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14307.67,
+          "evidence_ids": [
+            "f5408c6860c74f5b58d5c9cd",
+            "724331e281b5022f6a1cdec6",
+            "74467b654d6196c6e80294bd",
+            "cc755735ea29114166cf2325",
+            "cb19b0c62bb5ec76b8ba795d",
+            "7ea0d1ef4027abdd28be9a84"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14295.11
+        }
+      ],
+      "file": "references/02-safe-c-ffi-wrappers.md",
+      "id": "claim-u-s0-04",
+      "inferred": false,
+      "kind": "warning",
+      "semantic_unit_ids": [
+        "u-s0-04"
+      ],
+      "summary": "In Rust 2024 edition, `extern \"C\"` blocks must be marked `unsafe extern \"C\"`; any signature mismatch causes undefined behavior."
+    },
+    {
+      "anchor": "u-s0-05",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14315.75,
+          "evidence_ids": [
+            "cdfee9602f798c413f7b3e9b",
+            "c5d0ab971af7854eecb53d03",
+            "88c0c160a8c46a62505ea02b",
+            "6cadb40b63779251c29cd734"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14307.67
+        }
+      ],
+      "file": "references/02-safe-c-ffi-wrappers.md",
+      "id": "claim-u-s0-05",
+      "inferred": false,
+      "kind": "qualification",
+      "semantic_unit_ids": [
+        "u-s0-05"
+      ],
+      "summary": "Functions inside `unsafe extern \"C\"` remain `unsafe` to call unless explicitly marked `safe`; raw-pointer functions stay `unsafe`."
+    },
+    {
+      "anchor": "u-s0-06",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14328.5,
+          "evidence_ids": [
+            "6a8ecfc46a4c70631af27be0",
+            "e7732a9658e277bead44c989",
+            "c1d21a16f0c0c2903bf53190",
+            "62ce3c3519aa3a301ad85f40",
+            "aa5899b3138f4f58954115b4",
+            "cb59c46872d39f898ef3e366"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14315.75
+        }
+      ],
+      "file": "references/02-safe-c-ffi-wrappers.md",
+      "id": "claim-u-s0-06",
+      "inferred": false,
+      "kind": "definition",
+      "semantic_unit_ids": [
+        "u-s0-06"
+      ],
+      "summary": "FFI (Foreign Function Interface) uses platform-matched C primitive aliases from `std::ffi`, such as `c_char` and `c_int`."
+    },
+    {
+      "anchor": "u-s0-07",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14340.39,
+          "evidence_ids": [
+            "aa5899b3138f4f58954115b4",
+            "a45ceeb927cce6ca27d5131d",
+            "5576cf40257653a3aca7f97b",
+            "ac7f8badcfb5b4975a139cbc",
+            "9fedf0046fdb14151878456b",
+            "768ee873e16db9bd9735ec34"
+          ],
+          "modalities": [
+            "speech"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14327.51
+        }
+      ],
+      "file": "references/02-safe-c-ffi-wrappers.md",
+      "id": "claim-u-s0-07",
+      "inferred": false,
+      "kind": "recommendation",
+      "semantic_unit_ids": [
+        "u-s0-07"
+      ],
+      "summary": "Annotate Rust structs shared across FFI with `#[repr(C)]` to preserve C field layout order."
+    },
+    {
+      "anchor": "u-s0-08",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14347.67,
+          "evidence_ids": [
+            "768ee873e16db9bd9735ec34",
+            "f614d124af9e35d423d86b59",
+            "300019e2da8a61e690d7b358",
+            "0f841b6b5ad27292fd8e5f9b"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14340.39
+        }
+      ],
+      "file": "references/02-safe-c-ffi-wrappers.md",
+      "id": "claim-u-s0-08",
+      "inferred": false,
+      "kind": "distinction",
+      "semantic_unit_ids": [
+        "u-s0-08"
+      ],
+      "summary": "Rust `&str` stores a pointer and length without a terminator, whereas a C string is a byte pointer ending at the first zero (`\\0`) byte."
+    },
+    {
+      "anchor": "u-s0-09",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14364.47,
+          "evidence_ids": [
+            "1fd02d73e755acefdad3db15",
+            "d5760b6dd30674d65dc8028a",
+            "c8f5790671d784a21ea4fb33",
+            "880e3bc8b7a78568cf9009f4",
+            "4f132380ec21a7e67f3dcc90",
+            "81f1ea1336b6808af06b0702",
+            "ed2147f28d5171fe2ee423cc",
+            "2654db11bc7714c295f633fa",
+            "0f841b6b5ad27292fd8e5f9b"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14347.67
+        }
+      ],
+      "file": "references/02-safe-c-ffi-wrappers.md",
+      "id": "claim-u-s0-09",
+      "inferred": false,
+      "kind": "example",
+      "semantic_unit_ids": [
+        "u-s0-09"
+      ],
+      "summary": "`print_label` builds an owned `CString` via `CString::new(text)`, rejecting interior zero bytes as `PrinterError::InteriorNul`."
+    },
+    {
+      "anchor": "u-s0-10",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14386.95,
+          "evidence_ids": [
+            "2654db11bc7714c295f633fa",
+            "9dd4e09613f104f2932006b3",
+            "06caf3571d18e80463cc1753",
+            "869464dbb286355f447d39ee",
+            "c1bfc1c790c39d9701acc7c0",
+            "4d3ec2324bc25754ae80932d",
+            "8e90ed46d7f781af8ba46fd5",
+            "8d324ba72c16bc802c223430",
+            "dbeaf27146199c0be6190328",
+            "0f841b6b5ad27292fd8e5f9b",
+            "afc5709f698540d76d7556a7"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14364.47
+        }
+      ],
+      "file": "references/02-safe-c-ffi-wrappers.md",
+      "id": "claim-u-s0-10",
+      "inferred": false,
+      "kind": "reason",
+      "semantic_unit_ids": [
+        "u-s0-10"
+      ],
+      "summary": "Calling `unsafe { cxb_print(c_text.as_ptr()) }` is guarded by a `SAFETY` comment and a `PRINTER.lock()` mutex."
+    },
+    {
+      "anchor": "u-s0-11",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14403.91,
+          "evidence_ids": [
+            "aafb392adb6dca7fcff93b00",
+            "3c170415a14b9f1a6a72280a",
+            "bd4717a025551c999f273995",
+            "d83e79e16d9b5172a4e79298",
+            "81cc71493ccbc5a47bc1e888",
+            "68a45237c561bd2b7edb94b9",
+            "004a5dae9fa22aaa9377f185",
+            "7b18b63438c2bf7820b59e33"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14386.95
+        }
+      ],
+      "file": "references/02-safe-c-ffi-wrappers.md",
+      "id": "claim-u-s0-11",
+      "inferred": false,
+      "kind": "warning",
+      "semantic_unit_ids": [
+        "u-s0-11"
+      ],
+      "summary": "Calling `.as_ptr()` directly on a temporary `CString` expression creates a dangling pointer to freed memory."
+    },
+    {
+      "anchor": "u-s0-12",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14426.39,
+          "evidence_ids": [
+            "420ad1b3307d09650cffcfc7",
+            "5f55e2bead136a14e0bd119c",
+            "ad21015b47e2574614e35245",
+            "edb57d9fc63a303b67f0b668",
+            "d18314016c4b973713e7ec38",
+            "01512436478eb0e2109efdbf",
+            "0235e6dfed668feee64814d4",
+            "2b2e9a100f976b39fff2b1b1",
+            "604c8661b4c53f9eb9c9a4b2",
+            "3df423b24d725dbbd66317c0"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14403.91
+        }
+      ],
+      "file": "references/02-safe-c-ffi-wrappers.md",
+      "id": "claim-u-s0-12",
+      "inferred": false,
+      "kind": "example",
+      "semantic_unit_ids": [
+        "u-s0-12"
+      ],
+      "summary": "`last_error` checks `ptr.is_null()`, borrows the C string via `CStr::from_ptr(ptr)`, and copies it lossily into a Rust `String`."
+    },
+    {
+      "anchor": "u-s0-13",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14441.19,
+          "evidence_ids": [
+            "604c8661b4c53f9eb9c9a4b2",
+            "cc73869da0e28952c47c2667",
+            "53b9cd61d6cb97bc3f851ab0",
+            "2e4a96b543a23fc6a580a929",
+            "02b03920a85406e111bea7c4",
+            "b3a496439a7d9a6579e84954",
+            "cca8044f5327697d08d502f8",
+            "3df423b24d725dbbd66317c0"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14426.39
+        }
+      ],
+      "file": "references/02-safe-c-ffi-wrappers.md",
+      "id": "claim-u-s0-13",
+      "inferred": false,
+      "kind": "warning",
+      "semantic_unit_ids": [
+        "u-s0-13"
+      ],
+      "summary": "Memory allocated by a C library must be freed by that library (`cxb_free`) and only once, never by Rust's allocator."
+    },
+    {
+      "anchor": "u-s0-14",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14457.83,
+          "evidence_ids": [
+            "cca8044f5327697d08d502f8",
+            "8da82dcd9f5356c34f689ac3",
+            "7658e3b679c4ba751b0d435e",
+            "1b6010291e0dd30fe83939c3",
+            "3c8e1636a4f329be1ae788c5",
+            "928b9fff46d6185a0e8d9a80",
+            "149b1956b8079a6c0c0112dc"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14441.19
+        }
+      ],
+      "file": "references/02-safe-c-ffi-wrappers.md",
+      "id": "claim-u-s0-14",
+      "inferred": false,
+      "kind": "example",
+      "semantic_unit_ids": [
+        "u-s0-14"
+      ],
+      "summary": "A Cargo `build.rs` script emits linker instructions so the linker locates and statically links `libcxb_label`."
+    },
+    {
+      "anchor": "u-s0-15",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14464.39,
+          "evidence_ids": [
+            "7a2d5af32d4b675845c247a9",
+            "c355519598ca78a7dcc404c8",
+            "c14739d696ea0c7204801570",
+            "f75e0600fe4cfe6f413e85e8"
+          ],
+          "modalities": [
+            "speech"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14457.83
+        }
+      ],
+      "file": "references/02-safe-c-ffi-wrappers.md",
+      "id": "claim-u-s0-15",
+      "inferred": false,
+      "kind": "recommendation",
+      "semantic_unit_ids": [
+        "u-s0-15"
+      ],
+      "summary": "Use `bindgen` to generate FFI declarations for large C headers, while still authoring safe Rust wrappers manually."
+    },
+    {
+      "anchor": "u-s0-16",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14480.79,
+          "evidence_ids": [
+            "f75e0600fe4cfe6f413e85e8",
+            "82f94c2b2cc6ff1923e969db",
+            "1335f1c7add367405c7d9ce6",
+            "19391588424db3b200361789",
+            "2a3613d5c23b14709fdc5f6f",
+            "df995d04a94a1cffe3326c51",
+            "705e00a7f78eb634ea139434"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14464.39
+        }
+      ],
+      "file": "references/02-safe-c-ffi-wrappers.md",
+      "id": "claim-u-s0-16",
+      "inferred": false,
+      "kind": "example",
+      "semantic_unit_ids": [
+        "u-s0-16"
+      ],
+      "summary": "`parcels-cli` (`cmd_print`) calls `print_label(&text)` without any `unsafe` code, reporting failures via stderr and exit code 1."
+    },
+    {
+      "anchor": "u-s2-02",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14749.51,
+          "evidence_ids": [
+            "55336a5f3dacbd360508aea5",
+            "ad34ab1d2ac504d083fe113f",
+            "0816d7d134ba576d2c51819c",
+            "e163391ce23bcf0736cc10d0",
+            "b373a6841242b6f971c5a790",
+            "b0e1dd81e55533801cde0d0b",
+            "a1d22dd7897143289ddadef5",
+            "0fc5284575a25212278c9e25"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14731.03
+        }
+      ],
+      "file": "references/03-macros-and-tokens.md",
+      "id": "claim-u-s2-02",
+      "inferred": false,
+      "kind": "definition",
+      "semantic_unit_ids": [
+        "u-s2-02"
+      ],
+      "summary": "Stages 1–2 (Text to Tokens): `rustc` lexes source text into tokens, which is the level `macro_rules!` operates on."
+    },
+    {
+      "anchor": "u-s1-01",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14514.95,
+          "evidence_ids": [
+            "b6dda6e81f2609c5d3fa3676",
+            "b36036af3cb3921ddcce2062",
+            "8b5a89857787e4bf89b1c042",
+            "fd44244a38ca5137b26c6878",
+            "0808d1ac63376b896ec0716e",
+            "cfcd3b88661967a81c786f38",
+            "e0a98d973e030bc62a75274f",
+            "7f9ec352175605c4ee6e1e59",
+            "2f4ab6c5e721a0d087656560",
+            "2679e467557d8e319a2f92d0",
+            "b7b380cce2a3ba8c30dbe32d",
+            "a4ba822bca9427f9285c47dd",
+            "74dd7ab0c68591356af526fa",
+            "d42050b82e543fb8f6d4da10"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14483.51
+        }
+      ],
+      "file": "references/03-macros-and-tokens.md",
+      "id": "claim-u-s1-01",
+      "inferred": false,
+      "kind": "example",
+      "semantic_unit_ids": [
+        "u-s1-01"
+      ],
+      "summary": "Rewritten `macro_rules! label` matches arms top-to-bottom and rejects empty calls at compile time with `compile_error!`."
+    },
+    {
+      "anchor": "u-s1-02",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14539.19,
+          "evidence_ids": [
+            "8f21d042cb839bfc81c85b3d",
+            "61c931768468df6d51d632c0",
+            "a3e679c9960aaca22f5fe74b",
+            "b4240d1a0d048de2eb5ff942",
+            "67e82433b2ec724bb382dfc6",
+            "9875de4b243e578473599a04",
+            "e4b75117ef58ed9d1ec7d619",
+            "a7e1701a5c77df1b388a577a",
+            "5d42f82ec62f3db05eb5fac8",
+            "25461cc8524b955fe5fd89a1",
+            "506838072c5cb6ed7654e8f0",
+            "d42050b82e543fb8f6d4da10",
+            "3e417fefc4f98e9586d550dd"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14514.95
+        }
+      ],
+      "file": "references/03-macros-and-tokens.md",
+      "id": "claim-u-s1-02",
+      "inferred": false,
+      "kind": "example",
+      "semantic_unit_ids": [
+        "u-s1-02"
+      ],
+      "summary": "The variadic arm `($($line:expr),+) => {{ ... }}` uses `+` (one or more) and double braces to return one `String` expression."
+    },
+    {
+      "anchor": "u-s1-03",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14553.83,
+          "evidence_ids": [
+            "506838072c5cb6ed7654e8f0",
+            "f45b8d57ff59880c3610057c",
+            "b727df8d540956f1a6919a0b",
+            "eb02efed7c9efb5cb2265f60",
+            "1c29df7358b52ca23088a569",
+            "18c432e7afc921968e753b54",
+            "6db2d198283c5602a86e560f"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14539.19
+        }
+      ],
+      "file": "references/03-macros-and-tokens.md",
+      "id": "claim-u-s1-03",
+      "inferred": false,
+      "kind": "definition",
+      "semantic_unit_ids": [
+        "u-s1-03"
+      ],
+      "summary": "`macro_rules!` is hygienic: local variables declared inside a macro cannot clash with identically named variables at the call site."
+    },
+    {
+      "anchor": "u-s1-04",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14574.79,
+          "evidence_ids": [
+            "61184ae896d1c6b80ec5a4e7",
+            "9c22c61942ae910f2c715f5a",
+            "91de3a5c9c60df7b6367f4b7",
+            "f2ad28c9b0f29aa2a6fcac7a",
+            "7e7eeb87083e1e345d8a0419",
+            "b86086809108c724bf7ac9dd",
+            "e06ac3a2bc324f7fa55f3995",
+            "d66819be960ce313cb7219a5"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14553.83
+        }
+      ],
+      "file": "references/03-macros-and-tokens.md",
+      "id": "claim-u-s1-04",
+      "inferred": false,
+      "kind": "definition",
+      "semantic_unit_ids": [
+        "u-s1-04"
+      ],
+      "summary": "Macro metavariables specify fragment types after a colon: `expr` (expressions), `ident` (names), and `ty` (types)."
+    },
+    {
+      "anchor": "u-s1-05",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14599.19,
+          "evidence_ids": [
+            "98e054e8fe6e86232dacc866",
+            "dba02f81ecd05050a4726159",
+            "10eff4ca4c70713f7101dc71",
+            "6604198fc79a25b6c8343e23",
+            "202f06896c799729af2e311b",
+            "032eba9be511460e0e45475f",
+            "63ac5f99243999c861c655fd",
+            "e71b76dd952962bd08cb7333",
+            "3f7a7f0d3e89fafb57fd3b41",
+            "fb993418c829dd53b21f2a3b",
+            "667697334a24b26449bb76c7"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14574.79
+        }
+      ],
+      "file": "references/03-macros-and-tokens.md",
+      "id": "claim-u-s1-05",
+      "inferred": false,
+      "kind": "example",
+      "semantic_unit_ids": [
+        "u-s1-05"
+      ],
+      "summary": "`field_line!($p:expr, $f:ident)` formats a struct field name and value using `stringify!($f)` and `$p.$f`."
+    },
+    {
+      "anchor": "u-s1-06",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14623.91,
+          "evidence_ids": [
+            "fb993418c829dd53b21f2a3b",
+            "4b76d928970ac5326afa58c7",
+            "c4064e6311e14210afc45e5b",
+            "65fa0f742e2926dd3ef6f4d2",
+            "e242f7975244e98f888f1484",
+            "0362252df4f081e3a688e8bb",
+            "1f5e61fee6f6dac7de158ef0",
+            "d8ae343384cf305118460f25",
+            "e9b3579c55f2db2c4f60d245",
+            "2dd0d955ba5d4f72837e5b29"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14599.19
+        }
+      ],
+      "file": "references/03-macros-and-tokens.md",
+      "id": "claim-u-s1-06",
+      "inferred": false,
+      "kind": "example",
+      "semantic_unit_ids": [
+        "u-s1-06"
+      ],
+      "summary": "`id_type!($name:ident, $inner:ty)` generates distinct newtype structs (`VanId(u8)`, `ScannerId(u8)`) with six derived traits."
+    },
+    {
+      "anchor": "u-s1-07",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14646.55,
+          "evidence_ids": [
+            "054f5bf3d0f1e79f25adc2d2",
+            "85618156c960ee842ec3bfb9",
+            "12298f8bbfb809616f47fcdf",
+            "1b2e0e8d1f5ec5a74323ac5c",
+            "684ce13ac448dc533c3068e5",
+            "fc16634f3691d147ab815d63",
+            "c63cdf689ee99a58820d6460",
+            "6b6d4ff1a0d81a3e1ba78359",
+            "7e106dc3c66bca4f7bfc506d"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14623.91
+        }
+      ],
+      "file": "references/03-macros-and-tokens.md",
+      "id": "claim-u-s1-07",
+      "inferred": false,
+      "kind": "example",
+      "semantic_unit_ids": [
+        "u-s1-07"
+      ],
+      "summary": "The standard library `vec!` macro demonstrates three-arm matching for empty, repeated-element, and list forms."
+    },
+    {
+      "anchor": "u-s1-08",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14663.11,
+          "evidence_ids": [
+            "4e128e100be523498ea7499a",
+            "0eb0071af965a60a140d6921",
+            "9e9197b7d05188a238c80adf",
+            "1159866b8c677967a0c1adfe",
+            "5405b65181ef019b6b483bcf",
+            "a7946810d480cb0d04b77ddc",
+            "f563223df28f723cf6340098"
+          ],
+          "modalities": [
+            "speech"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14646.55
+        }
+      ],
+      "file": "references/03-macros-and-tokens.md",
+      "id": "claim-u-s1-08",
+      "inferred": false,
+      "kind": "recommendation",
+      "semantic_unit_ids": [
+        "u-s1-08"
+      ],
+      "summary": "Inspect generated macro code with `cargo expand` (`cargo install cargo-expand`) formatted with `rustfmt`."
+    },
+    {
+      "anchor": "u-s1-09",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14685.67,
+          "evidence_ids": [
+            "b9046a0a4796cb49a4dfc896",
+            "53a1d4449edeb842ee6bad2c",
+            "7aedca4fb91588c7e17dbe59",
+            "6a7f017e2cab953b977e4b6c",
+            "9382a34225267ed7fdd8aaf7",
+            "c3eafa76cb288b9d86ad8396",
+            "1f44d284599e27a5464a70fb",
+            "324c9aabcc570dbe67310ce6",
+            "e346be4a2ac35286c6aed2ee",
+            "2944a86f34e38c32c30d3e87"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14663.11
+        }
+      ],
+      "file": "references/03-macros-and-tokens.md",
+      "id": "claim-u-s1-09",
+      "inferred": false,
+      "kind": "distinction",
+      "semantic_unit_ids": [
+        "u-s1-09"
+      ],
+      "summary": "Procedural macros are Rust functions transforming code in a separate crate (e.g., `#[derive(...)]`, `#[tokio::main]`), unlike declarative `macro_rules!`."
+    },
+    {
+      "anchor": "u-s1-10",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14713.51,
+          "evidence_ids": [
+            "1b8dd3bf389dcbd900bc829f",
+            "4e79c282aa1ee7329d0e351f",
+            "85a4cf3d510a7d7e84495ea7",
+            "35c72146b0919cd814e8b0f4",
+            "809ef4eef8d2bf7ec339f7ae",
+            "465a7890cfece1a4548295fb",
+            "f94a4d0bd2314ff14924a3ca",
+            "c424526f9c885ccea22f14fe",
+            "202b90dfe6f0607d06c0e0fa",
+            "caeb7fd9a6a44b01e78506ce",
+            "eee8a2343d27a12acd107288",
+            "35a4aadbe6c760d258cc89e8",
+            "80797eed953f3d8b1f186a19"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14685.67
+        }
+      ],
+      "file": "references/03-macros-and-tokens.md",
+      "id": "claim-u-s1-10",
+      "inferred": false,
+      "kind": "recommendation",
+      "semantic_unit_ids": [
+        "u-s1-10"
+      ],
+      "summary": "Prefer functions over macros for fixed typed arguments; reserve macros for variadic inputs, names/types, or item generation."
+    },
+    {
+      "anchor": "u-s3-02",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14991.27,
+          "evidence_ids": [
+            "7f7654294e55bce14fd7227f",
+            "13275b7c99c1e7415ab23d55",
+            "04890b6378bdd08d7623161d",
+            "2c2ed758955dd7a8a7e1233f",
+            "0412113a3523f2fd7de36245",
+            "0df1ae1ef8814888dcd9c2a0",
+            "e04886e0f6d03cee282716d1",
+            "6ae842c82bd00a4e9f518d6e",
+            "e84cfbc7abb6c42ba753bd8c",
+            "43c240d0505df25a48b46042",
+            "03ee9539c0b5f0af0b6a8c8f",
+            "e657dcea18c96c39e48dc7bc",
+            "20fb9bc9a9323a0366c3b575",
+            "d4aa6aa2ebc5494c749a6886"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14960.63
+        }
+      ],
+      "file": "references/03-macros-and-tokens.md",
+      "id": "claim-u-s3-02",
+      "inferred": false,
+      "kind": "claim",
+      "semantic_unit_ids": [
+        "u-s3-02"
+      ],
+      "summary": "Recap: `parcels-printer` isolates `unsafe extern \"C\"`, `CString`/`CStr`, and `cxb_free` so `parcels-cli` stays safe, while declarative macros manipulate syntax early."
+    },
+    {
+      "anchor": "u-s2-01",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14731.03,
+          "evidence_ids": [
+            "2cb54b2fa90ce502de14c7fd",
+            "a3d5779b71c11a1a8a338ae1",
+            "7905b8db4b22318f3f72bdfb",
+            "1e9622200473589147cf97ff",
+            "9e7f5c183dbe79d88129d352",
+            "ec463d081023484a36414d3d",
+            "29272a82e11a250212fd4d03",
+            "ba9484940beb83fbc59d3617"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14715.67
+        }
+      ],
+      "file": "references/04-rustc-pipeline-and-zero-cost.md",
+      "id": "claim-u-s2-01",
+      "inferred": false,
+      "kind": "question",
+      "semantic_unit_ids": [
+        "u-s2-01"
+      ],
+      "summary": "Why does a clean release build take minutes while a one-line edit in `parcels-core` yields a seconds-long debug rebuild?"
+    },
+    {
+      "anchor": "u-s2-03",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14766.31,
+          "evidence_ids": [
+            "04d3aca8e0ec97b27b738182",
+            "38c3c5f8b8e54205884e4829",
+            "515635da5f11286c2b2fc5fc",
+            "c8dbcee2e211af9b2bc389ef",
+            "beeff6de0dc44e46468fe090",
+            "4fe4607fea1c63349a6f4e4b",
+            "9e749a88e2537d16d8054640",
+            "6992d5c5e394d49c44e9a5c0",
+            "3d69f32489e08a6ef8f10256"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14749.51
+        }
+      ],
+      "file": "references/04-rustc-pipeline-and-zero-cost.md",
+      "id": "claim-u-s2-03",
+      "inferred": false,
+      "kind": "definition",
+      "semantic_unit_ids": [
+        "u-s2-03"
+      ],
+      "summary": "Stage 3 (AST): Parsing arranges tokens into the Abstract Syntax Tree; macros are expanded and names resolved here."
+    },
+    {
+      "anchor": "u-s2-04",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14787.43,
+          "evidence_ids": [
+            "6992d5c5e394d49c44e9a5c0",
+            "4c7adfc7745e356afb0e0ca4",
+            "fa1d41e20d5e46d0289449ed",
+            "de16c9816042dc6789f620c0",
+            "1d41423da4eaf1a2c0f00a6f",
+            "fddc56996ece804d61803f4c",
+            "a3c705ee5c19c6d6d41915b6",
+            "917eaa931a9a5f7c331c62a4",
+            "5bc79b27cdc67b811f23ac4b",
+            "6bd654924e11a15495c00bb8",
+            "1a836c9c49ef63c8d492b06b"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14766.31
+        }
+      ],
+      "file": "references/04-rustc-pipeline-and-zero-cost.md",
+      "id": "claim-u-s2-04",
+      "inferred": false,
+      "kind": "definition",
+      "semantic_unit_ids": [
+        "u-s2-04"
+      ],
+      "summary": "Stage 4 (HIR): High-level Intermediate Representation desugars constructs like `for` loops and runs type checking and inference."
+    },
+    {
+      "anchor": "u-s2-05",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14805.19,
+          "evidence_ids": [
+            "6bd654924e11a15495c00bb8",
+            "b3e32cd730e8472334452aca",
+            "aef6d67a395e83f83220fcc1",
+            "f5c5f50fac3e3a3345d52b79",
+            "3b0f400729e9f61012cee0c6",
+            "b25888f5f1fbf2dc57779ee1",
+            "dbcba93c1ed1efbd59f7357b",
+            "fa547874aaf46e948160d0c1"
+          ],
+          "modalities": [
+            "speech"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14787.43
+        }
+      ],
+      "file": "references/04-rustc-pipeline-and-zero-cost.md",
+      "id": "claim-u-s2-05",
+      "inferred": false,
+      "kind": "definition",
+      "semantic_unit_ids": [
+        "u-s2-05"
+      ],
+      "summary": "Stage 5 (MIR): Mid-level Intermediate Representation breaks functions into basic steps and jumps where the borrow checker runs."
+    },
+    {
+      "anchor": "u-s2-06",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14828.39,
+          "evidence_ids": [
+            "fa547874aaf46e948160d0c1",
+            "ce795fa4654272125fd8020a",
+            "d2766e41146cc0e6f2426150",
+            "3924ef484750375bfec5c908",
+            "623c0a58bc06a2625558c777",
+            "b77ad98f0ee26be90ead8d3d",
+            "6b6c7d806cd0c7f579cfd7cb",
+            "436aa43dde58a7a1db6adc1c",
+            "82d495ab3d00269ed9b7b707",
+            "3ca71eaeda351988b9a2d3c7"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14805.19
+        }
+      ],
+      "file": "references/04-rustc-pipeline-and-zero-cost.md",
+      "id": "claim-u-s2-06",
+      "inferred": false,
+      "kind": "definition",
+      "semantic_unit_ids": [
+        "u-s2-06"
+      ],
+      "summary": "Stages 6–7 (LLVM IR & Linking): `rustc` lowers MIR to LLVM IR, LLVM optimizes and emits machine code, and the linker builds the final binary."
+    },
+    {
+      "anchor": "u-s2-07",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14850.15,
+          "evidence_ids": [
+            "82d495ab3d00269ed9b7b707",
+            "e40558d141417139c169980e",
+            "22c4d32bcbcbdc7a6de038a4",
+            "ddb83409ab15dbc7fc2b480d",
+            "8949ba135abbcfed4988cdf6",
+            "941b8646da322168a86a628c",
+            "7cbc17163ee986ccc0a95ccb",
+            "cdcf26a4118512675f7e6b76",
+            "102d58d8fea8b72f77b955c8"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14828.39
+        }
+      ],
+      "file": "references/04-rustc-pipeline-and-zero-cost.md",
+      "id": "claim-u-s2-07",
+      "inferred": false,
+      "kind": "definition",
+      "semantic_unit_ids": [
+        "u-s2-07"
+      ],
+      "summary": "Monomorphization generates separate type-specialized machine-code copies of generic functions on the way to LLVM."
+    },
+    {
+      "anchor": "u-s2-08",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14867.43,
+          "evidence_ids": [
+            "038c045a994fedfc18161fc1",
+            "261bc9da66e2c47c9c187dec",
+            "f7ad5343b88fe106a4c261e7",
+            "dc1e3d0fa713a9fd6ec22509",
+            "3aedf3e2ff3befa25690242f",
+            "d344c6eb92d462c3bac13190",
+            "16b36e5dee51a48a65cbf1b9",
+            "f6cd10a5bb4deac80350ccc2",
+            "dd18a71d1ef6da5f16e85491"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14850.15
+        }
+      ],
+      "file": "references/04-rustc-pipeline-and-zero-cost.md",
+      "id": "claim-u-s2-08",
+      "inferred": false,
+      "kind": "reason",
+      "semantic_unit_ids": [
+        "u-s2-08"
+      ],
+      "summary": "Compile times are dominated by monomorphized generic copies, LLVM release optimizations, procedural macro execution, and initial dependency builds."
+    },
+    {
+      "anchor": "u-s2-09",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14892.71,
+          "evidence_ids": [
+            "f6cd10a5bb4deac80350ccc2",
+            "90a7e3577ae65bfaf6edb49e",
+            "cbeee468a3179cd65003be82",
+            "7ace76529fb6f585e5f52425",
+            "5aaa3dc8941e5e194d0f98e2",
+            "6685b973ab608aeedd4dcf91",
+            "6e651a48768fb1446d7b0e77",
+            "8c9331ed8860597df68d7254",
+            "e89c0034700b573383975c6e",
+            "1eb1964efaae2d61f9543c36",
+            "ed09121e5b16cc800d27aef7",
+            "0315a1ac814e75f9b1d7482c"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14867.43
+        }
+      ],
+      "file": "references/04-rustc-pipeline-and-zero-cost.md",
+      "id": "claim-u-s2-09",
+      "inferred": false,
+      "kind": "recommendation",
+      "semantic_unit_ids": [
+        "u-s2-09"
+      ],
+      "summary": "Cargo crate reuse, incremental compilation (`dev` default), parallel workspace crate builds, and `cargo check` accelerate iteration."
+    },
+    {
+      "anchor": "u-s2-10",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14920.71,
+          "evidence_ids": [
+            "91e8cd5ffae34b6c8e9c02d5",
+            "bb237bb665063d4efe8330df",
+            "9716eb6ceaf79e70358241bf",
+            "dfcc4081966e11e597c10bb8",
+            "2aa748635b6b2aca409a9880",
+            "e07ce3ab0e26de2cc774cbbd",
+            "30a8800ab48be8cccb40c1c9",
+            "2cc7061fa4262ab9c3f0ba11",
+            "68a4fee1937422aecae458bb",
+            "d6af9518d3fe5675fbf99fa7",
+            "07434ba03ef4cb54128330b6",
+            "ed89b389290223b164c9e742",
+            "c9edc9f0ec27fc5b8a549f3f"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14892.71
+        }
+      ],
+      "file": "references/04-rustc-pipeline-and-zero-cost.md",
+      "id": "claim-u-s2-10",
+      "inferred": false,
+      "kind": "definition",
+      "semantic_unit_ids": [
+        "u-s2-10"
+      ],
+      "summary": "\"Zero-cost abstractions\" means using an abstraction adds no runtime overhead compared with equivalent hand-written code."
+    },
+    {
+      "anchor": "u-s2-11",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14940.0,
+          "evidence_ids": [
+            "2137745c3c38b46ed595dcf3",
+            "b2ae4b987b4a309489cced62",
+            "0c5f2c461956347d80a7bb9f",
+            "3d8edcf1bea632e6c7b5c69a",
+            "8cde416cb5e983039d3a58ab",
+            "d5d38a072de371b159c81072",
+            "0fcd7c06f1625ed679675ee8",
+            "f8f55aab08b39ff439f8e42c",
+            "15f0ec9b0a85720bac8a7388",
+            "e1fe20d1e3b60408440ad1d8"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14920.71
+        }
+      ],
+      "file": "references/04-rustc-pipeline-and-zero-cost.md",
+      "id": "claim-u-s2-11",
+      "inferred": false,
+      "kind": "qualification",
+      "semantic_unit_ids": [
+        "u-s2-11"
+      ],
+      "summary": "Zero-cost abstractions are not \"free\": cost shifts to compile time and binary size, debug builds run slower, and optimization must be measured."
+    },
+    {
+      "anchor": "u-s3-03",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 15005.99,
+          "evidence_ids": [
+            "20fb9bc9a9323a0366c3b575",
+            "a6110f3309af8b94aae2c537",
+            "332af4057c8635ab2f91283b",
+            "595ef6e79d78bd638ea87cd6",
+            "31ceafb71de38d10c02221d4",
+            "661dd4c49a44fd00a1009932"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14991.27
+        }
+      ],
+      "file": "references/04-rustc-pipeline-and-zero-cost.md",
+      "id": "claim-u-s3-03",
+      "inferred": false,
+      "kind": "claim",
+      "semantic_unit_ids": [
+        "u-s3-03"
+      ],
+      "summary": "Recap: Compilation moves from tokens to machine code with MIR borrow checking before LLVM, trading compile time and binary size for zero runtime overhead."
+    },
+    {
+      "anchor": "phase-1-isolate-unsafe-and-c-ffi",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14278.71,
+          "evidence_ids": [
+            "d2d251bc297e4802348e9d0c",
+            "ce6ffb53c61948fb7e4bbbf4",
+            "6cadb40b63779251c29cd734",
+            "705e00a7f78eb634ea139434"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14273.19
+        }
+      ],
+      "file": "references/05-apply-playbook.md",
+      "id": "claim-apply-ffi-isolation",
+      "inferred": false,
+      "kind": "recommendation",
+      "semantic_unit_ids": [
+        "u-s0-02"
+      ],
+      "summary": "Operational playbook isolates all unsafe extern \"C\", build.rs, and CString/CStr FFI logic inside parcels-printer so parcels-cli contains zero unsafe."
+    },
+    {
+      "anchor": "validation",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14242.87,
+          "evidence_ids": [
+            "44459d30743ac343adf6f7c1",
+            "7cb2b35d21d0ae237b563b90",
+            "ad874205c603cce621e634fe",
+            "2f0f0668e8620f07795784f1",
+            "7bdd980bad9741038c162659",
+            "796fab10a32a7b3aed45d160",
+            "db6f60fbad026226945be1b6",
+            "8d51420205786faa67a33a26",
+            "bfa64a442e93e1010290f8cc",
+            "58afc76c859c5c33397d225b",
+            "ce910cd8f9e9cb4409faa963",
+            "371c2d3295a7f5b98db7f71b"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14216.71
+        }
+      ],
+      "file": "references/05-apply-playbook.md",
+      "id": "claim-apply-validation-miri",
+      "inferred": false,
+      "kind": "qualification",
+      "semantic_unit_ids": [
+        "su-45"
+      ],
+      "summary": "Validation workflow runs cargo check, cargo expand, cargo test, and cargo +nightly miri test on pure-Rust unsafe paths (bounded to tested paths)."
+    },
+    {
+      "anchor": "drill-1-spot-what-unsafe-checks-vs-permits",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14051.99,
+          "evidence_ids": [
+            "56465758b85c09b3de4c5c62",
+            "93028c8b9393904a9ed33618",
+            "fa6da1c144f69da8350c0a76",
+            "b03d354a83bce2b84e9420d7",
+            "a3b802c4bb87b2d32d31a991",
+            "801f5c909912c3ccddac3145",
+            "c93055904b4f0a9a3d047b56",
+            "19468fd12f00c953fe0c8875",
+            "8f67e8397b225a8ce7b3a2f1",
+            "145e13fbf5a7c08fb16534fc",
+            "ab327df837b51c2436e86e7b",
+            "17507cbe4106409b7eb07c8c",
+            "b166f664601aa81f4477c636"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14020.71
+        }
+      ],
+      "file": "references/06-practice-drills.md",
+      "id": "claim-practice-drills-unsafe-ffi",
+      "inferred": true,
+      "kind": "inferred-practice",
+      "semantic_unit_ids": [
+        "su-37"
+      ],
+      "summary": "[Inferred Practice Exercise] Drills and capstone challenge learners to diagnose E0499 inside unsafe, fix Rust 2024 static mut/unsafe fn rules, repair CString/cxb_free FFI bugs, author hygienic macro_rules!, and trace rustc stages without leaking solutions."
+    },
+    {
+      "anchor": "scored-rubric-100-points-total",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14403.91,
+          "evidence_ids": [
+            "aafb392adb6dca7fcff93b00",
+            "3c170415a14b9f1a6a72280a",
+            "bd4717a025551c999f273995",
+            "d83e79e16d9b5172a4e79298",
+            "81cc71493ccbc5a47bc1e888",
+            "68a45237c561bd2b7edb94b9",
+            "004a5dae9fa22aaa9377f185",
+            "7b18b63438c2bf7820b59e33"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14386.95
+        }
+      ],
+      "file": "references/07-practice-solutions-rubric.md",
+      "id": "claim-practice-solutions-rubric",
+      "inferred": true,
+      "kind": "inferred-practice",
+      "semantic_unit_ids": [
+        "u-s0-11"
+      ],
+      "summary": "[Inferred Solution & Scored Rubric] After-attempt worked solutions and 100-point rubric verify E0499/Rust 2024 fixes, CString lifetime & cxb_free symmetry, macro_rules! hygiene, and Miri/zero-cost bounds."
+    },
+    {
+      "anchor": "1-quick-reference-unsafe-rust",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14081.43,
+          "evidence_ids": [
+            "b7045f09dd13f9c0a8968c9f",
+            "8853fb6be1380f0fddcb4e80",
+            "f5eed4e4c1b51876f5793041",
+            "370d00b40ff52e3e23655076",
+            "84e84d48045d682219e2088e",
+            "20def97b6a9713c83ae0a476",
+            "b939bc70ae2cb73edb31a5b2",
+            "e116af579bf96af250f40e9a",
+            "115143f28b2e69206c1e6744",
+            "c53c237bc4274c2f3c7c3b95",
+            "1b62cb93e9bc973923180d03",
+            "de231f803bc42407373b99c7",
+            "1c7ffb493fa11cc0a5d8e01e"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14051.99
+        }
+      ],
+      "file": "references/08-quick-reference-and-decisions.md",
+      "id": "claim-ref-five-ops-and-decisions",
+      "inferred": false,
+      "kind": "definition",
+      "semantic_unit_ids": [
+        "su-38"
+      ],
+      "summary": "Quick-reference tables summarize unsafe's exact five operations, std::ffi/CString/CStr FFI rules, macro fragment specifiers, rustc's 7-stage pipeline, and fn-vs-macro decision rules."
+    },
+    {
+      "anchor": "decision-rule-3-regular-fn-vs-macro_rules",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14713.51,
+          "evidence_ids": [
+            "1b8dd3bf389dcbd900bc829f",
+            "4e79c282aa1ee7329d0e351f",
+            "85a4cf3d510a7d7e84495ea7",
+            "35c72146b0919cd814e8b0f4",
+            "809ef4eef8d2bf7ec339f7ae",
+            "465a7890cfece1a4548295fb",
+            "f94a4d0bd2314ff14924a3ca",
+            "c424526f9c885ccea22f14fe",
+            "202b90dfe6f0607d06c0e0fa",
+            "caeb7fd9a6a44b01e78506ce",
+            "eee8a2343d27a12acd107288",
+            "35a4aadbe6c760d258cc89e8",
+            "80797eed953f3d8b1f186a19"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14685.67
+        }
+      ],
+      "file": "references/08-quick-reference-and-decisions.md",
+      "id": "claim-ref-fn-vs-macro-rule",
+      "inferred": false,
+      "kind": "recommendation",
+      "semantic_unit_ids": [
+        "u-s1-10"
+      ],
+      "summary": "Decision rules prefer regular functions for fixed typed arguments and reserve macro_rules! for variadic inputs, ident/ty arguments, or item generation."
+    },
+    {
+      "anchor": "module-12-intro",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14006.0,
+          "evidence_ids": [
+            "67e84b9c04e0d5f798900750",
+            "6172bc9b4c59e9cc73f2b832",
+            "53b48c100f2a842a239d0c2c",
+            "662e8c478235f4866cf63537",
+            "ce6bcee7b41393896218d813",
+            "2fb48173c2f398749d1fa2c8",
+            "d3c2a3dfaf9fc27bee0aa22f",
+            "45c62a4d42474e197778b0a8",
+            "5705019712ea3fa6570790bf",
+            "6fa1e751056afae1931e1ddf",
+            "fcbfdcf8e6c5542c2adc6c58",
+            "57513efd12403649e3d963fe",
+            "b900635bad2cfaf85b309e97",
+            "c4484b1f4f8320dbd32935c9",
+            "4c07101a8e1da1696c713f01"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 13973.0
+        }
+      ],
+      "file": "references/09-source-faithful-track.md",
+      "id": "claim-track-source-faithful",
+      "inferred": false,
+      "kind": "claim",
+      "semantic_unit_ids": [
+        "su-35"
+      ],
+      "summary": "Chronological Module 12 lecture progression covering Intro, Lecture 60 (Unsafe Rust), Lecture 61 (Calling C with FFI), Lecture 62 (Declarative Macros), Lecture 63 (How the Compiler Works), and Recap."
+    },
+    {
+      "anchor": "step-1-workshop-goal-and-crate-architecture",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14480.79,
+          "evidence_ids": [
+            "f75e0600fe4cfe6f413e85e8",
+            "82f94c2b2cc6ff1923e969db",
+            "1335f1c7add367405c7d9ce6",
+            "19391588424db3b200361789",
+            "2a3613d5c23b14709fdc5f6f",
+            "df995d04a94a1cffe3326c51",
+            "705e00a7f78eb634ea139434"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14464.39
+        }
+      ],
+      "file": "references/10-application-first-track.md",
+      "id": "claim-track-application-first",
+      "inferred": false,
+      "kind": "example",
+      "semantic_unit_ids": [
+        "u-s0-16"
+      ],
+      "summary": "Application-first workshop progression starting with parcels-printer C FFI and parcels-cli integration, then auditing unsafe/Miri, authoring macros, and tracing rustc internals."
+    },
+    {
+      "anchor": "core-principles",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14051.99,
+          "evidence_ids": [
+            "56465758b85c09b3de4c5c62",
+            "93028c8b9393904a9ed33618",
+            "fa6da1c144f69da8350c0a76",
+            "b03d354a83bce2b84e9420d7",
+            "a3b802c4bb87b2d32d31a991",
+            "801f5c909912c3ccddac3145",
+            "c93055904b4f0a9a3d047b56",
+            "19468fd12f00c953fe0c8875",
+            "8f67e8397b225a8ce7b3a2f1",
+            "145e13fbf5a7c08fb16534fc",
+            "ab327df837b51c2436e86e7b",
+            "17507cbe4106409b7eb07c8c",
+            "b166f664601aa81f4477c636"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14020.71
+        }
+      ],
+      "file": "SKILL.md",
+      "id": "claim-skill-unsafe-checks",
+      "inferred": false,
+      "kind": "counterpoint",
+      "semantic_unit_ids": [
+        "su-37"
+      ],
+      "summary": "unsafe does not disable borrow checking or type checking; it only unlocks five specific operations, so safe wrappers must enforce invariants and document // SAFETY:."
+    },
+    {
+      "anchor": "core-principles",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14137.03,
+          "evidence_ids": [
+            "47e6d23c7e43156a68f98ce9",
+            "3f02bd2a3b32f7f178182ba3",
+            "9c4b10e5466196e58f6be965",
+            "34a2c2fafa2f5d78c6f8085d",
+            "67cf5916239873eecbd5e0a3",
+            "e944579078641e892ced313b",
+            "71f843e0a34c11b1d02d1606",
+            "a2eac1b03444c17332694198",
+            "6f71e81f343bdca0e600378e",
+            "300fab4db90b1d55c1ea0ef2"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14113.35
+        }
+      ],
+      "file": "SKILL.md",
+      "id": "claim-skill-ub-miri",
+      "inferred": false,
+      "kind": "warning",
+      "semantic_unit_ids": [
+        "su-40"
+      ],
+      "summary": "Violating invariants in unsafe causes Undefined Behavior that can pass tests yet miscompile in --release; test pure-Rust unsafe paths with cargo +nightly miri test."
+    },
+    {
+      "anchor": "core-principles",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14278.71,
+          "evidence_ids": [
+            "d2d251bc297e4802348e9d0c",
+            "ce6ffb53c61948fb7e4bbbf4",
+            "6cadb40b63779251c29cd734",
+            "705e00a7f78eb634ea139434"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14273.19
+        }
+      ],
+      "file": "SKILL.md",
+      "id": "claim-skill-ffi-isolation",
+      "inferred": false,
+      "kind": "recommendation",
+      "semantic_unit_ids": [
+        "u-s0-02"
+      ],
+      "summary": "Isolate all unsafe C FFI bindings (unsafe extern \"C\", std::ffi, CString/CStr, build.rs) inside one dedicated crate (parcels-printer) so consumers (parcels-cli) stay 100% safe."
+    },
+    {
+      "anchor": "core-principles",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14441.19,
+          "evidence_ids": [
+            "604c8661b4c53f9eb9c9a4b2",
+            "cc73869da0e28952c47c2667",
+            "53b9cd61d6cb97bc3f851ab0",
+            "2e4a96b543a23fc6a580a929",
+            "02b03920a85406e111bea7c4",
+            "b3a496439a7d9a6579e84954",
+            "cca8044f5327697d08d502f8",
+            "3df423b24d725dbbd66317c0"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14426.39
+        }
+      ],
+      "file": "SKILL.md",
+      "id": "claim-skill-allocator-symmetry",
+      "inferred": false,
+      "kind": "warning",
+      "semantic_unit_ids": [
+        "u-s0-13"
+      ],
+      "summary": "Preserve allocator symmetry across FFI: copy C-owned strings into Rust Strings via CStr::from_ptr before freeing the C pointer once with the C library's free function."
+    },
+    {
+      "anchor": "core-principles",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14713.51,
+          "evidence_ids": [
+            "1b8dd3bf389dcbd900bc829f",
+            "4e79c282aa1ee7329d0e351f",
+            "85a4cf3d510a7d7e84495ea7",
+            "35c72146b0919cd814e8b0f4",
+            "809ef4eef8d2bf7ec339f7ae",
+            "465a7890cfece1a4548295fb",
+            "f94a4d0bd2314ff14924a3ca",
+            "c424526f9c885ccea22f14fe",
+            "202b90dfe6f0607d06c0e0fa",
+            "caeb7fd9a6a44b01e78506ce",
+            "eee8a2343d27a12acd107288",
+            "35a4aadbe6c760d258cc89e8",
+            "80797eed953f3d8b1f186a19"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14685.67
+        }
+      ],
+      "file": "SKILL.md",
+      "id": "claim-skill-macros-vs-fn",
+      "inferred": false,
+      "kind": "recommendation",
+      "semantic_unit_ids": [
+        "u-s1-10"
+      ],
+      "summary": "macro_rules! is hygienic and operates on tokens (enabling variadics, ident, and ty), but prefer regular functions for fixed typed arguments to keep compiler errors clear."
+    },
+    {
+      "anchor": "core-principles",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 14805.19,
+          "evidence_ids": [
+            "6bd654924e11a15495c00bb8",
+            "b3e32cd730e8472334452aca",
+            "aef6d67a395e83f83220fcc1",
+            "f5c5f50fac3e3a3345d52b79",
+            "3b0f400729e9f61012cee0c6",
+            "b25888f5f1fbf2dc57779ee1",
+            "dbcba93c1ed1efbd59f7357b",
+            "fa547874aaf46e948160d0c1"
+          ],
+          "modalities": [
+            "speech"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 14787.43
+        }
+      ],
+      "file": "SKILL.md",
+      "id": "claim-skill-rustc-pipeline",
+      "inferred": false,
+      "kind": "definition",
+      "semantic_unit_ids": [
+        "u-s2-05"
+      ],
+      "summary": "rustc lowers source through tokens -> AST (macro expansion) -> HIR (type check) -> MIR (borrow check) -> LLVM IR (monomorphization & codegen), trading compile time and size for zero runtime overhead."
+    }
+  ],
+  "course_coverage": {
+    "entries": [
+      {
+        "detail_digest": "b6d57c57622826eda936f2bd",
+        "inspection_key": null,
+        "key": "active-f182bb557877e5a8f77a33ee",
+        "kind": "active-source",
+        "ordinal": null,
+        "platform": "youtube",
+        "source_id": "youtube-7eInvwz7m7U",
+        "status": "accessible",
+        "title": "RUST Full Course in 4 Hours [FREE]",
+        "workspace_coverage": "complete"
+      },
+      {
+        "detail_digest": "354da0acc725f72d18ae5f52",
+        "inspection_key": "input-c8235f878b661001b7a6fa1a",
+        "key": "inspection-f13d4491141648a094b0b5e9",
+        "kind": "inspection-entry",
+        "ordinal": 1,
+        "platform": "youtube",
+        "source_id": "youtube-7eInvwz7m7U",
+        "status": "accessible",
+        "title": "RUST Full Course in 4 Hours [FREE]",
+        "workspace_coverage": null
+      }
+    ],
+    "input_count": 1,
+    "input_fingerprint": "1b90d234dc5e2fc2d3b4dae9",
+    "inspections": [
+      {
+        "accessible_entries": 1,
+        "completeness_proven": true,
+        "disclaimer_digest": null,
+        "expected_entries": 1,
+        "failed_entries": 0,
+        "inaccessible_entries": 0,
+        "key": "input-c8235f878b661001b7a6fa1a",
+        "platform": "youtube"
+      }
+    ],
+    "schema_version": 1,
+    "state": "complete",
+    "workspace_job_id": "b5dcbdc193644aa5f70d"
+  },
+  "schema_version": 2,
+  "semantic_relations": [
+    {
+      "explanation": "Clarifies that while C calls require unsafe, unsafe blocks still enforce borrow checking.",
+      "from_unit_id": "su-37",
+      "kind": "qualifies",
+      "to_unit_id": "su-36"
+    },
+    {
+      "explanation": "Enumerates the exact five operations allowed inside unsafe.",
+      "from_unit_id": "su-38",
+      "kind": "explains",
+      "to_unit_id": "su-37"
+    },
+    {
+      "explanation": "Details raw pointer creation and dereferencing as the most common unsafe operation.",
+      "from_unit_id": "su-39",
+      "kind": "exemplifies",
+      "to_unit_id": "su-38"
+    },
+    {
+      "explanation": "Explains why dereferencing invalid raw pointers causes Undefined Behavior.",
+      "from_unit_id": "su-40",
+      "kind": "explains",
+      "to_unit_id": "su-39"
+    },
+    {
+      "explanation": "Wrapping minimal unsafe blocks behind safe invariant checks and // SAFETY: comments mitigates UB risk.",
+      "from_unit_id": "su-41",
+      "kind": "answers",
+      "to_unit_id": "su-40"
+    },
+    {
+      "explanation": "Recommends safe .get() over .get_unchecked() in real code despite the pedagogical example.",
+      "from_unit_id": "su-42",
+      "kind": "qualifies",
+      "to_unit_id": "su-41"
+    },
+    {
+      "explanation": "Contrasts safe wrappers containing unsafe blocks with unsafe fn declarations that delegate invariant obligations to callers.",
+      "from_unit_id": "su-43",
+      "kind": "contrasts-with",
+      "to_unit_id": "su-41"
+    },
+    {
+      "explanation": "Advises against static mut (and notes Rust 2024 reference error) in favor of atomics or Mutexes.",
+      "from_unit_id": "su-44",
+      "kind": "qualifies",
+      "to_unit_id": "su-38"
+    },
+    {
+      "explanation": "Miri dynamically detects UB in unsafe test paths at runtime.",
+      "from_unit_id": "su-45",
+      "kind": "supports",
+      "to_unit_id": "su-40"
+    },
+    {
+      "explanation": "Explains the extern \"C\" ABI contract isolated inside parcels-printer.",
+      "from_unit_id": "u-s0-03",
+      "kind": "explains",
+      "to_unit_id": "u-s0-02"
+    },
+    {
+      "explanation": "Edition 2024 requires unsafe extern \"C\" and warns of UB on signature mismatch.",
+      "from_unit_id": "u-s0-04",
+      "kind": "qualifies",
+      "to_unit_id": "u-s0-03"
+    },
+    {
+      "explanation": "Clarifies that functions in unsafe extern \"C\" stay unsafe unless marked safe.",
+      "from_unit_id": "u-s0-05",
+      "kind": "qualifies",
+      "to_unit_id": "u-s0-04"
+    },
+    {
+      "explanation": "Converting &str to CString relies on the null-termination distinction.",
+      "from_unit_id": "u-s0-09",
+      "kind": "depends-on",
+      "to_unit_id": "u-s0-08"
+    },
+    {
+      "explanation": "Justifies safety invariants and mutex locking around cxb_print.",
+      "from_unit_id": "u-s0-10",
+      "kind": "supports",
+      "to_unit_id": "u-s0-09"
+    },
+    {
+      "explanation": "Contrasts the dangling temporary CString pitfall against holding c_text in a variable.",
+      "from_unit_id": "u-s0-11",
+      "kind": "contrasts-with",
+      "to_unit_id": "u-s0-10"
+    },
+    {
+      "explanation": "Requires freeing the borrowed error pointer via cxb_free after copying into String.",
+      "from_unit_id": "u-s0-13",
+      "kind": "qualifies",
+      "to_unit_id": "u-s0-12"
+    },
+    {
+      "explanation": "Shows parcels-cli calling print_label with zero unsafe code.",
+      "from_unit_id": "u-s0-16",
+      "kind": "exemplifies",
+      "to_unit_id": "u-s0-02"
+    },
+    {
+      "explanation": "Details the second arm of label! matching one or more lines.",
+      "from_unit_id": "u-s1-02",
+      "kind": "supports",
+      "to_unit_id": "u-s1-01"
+    },
+    {
+      "explanation": "Explains why local `text` inside label! does not collide with caller's `text`.",
+      "from_unit_id": "u-s1-03",
+      "kind": "explains",
+      "to_unit_id": "u-s1-02"
+    },
+    {
+      "explanation": "Demonstrates `expr` and `ident` fragment specifiers in field_line!.",
+      "from_unit_id": "u-s1-05",
+      "kind": "exemplifies",
+      "to_unit_id": "u-s1-04"
+    },
+    {
+      "explanation": "Demonstrates `ident` and `ty` fragment specifiers in id_type!.",
+      "from_unit_id": "u-s1-06",
+      "kind": "exemplifies",
+      "to_unit_id": "u-s1-04"
+    },
+    {
+      "explanation": "Advises preferring regular functions over macros unless macro-only syntax features are needed.",
+      "from_unit_id": "u-s1-10",
+      "kind": "qualifies",
+      "to_unit_id": "u-s1-09"
+    },
+    {
+      "explanation": "Explains why macros can pass field names and types: macro_rules! operates on tokens.",
+      "from_unit_id": "u-s2-02",
+      "kind": "explains",
+      "to_unit_id": "u-s1-05"
+    },
+    {
+      "explanation": "Parsing builds the AST from tokens produced by lexing.",
+      "from_unit_id": "u-s2-03",
+      "kind": "depends-on",
+      "to_unit_id": "u-s2-02"
+    },
+    {
+      "explanation": "HIR lowers the macro-expanded, name-resolved AST.",
+      "from_unit_id": "u-s2-04",
+      "kind": "depends-on",
+      "to_unit_id": "u-s2-03"
+    },
+    {
+      "explanation": "MIR lowers type-checked HIR for borrow checking.",
+      "from_unit_id": "u-s2-05",
+      "kind": "depends-on",
+      "to_unit_id": "u-s2-04"
+    },
+    {
+      "explanation": "LLVM IR lowering and linking follow borrow-checked MIR.",
+      "from_unit_id": "u-s2-06",
+      "kind": "depends-on",
+      "to_unit_id": "u-s2-05"
+    },
+    {
+      "explanation": "Monomorphization duplicates generics before LLVM emits machine code.",
+      "from_unit_id": "u-s2-07",
+      "kind": "explains",
+      "to_unit_id": "u-s2-06"
+    },
+    {
+      "explanation": "Explains why clean release builds take minutes.",
+      "from_unit_id": "u-s2-08",
+      "kind": "answers",
+      "to_unit_id": "u-s2-01"
+    },
+    {
+      "explanation": "Explains why incremental one-line debug edits take seconds.",
+      "from_unit_id": "u-s2-09",
+      "kind": "answers",
+      "to_unit_id": "u-s2-01"
+    },
+    {
+      "explanation": "Clarifies compile-time/binary-size cost, debug-build slowness, and non-absolute optimizer guarantees.",
+      "from_unit_id": "u-s2-11",
+      "kind": "qualifies",
+      "to_unit_id": "u-s2-10"
+    },
+    {
+      "explanation": "Module 11's unsafe rules and Miri UB detection underpin Module 12's isolated unsafe C FFI wrapper crate (parcels-printer).",
+      "from_unit_id": "su-45",
+      "kind": "supports",
+      "to_unit_id": "u-s0-02"
+    }
+  ],
+  "semantic_units": [
+    {
+      "confidence": "high",
+      "disposition": "included",
+      "end": 13974.23,
+      "evidence_ids": [
+        "69d0732338cc7728e38ccaa7",
+        "e7d2bd5751f48d8fc4d94aab",
+        "99f32c104c870302c4ea7fb8",
+        "bb57f86755cbdd86bdeaa38e"
+      ],
+      "id": "su-34",
+      "inferred": false,
+      "kind": "claim",
+      "materiality": "contextual",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 13967.11,
+      "summary": "Module 12 introduces a label printer driven by a C library and shows how Rust interfaces with it safely."
+    },
+    {
+      "confidence": "high",
+      "detail": "Roadmap visual lists four stages: 1. Unsafe Rust, 2. Calling C (main.rs -> scan-safe -> libscan), 3. Macros, 4. Machine Code (zero-cost abstractions).",
+      "disposition": "included",
+      "end": 14006.0,
+      "evidence_ids": [
+        "67e84b9c04e0d5f798900750",
+        "6172bc9b4c59e9cc73f2b832",
+        "53b48c100f2a842a239d0c2c",
+        "662e8c478235f4866cf63537",
+        "ce6bcee7b41393896218d813",
+        "2fb48173c2f398749d1fa2c8",
+        "d3c2a3dfaf9fc27bee0aa22f",
+        "45c62a4d42474e197778b0a8",
+        "5705019712ea3fa6570790bf",
+        "6fa1e751056afae1931e1ddf",
+        "fcbfdcf8e6c5542c2adc6c58",
+        "57513efd12403649e3d963fe",
+        "b900635bad2cfaf85b309e97",
+        "c4484b1f4f8320dbd32935c9",
+        "4c07101a8e1da1696c713f01"
+      ],
+      "id": "su-35",
+      "inferred": false,
+      "kind": "claim",
+      "materiality": "contextual",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 13973.0,
+      "summary": "Module 12 covers what unsafe allows and still checks, wrapping a C library inside one safe crate (e.g., scan-safe over libscan), multi-pattern declarative macros, and compilation from text to machine code."
+    },
+    {
+      "confidence": "high",
+      "detail": "Slide shows `unsafe { lk_print_label(weight); }` calling into vendor package `labelkit` (`labelkit.h`, `labelkit.c`, `labelkit.lib`).",
+      "disposition": "included",
+      "end": 14020.71,
+      "evidence_ids": [
+        "c4484b1f4f8320dbd32935c9",
+        "9b7e5cf0002ae663080069bc",
+        "159056eeebf467018180d1a3",
+        "a57badf8b108de88784e0994",
+        "da19712bb3f8aef48db7ff4e",
+        "3ad857d962885425d177dec5",
+        "0fae03e64f9eb033afb589fa"
+      ],
+      "id": "su-36",
+      "inferred": false,
+      "kind": "example",
+      "materiality": "supporting",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 14005.67,
+      "summary": "Calling a vendor's C library (such as CXB Parcels' labelkit function lk_print_label) requires an unsafe block because the Rust compiler cannot check C code."
+    },
+    {
+      "confidence": "high",
+      "detail": "Rebuts the common misconception that unsafe turns off all checks. Putting `let a = &mut weights; let b = &mut weights;` inside `unsafe { ... }` still triggers E0499 plus a warning that the unsafe block is unnecessary.",
+      "disposition": "included",
+      "end": 14051.99,
+      "evidence_ids": [
+        "56465758b85c09b3de4c5c62",
+        "93028c8b9393904a9ed33618",
+        "fa6da1c144f69da8350c0a76",
+        "b03d354a83bce2b84e9420d7",
+        "a3b802c4bb87b2d32d31a991",
+        "801f5c909912c3ccddac3145",
+        "c93055904b4f0a9a3d047b56",
+        "19468fd12f00c953fe0c8875",
+        "8f67e8397b225a8ce7b3a2f1",
+        "145e13fbf5a7c08fb16534fc",
+        "ab327df837b51c2436e86e7b",
+        "17507cbe4106409b7eb07c8c",
+        "b166f664601aa81f4477c636"
+      ],
+      "id": "su-37",
+      "inferred": false,
+      "kind": "counterpoint",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 14020.71,
+      "summary": "An unsafe block does not disable Rust's borrow checker or other checks; it only unlocks five extra operations, so two &mut borrows inside unsafe still fail cargo check with E0499."
+    },
+    {
+      "confidence": "high",
+      "detail": "1) Dereference a raw pointer (`*p`); 2) Call an `unsafe fn`; 3) Read or modify `static mut`; 4) `unsafe impl` an unsafe trait promising an invariant the compiler cannot verify; 5) Read fields of a `union` (mostly for matching C data).",
+      "disposition": "included",
+      "end": 14081.43,
+      "evidence_ids": [
+        "b7045f09dd13f9c0a8968c9f",
+        "8853fb6be1380f0fddcb4e80",
+        "f5eed4e4c1b51876f5793041",
+        "370d00b40ff52e3e23655076",
+        "84e84d48045d682219e2088e",
+        "20def97b6a9713c83ae0a476",
+        "b939bc70ae2cb73edb31a5b2",
+        "e116af579bf96af250f40e9a",
+        "115143f28b2e69206c1e6744",
+        "c53c237bc4274c2f3c7c3b95",
+        "1b62cb93e9bc973923180d03",
+        "de231f803bc42407373b99c7",
+        "1c7ffb493fa11cc0a5d8e01e"
+      ],
+      "id": "su-38",
+      "inferred": false,
+      "kind": "definition",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 14051.99,
+      "summary": "unsafe permits exactly five extra operations: dereferencing a raw pointer, calling an unsafe fn, reading/writing a static mut, implementing an unsafe trait (e.g., Send), and reading union fields."
+    },
+    {
+      "confidence": "high",
+      "detail": "Syntax shown: `let p: *const u32 = &raw const weight; let w = unsafe { *p };`. Dereferencing needs unsafe because the compiler cannot verify whether the address points to live memory, freed memory, or address 0 (null pointer).",
+      "disposition": "included",
+      "end": 14113.35,
+      "evidence_ids": [
+        "98e04caba1733149e9de7f4b",
+        "e411af516359786a77760f43",
+        "347f096631390d636a495769",
+        "a0b400e392b1e40a136dbbd7",
+        "dbd08ca9cb6b66a2faf1e31e",
+        "2afc95a104fa6537a28fb2b3",
+        "e53abfb493f9c73939e9d1a4",
+        "9b8a8f80b41681e3c14cb1c4",
+        "47ed429ec1a745feba712e22",
+        "e12391c85ccfb3c5dd82c526",
+        "387b616f096f83b4409cd113",
+        "61c3466da2e93a93192810f8",
+        "a7ada8f18db7c924dd88fa6f",
+        "b6f3be01ee81da22b3efa174",
+        "12b69459f1b8f42a0d7ae4ef",
+        "a05898f320001a543effc058"
+      ],
+      "id": "su-39",
+      "inferred": false,
+      "kind": "distinction",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 14081.43,
+      "summary": "Unlike references, raw pointers (*const T and *mut T) carry no guarantees of being live, non-null, or exclusive; creating one (&raw const weight) is safe, while dereferencing (*p) requires unsafe."
+    },
+    {
+      "confidence": "high",
+      "detail": "Visual shows `cargo test` passing 12 tests while `cargo run --release` outputs `Label CXB-1042 · Weight: 0 g`, causing `billing.rs` to compute `Total: $0.00` because the optimizer assumes UB rules hold.",
+      "disposition": "included",
+      "end": 14137.03,
+      "evidence_ids": [
+        "47e6d23c7e43156a68f98ce9",
+        "3f02bd2a3b32f7f178182ba3",
+        "9c4b10e5466196e58f6be965",
+        "34a2c2fafa2f5d78c6f8085d",
+        "67cf5916239873eecbd5e0a3",
+        "e944579078641e892ced313b",
+        "71f843e0a34c11b1d02d1606",
+        "a2eac1b03444c17332694198",
+        "6f71e81f343bdca0e600378e",
+        "300fab4db90b1d55c1ea0ef2"
+      ],
+      "id": "su-40",
+      "inferred": false,
+      "kind": "warning",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 14113.35,
+      "summary": "Violating rules in unsafe code causes Undefined Behavior (UB): tests can pass while release builds miscompile due to optimizer assumptions, producing crashes or silent corruption far from the bug."
+    },
+    {
+      "confidence": "high",
+      "detail": "Example `first_weight(weights: &[u32]) -> Option<u32>` checks `if weights.is_empty() { return None; }`, adds `// SAFETY: not empty, so index 0 is in range.`, and calls `Some(unsafe { *weights.get_unchecked(0) })`.",
+      "disposition": "included",
+      "end": 14167.67,
+      "evidence_ids": [
+        "4814fad5d130d82ddab3f857",
+        "6acf8681389ec7503d357d78",
+        "9d2f1b77b856a9401fc3e134",
+        "13241330b231fa6c0c6121e6",
+        "2372a7661a976b64b6d96935",
+        "2e78c129b781f626f9c46006",
+        "dd3f85af9c99a19469fc2cb7",
+        "253615e9296baacd6afd7079",
+        "958882a4df8e0e059b068cb0",
+        "77a6e0ae4e72bf564a8cb8d0",
+        "e611d94eb4ef68e2829f470f",
+        "039b8345242e86f944dc2447",
+        "16a77adbf64d5c8fcdc0dbd1",
+        "041ed1377f9afde7a4e0e645",
+        "a23b7edb8409ec6495214012"
+      ],
+      "id": "su-41",
+      "inferred": false,
+      "kind": "recommendation",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 14137.03,
+      "summary": "Confine small unsafe blocks inside safe functions that enforce invariants (like Vec and String do), and write an uppercase // SAFETY: comment above every unsafe block for reviewers."
+    },
+    {
+      "confidence": "high",
+      "disposition": "included",
+      "end": 14177.83,
+      "evidence_ids": [
+        "0915719167612edfd488629f",
+        "2a557d77347b9e459ad44181",
+        "17cf4f40b9ad36075c3a3fde",
+        "16a77adbf64d5c8fcdc0dbd1"
+      ],
+      "id": "su-42",
+      "inferred": false,
+      "kind": "qualification",
+      "materiality": "supporting",
+      "modalities": [
+        "speech"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 14167.67,
+      "summary": "In real code, use safe .get(0) rather than .get_unchecked(0) because the optimizer often eliminates the bounds check anyway; first_weight only demonstrates the safe-wrapper shape."
+    },
+    {
+      "confidence": "high",
+      "detail": "Shows `pub unsafe fn get_unchecked(&self, index: usize) -> &T` with `/// # Safety` (`index` must be in range) and call site `// SAFETY: i was checked: i < weights.len()`.",
+      "disposition": "included",
+      "end": 14200.07,
+      "evidence_ids": [
+        "d1ff8048b70e091df560fd41",
+        "eeb8cdf79368ba8269b4e79d",
+        "c3dafea9c122125b24b9fb6e",
+        "4405d580bb9d44fb73ce0958",
+        "44b3c75d22f393181677e70b",
+        "943898c2f3267dbddd882336",
+        "894f5d1a610082c3c7bbb8ee",
+        "e871f2f395e2a5109c9517f6",
+        "d6bd6c2612ecd511097d8209"
+      ],
+      "id": "su-43",
+      "inferred": false,
+      "kind": "definition",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 14177.83,
+      "summary": "An unsafe fn (documented with /// # Safety) shifts unchecked preconditions to callers; in the Rust 2024 edition, unsafe steps inside an unsafe fn still require an explicit unsafe block or warn."
+    },
+    {
+      "confidence": "high",
+      "detail": "Example `static mut LABELS_PRINTED: u32 = 0;` shows thread 1 and thread 2 racing on `+= 1` and `unsafe { &LABELS_PRINTED }` returning `&'static u32`.",
+      "disposition": "included",
+      "end": 14216.71,
+      "evidence_ids": [
+        "69e5079a1b526e5e4d76ed89",
+        "3d830a9ad7a02c3cedf36334",
+        "d83a2ae38687fe76592d991d",
+        "686b75f400532227c38de9ca",
+        "db6250ee3c68b5c7d4a04731",
+        "1c7e455ecf4867f3c8c81f42",
+        "d266d25fb132d7aa2d283c35"
+      ],
+      "id": "su-44",
+      "inferred": false,
+      "kind": "warning",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 14200.07,
+      "summary": "Avoid static mut globals because concurrent access causes data races, and in Rust 2024 taking a reference to a static mut is an error by default; use atomics or Mutexes instead."
+    },
+    {
+      "confidence": "high",
+      "detail": "Test creates `let p = weights.as_ptr(); drop(weights); let w = unsafe { *p };`; running `cargo +nightly miri test` reports `error: Undefined Behavior: pointer is dangling (memory was freed)`.",
+      "disposition": "included",
+      "end": 14242.87,
+      "evidence_ids": [
+        "44459d30743ac343adf6f7c1",
+        "7cb2b35d21d0ae237b563b90",
+        "ad874205c603cce621e634fe",
+        "2f0f0668e8620f07795784f1",
+        "7bdd980bad9741038c162659",
+        "796fab10a32a7b3aed45d160",
+        "db6f60fbad026226945be1b6",
+        "8d51420205786faa67a33a26",
+        "bfa64a442e93e1010290f8cc",
+        "58afc76c859c5c33397d225b",
+        "ce910cd8f9e9cb4409faa963",
+        "371c2d3295a7f5b98db7f71b"
+      ],
+      "id": "su-45",
+      "inferred": false,
+      "kind": "qualification",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 14216.71,
+      "summary": "Miri (cargo +nightly miri test) interprets tests step-by-step to catch UB like dangling-pointer reads, but only covers tested execution paths and cannot prove the absence of UB."
+    },
+    {
+      "confidence": "high",
+      "detail": "In vendor/cxb_label.h: `int cxb_print(const char *text);` (returns 0 on success), `char *cxb_last_error(void);` (returns latest error as a C string), and `void cxb_free(char *s);` (frees that error string's memory back to the C library).",
+      "disposition": "included",
+      "end": 14273.19,
+      "evidence_ids": [
+        "ce910cd8f9e9cb4409faa963",
+        "de00ec3a4cba7962f6e244dd",
+        "5ce1323df703ef0774f859b9",
+        "27fdafe669a272ab7ff06c03",
+        "8c6743cded57f77d91bc2aa9",
+        "f01371d109a3faa47edd08c1",
+        "f7a1e9a5ecff2c31c86777bb",
+        "288a4712ef3799b2d6c2d6c8",
+        "cb9462aebead0865bbc6b330",
+        "6f9a4506355dd749bb90a27a",
+        "bd562f203e8e73f31a6a341f",
+        "d2d251bc297e4802348e9d0c",
+        "c760783ff8be641d85841b3a"
+      ],
+      "id": "u-s0-01",
+      "inferred": false,
+      "kind": "example",
+      "materiality": "contextual",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 14240.55,
+      "summary": "Vendor C printer library ships compiled archive libcxb_label and header cxb_label.h with three C functions."
+    },
+    {
+      "confidence": "high",
+      "detail": "All `unsafe` code for calling `libcxb_label` is placed in `parcels-printer/src/lib.rs`, exposing a safe Rust API (`print_label`) to `parcels-cli`.",
+      "disposition": "included",
+      "end": 14278.71,
+      "evidence_ids": [
+        "d2d251bc297e4802348e9d0c",
+        "ce6ffb53c61948fb7e4bbbf4",
+        "6cadb40b63779251c29cd734",
+        "705e00a7f78eb634ea139434"
+      ],
+      "id": "u-s0-02",
+      "inferred": false,
+      "kind": "recommendation",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 14273.19,
+      "summary": "Isolate all unsafe FFI bindings in a dedicated workspace crate (`parcels-printer`) so consumer crates stay safe."
+    },
+    {
+      "confidence": "high",
+      "detail": "The C ABI defines the agreed calling convention for how compiled code passes arguments and returns results across language boundaries.",
+      "disposition": "included",
+      "end": 14295.11,
+      "evidence_ids": [
+        "cb21fd8b35b5f5f843ce3eff",
+        "ec66f77ceb07b7e69ffbe6c8",
+        "7180606a45f4dce934fe64e0",
+        "03316929a24b914260aae49f",
+        "b3983fb4b45a71670b16a705",
+        "6a25ecc33c157331ef44d61e",
+        "6cadb40b63779251c29cd734"
+      ],
+      "id": "u-s0-03",
+      "inferred": false,
+      "kind": "definition",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 14278.71,
+      "summary": "`extern \"C\"` declares foreign functions using the C ABI (Application Binary Interface)."
+    },
+    {
+      "confidence": "high",
+      "detail": "Writing `unsafe extern \"C\"` is the programmer's promise that declared Rust signatures match the real C functions. For example, declaring `fn cxb_print(text: *const c_char) -> i64` when `cxb_label.h` returns `int` causes undefined behavior.",
+      "disposition": "included",
+      "end": 14307.67,
+      "evidence_ids": [
+        "f5408c6860c74f5b58d5c9cd",
+        "724331e281b5022f6a1cdec6",
+        "74467b654d6196c6e80294bd",
+        "cc755735ea29114166cf2325",
+        "cb19b0c62bb5ec76b8ba795d",
+        "7ea0d1ef4027abdd28be9a84"
+      ],
+      "id": "u-s0-04",
+      "inferred": false,
+      "kind": "warning",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 14295.11,
+      "summary": "In Rust 2024 edition, `extern \"C\"` blocks must be marked `unsafe extern \"C\"`; any signature mismatch causes undefined behavior."
+    },
+    {
+      "confidence": "high",
+      "detail": "Because `cxb_print`, `cxb_last_error`, and `cxb_free` take or return raw pointers (`*const c_char`, `*mut c_char`), all three stay `unsafe` to call.",
+      "disposition": "included",
+      "end": 14315.75,
+      "evidence_ids": [
+        "cdfee9602f798c413f7b3e9b",
+        "c5d0ab971af7854eecb53d03",
+        "88c0c160a8c46a62505ea02b",
+        "6cadb40b63779251c29cd734"
+      ],
+      "id": "u-s0-05",
+      "inferred": false,
+      "kind": "qualification",
+      "materiality": "supporting",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 14307.67,
+      "summary": "Functions inside `unsafe extern \"C\"` remain `unsafe` to call unless explicitly marked `safe`; raw-pointer functions stay `unsafe`."
+    },
+    {
+      "confidence": "high",
+      "detail": "On the illustrated platform, `std::ffi::c_char` maps to C `char` (`i8`) and `std::ffi::c_int` maps to C `int` (`i32`), matching the target build platform.",
+      "disposition": "included",
+      "end": 14328.5,
+      "evidence_ids": [
+        "6a8ecfc46a4c70631af27be0",
+        "e7732a9658e277bead44c989",
+        "c1d21a16f0c0c2903bf53190",
+        "62ce3c3519aa3a301ad85f40",
+        "aa5899b3138f4f58954115b4",
+        "cb59c46872d39f898ef3e366"
+      ],
+      "id": "u-s0-06",
+      "inferred": false,
+      "kind": "definition",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 14315.75,
+      "summary": "FFI (Foreign Function Interface) uses platform-matched C primitive aliases from `std::ffi`, such as `c_char` and `c_int`."
+    },
+    {
+      "confidence": "high",
+      "detail": "Without `#[repr(C)]`, the Rust compiler may reorder struct fields to save space; `#[repr(C)]` forces fields to be laid out in declaration order like C.",
+      "disposition": "included",
+      "end": 14340.39,
+      "evidence_ids": [
+        "aa5899b3138f4f58954115b4",
+        "a45ceeb927cce6ca27d5131d",
+        "5576cf40257653a3aca7f97b",
+        "ac7f8badcfb5b4975a139cbc",
+        "9fedf0046fdb14151878456b",
+        "768ee873e16db9bd9735ec34"
+      ],
+      "id": "u-s0-07",
+      "inferred": false,
+      "kind": "recommendation",
+      "materiality": "supporting",
+      "modalities": [
+        "speech"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 14327.51,
+      "summary": "Annotate Rust structs shared across FFI with `#[repr(C)]` to preserve C field layout order."
+    },
+    {
+      "confidence": "high",
+      "detail": "Shown visually: `&str` has `{ptr, len: 8}` pointing to `CXB-1042`, whereas `CString` is an owned null-terminated buffer `CXB-1042\\0`.",
+      "disposition": "included",
+      "end": 14347.67,
+      "evidence_ids": [
+        "768ee873e16db9bd9735ec34",
+        "f614d124af9e35d423d86b59",
+        "300019e2da8a61e690d7b358",
+        "0f841b6b5ad27292fd8e5f9b"
+      ],
+      "id": "u-s0-08",
+      "inferred": false,
+      "kind": "distinction",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 14340.39,
+      "summary": "Rust `&str` stores a pointer and length without a terminator, whereas a C string is a byte pointer ending at the first zero (`\\0`) byte."
+    },
+    {
+      "confidence": "high",
+      "detail": "`CString::new(text).map_err(|_| PrinterError::InteriorNul)?` allocates an owned copy with a trailing `\\0` and fails if `text` already contains an interior zero byte, preventing C from stopping early and printing half a label.",
+      "disposition": "included",
+      "end": 14364.47,
+      "evidence_ids": [
+        "1fd02d73e755acefdad3db15",
+        "d5760b6dd30674d65dc8028a",
+        "c8f5790671d784a21ea4fb33",
+        "880e3bc8b7a78568cf9009f4",
+        "4f132380ec21a7e67f3dcc90",
+        "81f1ea1336b6808af06b0702",
+        "ed2147f28d5171fe2ee423cc",
+        "2654db11bc7714c295f633fa",
+        "0f841b6b5ad27292fd8e5f9b"
+      ],
+      "id": "u-s0-09",
+      "inferred": false,
+      "kind": "example",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 14347.67,
+      "summary": "`print_label` builds an owned `CString` via `CString::new(text)`, rejecting interior zero bytes as `PrinterError::InteriorNul`."
+    },
+    {
+      "confidence": "high",
+      "detail": "The `SAFETY` comment documents that `c_text` lives until `print_label` ends and `cxb_print` does not retain the pointer. Because `cxb_label.h` makes no thread-safety guarantee, `let _lock = PRINTER.lock().unwrap();` serializes calls.",
+      "disposition": "included",
+      "end": 14386.95,
+      "evidence_ids": [
+        "2654db11bc7714c295f633fa",
+        "9dd4e09613f104f2932006b3",
+        "06caf3571d18e80463cc1753",
+        "869464dbb286355f447d39ee",
+        "c1bfc1c790c39d9701acc7c0",
+        "4d3ec2324bc25754ae80932d",
+        "8e90ed46d7f781af8ba46fd5",
+        "8d324ba72c16bc802c223430",
+        "dbeaf27146199c0be6190328",
+        "0f841b6b5ad27292fd8e5f9b",
+        "afc5709f698540d76d7556a7"
+      ],
+      "id": "u-s0-10",
+      "inferred": false,
+      "kind": "reason",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 14364.47,
+      "summary": "Calling `unsafe { cxb_print(c_text.as_ptr()) }` is guarded by a `SAFETY` comment and a `PRINTER.lock()` mutex."
+    },
+    {
+      "confidence": "high",
+      "detail": "In `let p = CString::new(text).unwrap().as_ptr();`, the temporary `CString` is dropped at the semicolon before `unsafe { cxb_print(p) }` runs. Always bind the `CString` to its own variable; `rustc` warns about many dangling-pointer cases (`warning: a dangling pointer will be produced`), but not all.",
+      "disposition": "included",
+      "end": 14403.91,
+      "evidence_ids": [
+        "aafb392adb6dca7fcff93b00",
+        "3c170415a14b9f1a6a72280a",
+        "bd4717a025551c999f273995",
+        "d83e79e16d9b5172a4e79298",
+        "81cc71493ccbc5a47bc1e888",
+        "68a45237c561bd2b7edb94b9",
+        "004a5dae9fa22aaa9377f185",
+        "7b18b63438c2bf7820b59e33"
+      ],
+      "id": "u-s0-11",
+      "inferred": false,
+      "kind": "warning",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 14386.95,
+      "summary": "Calling `.as_ptr()` directly on a temporary `CString` expression creates a dangling pointer to freed memory."
+    },
+    {
+      "confidence": "high",
+      "detail": "`CStr` is to `CString` what `&str` is to `String` (borrowed vs owned). `CStr::from_ptr(ptr).to_string_lossy().into_owned()` borrows the C buffer without copying first, then allocates a Rust `String` while replacing non-UTF-8 bytes (e.g., `0xFF`).",
+      "disposition": "included",
+      "end": 14426.39,
+      "evidence_ids": [
+        "420ad1b3307d09650cffcfc7",
+        "5f55e2bead136a14e0bd119c",
+        "ad21015b47e2574614e35245",
+        "edb57d9fc63a303b67f0b668",
+        "d18314016c4b973713e7ec38",
+        "01512436478eb0e2109efdbf",
+        "0235e6dfed668feee64814d4",
+        "2b2e9a100f976b39fff2b1b1",
+        "604c8661b4c53f9eb9c9a4b2",
+        "3df423b24d725dbbd66317c0"
+      ],
+      "id": "u-s0-12",
+      "inferred": false,
+      "kind": "example",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 14403.91,
+      "summary": "`last_error` checks `ptr.is_null()`, borrows the C string via `CStr::from_ptr(ptr)`, and copies it lossily into a Rust `String`."
+    },
+    {
+      "confidence": "high",
+      "detail": "Rust and C may use different memory allocators, so freeing a C-allocated pointer from Rust can corrupt memory; `last_error` copies the text into a Rust `String` first and then calls `unsafe { cxb_free(ptr) };`.",
+      "disposition": "included",
+      "end": 14441.19,
+      "evidence_ids": [
+        "604c8661b4c53f9eb9c9a4b2",
+        "cc73869da0e28952c47c2667",
+        "53b9cd61d6cb97bc3f851ab0",
+        "2e4a96b543a23fc6a580a929",
+        "02b03920a85406e111bea7c4",
+        "b3a496439a7d9a6579e84954",
+        "cca8044f5327697d08d502f8",
+        "3df423b24d725dbbd66317c0"
+      ],
+      "id": "u-s0-13",
+      "inferred": false,
+      "kind": "warning",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 14426.39,
+      "summary": "Memory allocated by a C library must be freed by that library (`cxb_free`) and only once, never by Rust's allocator."
+    },
+    {
+      "confidence": "high",
+      "detail": "`parcels-printer/build.rs` prints `cargo:rustc-link-search=native=vendor` and `cargo:rustc-link-lib=static=cxb_label` before Cargo invokes `rustc` and the linker to produce the executable.",
+      "disposition": "included",
+      "end": 14457.83,
+      "evidence_ids": [
+        "cca8044f5327697d08d502f8",
+        "8da82dcd9f5356c34f689ac3",
+        "7658e3b679c4ba751b0d435e",
+        "1b6010291e0dd30fe83939c3",
+        "3c8e1636a4f329be1ae788c5",
+        "928b9fff46d6185a0e8d9a80",
+        "149b1956b8079a6c0c0112dc"
+      ],
+      "id": "u-s0-14",
+      "inferred": false,
+      "kind": "example",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 14441.19,
+      "summary": "A Cargo `build.rs` script emits linker instructions so the linker locates and statically links `libcxb_label`."
+    },
+    {
+      "confidence": "high",
+      "detail": "`bindgen` automates writing `extern` signatures from large headers, whereas wrapping raw pointers and lifetimes safely (`parcels-printer`) remains the developer's responsibility.",
+      "disposition": "included",
+      "end": 14464.39,
+      "evidence_ids": [
+        "7a2d5af32d4b675845c247a9",
+        "c355519598ca78a7dcc404c8",
+        "c14739d696ea0c7204801570",
+        "f75e0600fe4cfe6f413e85e8"
+      ],
+      "id": "u-s0-15",
+      "inferred": false,
+      "kind": "recommendation",
+      "materiality": "supporting",
+      "modalities": [
+        "speech"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 14457.83,
+      "summary": "Use `bindgen` to generate FFI declarations for large C headers, while still authoring safe Rust wrappers manually."
+    },
+    {
+      "confidence": "high",
+      "detail": "Running `cargo run -p parcels-cli -- print CXB-1042` prints `printer error: paper out` to stderr and returns `ExitCode::from(1)`.",
+      "disposition": "included",
+      "end": 14480.79,
+      "evidence_ids": [
+        "f75e0600fe4cfe6f413e85e8",
+        "82f94c2b2cc6ff1923e969db",
+        "1335f1c7add367405c7d9ce6",
+        "19391588424db3b200361789",
+        "2a3613d5c23b14709fdc5f6f",
+        "df995d04a94a1cffe3326c51",
+        "705e00a7f78eb634ea139434"
+      ],
+      "id": "u-s0-16",
+      "inferred": false,
+      "kind": "example",
+      "materiality": "supporting",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 14464.39,
+      "summary": "`parcels-cli` (`cmd_print`) calls `print_label(&text)` without any `unsafe` code, reporting failures via stderr and exit code 1."
+    },
+    {
+      "confidence": "high",
+      "detail": "Arm 1 `() => { compile_error!(\"label! needs a line\") };` halts compilation with a custom message if invoked empty, catching blank labels before runtime.",
+      "disposition": "included",
+      "end": 14514.95,
+      "evidence_ids": [
+        "b6dda6e81f2609c5d3fa3676",
+        "b36036af3cb3921ddcce2062",
+        "8b5a89857787e4bf89b1c042",
+        "fd44244a38ca5137b26c6878",
+        "0808d1ac63376b896ec0716e",
+        "cfcd3b88661967a81c786f38",
+        "e0a98d973e030bc62a75274f",
+        "7f9ec352175605c4ee6e1e59",
+        "2f4ab6c5e721a0d087656560",
+        "2679e467557d8e319a2f92d0",
+        "b7b380cce2a3ba8c30dbe32d",
+        "a4ba822bca9427f9285c47dd",
+        "74dd7ab0c68591356af526fa",
+        "d42050b82e543fb8f6d4da10"
+      ],
+      "id": "u-s1-01",
+      "inferred": false,
+      "kind": "example",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 14483.51,
+      "summary": "Rewritten `macro_rules! label` matches arms top-to-bottom and rejects empty calls at compile time with `compile_error!`."
+    },
+    {
+      "confidence": "high",
+      "detail": "`+` matches one or more comma-separated expressions (whereas `*` matches zero or more). Outer `{ ... }` delimits the macro arm; inner `{ let mut text = String::new(); ... text }` forms a block expression evaluating to the built `String`.",
+      "disposition": "included",
+      "end": 14539.19,
+      "evidence_ids": [
+        "8f21d042cb839bfc81c85b3d",
+        "61c931768468df6d51d632c0",
+        "a3e679c9960aaca22f5fe74b",
+        "b4240d1a0d048de2eb5ff942",
+        "67e82433b2ec724bb382dfc6",
+        "9875de4b243e578473599a04",
+        "e4b75117ef58ed9d1ec7d619",
+        "a7e1701a5c77df1b388a577a",
+        "5d42f82ec62f3db05eb5fac8",
+        "25461cc8524b955fe5fd89a1",
+        "506838072c5cb6ed7654e8f0",
+        "d42050b82e543fb8f6d4da10",
+        "3e417fefc4f98e9586d550dd"
+      ],
+      "id": "u-s1-02",
+      "inferred": false,
+      "kind": "example",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 14514.95,
+      "summary": "The variadic arm `($($line:expr),+) => {{ ... }}` uses `+` (one or more) and double braces to return one `String` expression."
+    },
+    {
+      "confidence": "high",
+      "detail": "In `main()`, `let text = \"FRAGILE\";` can be passed into `label![\"CXB-1042\", text,]` even though `label!` internally declares `let mut text = String::new();`.",
+      "disposition": "included",
+      "end": 14553.83,
+      "evidence_ids": [
+        "506838072c5cb6ed7654e8f0",
+        "f45b8d57ff59880c3610057c",
+        "b727df8d540956f1a6919a0b",
+        "eb02efed7c9efb5cb2265f60",
+        "1c29df7358b52ca23088a569",
+        "18c432e7afc921968e753b54",
+        "6db2d198283c5602a86e560f"
+      ],
+      "id": "u-s1-03",
+      "inferred": false,
+      "kind": "definition",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 14539.19,
+      "summary": "`macro_rules!` is hygienic: local variables declared inside a macro cannot clash with identically named variables at the call site."
+    },
+    {
+      "confidence": "high",
+      "detail": "`expr` matches expressions like `42`, `weight(p)`, or `format!(...)`; `ident` matches identifiers like variable or field names (`parcel`); `ty` matches types like `u8` or `String`.",
+      "disposition": "included",
+      "end": 14574.79,
+      "evidence_ids": [
+        "61184ae896d1c6b80ec5a4e7",
+        "9c22c61942ae910f2c715f5a",
+        "91de3a5c9c60df7b6367f4b7",
+        "f2ad28c9b0f29aa2a6fcac7a",
+        "7e7eeb87083e1e345d8a0419",
+        "b86086809108c724bf7ac9dd",
+        "e06ac3a2bc324f7fa55f3995",
+        "d66819be960ce313cb7219a5"
+      ],
+      "id": "u-s1-04",
+      "inferred": false,
+      "kind": "definition",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 14553.83,
+      "summary": "Macro metavariables specify fragment types after a colon: `expr` (expressions), `ident` (names), and `ty` (types)."
+    },
+    {
+      "confidence": "high",
+      "detail": "Calling `field_line!(parcel, city)` expands to `format!(\"{}: {}\", stringify!(city), parcel.city)` -> `city: New York`. Functions cannot accept a bare field name as an argument, whereas macros operate on syntax before compilation.",
+      "disposition": "included",
+      "end": 14599.19,
+      "evidence_ids": [
+        "98e054e8fe6e86232dacc866",
+        "dba02f81ecd05050a4726159",
+        "10eff4ca4c70713f7101dc71",
+        "6604198fc79a25b6c8343e23",
+        "202f06896c799729af2e311b",
+        "032eba9be511460e0e45475f",
+        "63ac5f99243999c861c655fd",
+        "e71b76dd952962bd08cb7333",
+        "3f7a7f0d3e89fafb57fd3b41",
+        "fb993418c829dd53b21f2a3b",
+        "667697334a24b26449bb76c7"
+      ],
+      "id": "u-s1-05",
+      "inferred": false,
+      "kind": "example",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 14574.79,
+      "summary": "`field_line!($p:expr, $f:ident)` formats a struct field name and value using `stringify!($f)` and `$p.$f`."
+    },
+    {
+      "confidence": "high",
+      "detail": "Each invocation emits `#[derive(Debug, Clone, Copy)] #[derive(PartialEq, Eq, Hash)] struct $name($inner);`, making `VanId` and `ScannerId` separate types so passing one for the other is a compile error.",
+      "disposition": "included",
+      "end": 14623.91,
+      "evidence_ids": [
+        "fb993418c829dd53b21f2a3b",
+        "4b76d928970ac5326afa58c7",
+        "c4064e6311e14210afc45e5b",
+        "65fa0f742e2926dd3ef6f4d2",
+        "e242f7975244e98f888f1484",
+        "0362252df4f081e3a688e8bb",
+        "1f5e61fee6f6dac7de158ef0",
+        "d8ae343384cf305118460f25",
+        "e9b3579c55f2db2c4f60d245",
+        "2dd0d955ba5d4f72837e5b29"
+      ],
+      "id": "u-s1-06",
+      "inferred": false,
+      "kind": "example",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 14599.19,
+      "summary": "`id_type!($name:ident, $inner:ty)` generates distinct newtype structs (`VanId(u8)`, `ScannerId(u8)`) with six derived traits."
+    },
+    {
+      "confidence": "high",
+      "detail": "Simplified `alloc/src/macros.rs`: `() => ( Vec::new() )`, `($elem:expr; $n:expr) => ( from_elem($elem, $n) )`, and `($($x:expr),+) => ( <[_]>::into_vec(Box::new([$($x),+])) )`.",
+      "disposition": "included",
+      "end": 14646.55,
+      "evidence_ids": [
+        "054f5bf3d0f1e79f25adc2d2",
+        "85618156c960ee842ec3bfb9",
+        "12298f8bbfb809616f47fcdf",
+        "1b2e0e8d1f5ec5a74323ac5c",
+        "684ce13ac448dc533c3068e5",
+        "fc16634f3691d147ab815d63",
+        "c63cdf689ee99a58820d6460",
+        "6b6d4ff1a0d81a3e1ba78359",
+        "7e106dc3c66bca4f7bfc506d"
+      ],
+      "id": "u-s1-07",
+      "inferred": false,
+      "kind": "example",
+      "materiality": "supporting",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 14623.91,
+      "summary": "The standard library `vec!` macro demonstrates three-arm matching for empty, repeated-element, and list forms."
+    },
+    {
+      "confidence": "high",
+      "detail": "`cargo expand` prints source code after all macro invocations have been expanded.",
+      "disposition": "included",
+      "end": 14663.11,
+      "evidence_ids": [
+        "4e128e100be523498ea7499a",
+        "0eb0071af965a60a140d6921",
+        "9e9197b7d05188a238c80adf",
+        "1159866b8c677967a0c1adfe",
+        "5405b65181ef019b6b483bcf",
+        "a7946810d480cb0d04b77ddc",
+        "f563223df28f723cf6340098"
+      ],
+      "id": "u-s1-08",
+      "inferred": false,
+      "kind": "recommendation",
+      "materiality": "supporting",
+      "modalities": [
+        "speech"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 14646.55,
+      "summary": "Inspect generated macro code with `cargo expand` (`cargo install cargo-expand`) formatted with `rustfmt`."
+    },
+    {
+      "confidence": "high",
+      "detail": "Attributes like `#[tokio::main]` and derives like `#[derive(Debug, Clone, Serialize)]` are procedural macros; writing custom procedural macros is less common and requires a dedicated crate.",
+      "disposition": "included",
+      "end": 14685.67,
+      "evidence_ids": [
+        "b9046a0a4796cb49a4dfc896",
+        "53a1d4449edeb842ee6bad2c",
+        "7aedca4fb91588c7e17dbe59",
+        "6a7f017e2cab953b977e4b6c",
+        "9382a34225267ed7fdd8aaf7",
+        "c3eafa76cb288b9d86ad8396",
+        "1f44d284599e27a5464a70fb",
+        "324c9aabcc570dbe67310ce6",
+        "e346be4a2ac35286c6aed2ee",
+        "2944a86f34e38c32c30d3e87"
+      ],
+      "id": "u-s1-09",
+      "inferred": false,
+      "kind": "distinction",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 14663.11,
+      "summary": "Procedural macros are Rust functions transforming code in a separate crate (e.g., `#[derive(...)]`, `#[tokio::main]`), unlike declarative `macro_rules!`."
+    },
+    {
+      "confidence": "high",
+      "detail": "Functions type-check at their definition and report clearer errors pointing at user code (e.g., `price(2.4, \"3.50\")`), whereas macro errors can point inside expanded code.",
+      "disposition": "included",
+      "end": 14713.51,
+      "evidence_ids": [
+        "1b8dd3bf389dcbd900bc829f",
+        "4e79c282aa1ee7329d0e351f",
+        "85a4cf3d510a7d7e84495ea7",
+        "35c72146b0919cd814e8b0f4",
+        "809ef4eef8d2bf7ec339f7ae",
+        "465a7890cfece1a4548295fb",
+        "f94a4d0bd2314ff14924a3ca",
+        "c424526f9c885ccea22f14fe",
+        "202b90dfe6f0607d06c0e0fa",
+        "caeb7fd9a6a44b01e78506ce",
+        "eee8a2343d27a12acd107288",
+        "35a4aadbe6c760d258cc89e8",
+        "80797eed953f3d8b1f186a19"
+      ],
+      "id": "u-s1-10",
+      "inferred": false,
+      "kind": "recommendation",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 14685.67,
+      "summary": "Prefer functions over macros for fixed typed arguments; reserve macros for variadic inputs, names/types, or item generation."
+    },
+    {
+      "confidence": "high",
+      "detail": "Answered by tracing `rustc`'s seven-stage compilation pipeline from source text to machine code.",
+      "disposition": "included",
+      "end": 14731.03,
+      "evidence_ids": [
+        "2cb54b2fa90ce502de14c7fd",
+        "a3d5779b71c11a1a8a338ae1",
+        "7905b8db4b22318f3f72bdfb",
+        "1e9622200473589147cf97ff",
+        "9e7f5c183dbe79d88129d352",
+        "ec463d081023484a36414d3d",
+        "29272a82e11a250212fd4d03",
+        "ba9484940beb83fbc59d3617"
+      ],
+      "id": "u-s2-01",
+      "inferred": false,
+      "kind": "question",
+      "materiality": "contextual",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 14715.67,
+      "summary": "Why does a clean release build take minutes while a one-line edit in `parcels-core` yields a seconds-long debug rebuild?"
+    },
+    {
+      "confidence": "high",
+      "detail": "For `fn price_for(weight: u32) -> u32 {`, `fn`, `price_for`, `(`, `weight`, `:`, `u32`, `)`, `->`, `u32`, `{` are individual tokens, explaining why `macro_rules!` can accept names and types.",
+      "disposition": "included",
+      "end": 14749.51,
+      "evidence_ids": [
+        "55336a5f3dacbd360508aea5",
+        "ad34ab1d2ac504d083fe113f",
+        "0816d7d134ba576d2c51819c",
+        "e163391ce23bcf0736cc10d0",
+        "b373a6841242b6f971c5a790",
+        "b0e1dd81e55533801cde0d0b",
+        "a1d22dd7897143289ddadef5",
+        "0fc5284575a25212278c9e25"
+      ],
+      "id": "u-s2-02",
+      "inferred": false,
+      "kind": "definition",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 14731.03,
+      "summary": "Stages 1–2 (Text to Tokens): `rustc` lexes source text into tokens, which is the level `macro_rules!` operates on."
+    },
+    {
+      "confidence": "high",
+      "detail": "The AST captures hierarchical program structure (such as a function containing arguments, a macro call, and a `match` with arms), expands macros, and resolves each name to its target item.",
+      "disposition": "included",
+      "end": 14766.31,
+      "evidence_ids": [
+        "04d3aca8e0ec97b27b738182",
+        "38c3c5f8b8e54205884e4829",
+        "515635da5f11286c2b2fc5fc",
+        "c8dbcee2e211af9b2bc389ef",
+        "beeff6de0dc44e46468fe090",
+        "4fe4607fea1c63349a6f4e4b",
+        "9e749a88e2537d16d8054640",
+        "6992d5c5e394d49c44e9a5c0",
+        "3d69f32489e08a6ef8f10256"
+      ],
+      "id": "u-s2-03",
+      "inferred": false,
+      "kind": "definition",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 14749.51,
+      "summary": "Stage 3 (AST): Parsing arranges tokens into the Abstract Syntax Tree; macros are expanded and names resolved here."
+    },
+    {
+      "confidence": "high",
+      "detail": "An intermediate representation is the compiler's own representation between text and machine code. In HIR, `for p in parcels` becomes `into_iter()` plus a `loop` matching `Iterator::next(&mut iter)`, and type checking fills in inferred types.",
+      "disposition": "included",
+      "end": 14787.43,
+      "evidence_ids": [
+        "6992d5c5e394d49c44e9a5c0",
+        "4c7adfc7745e356afb0e0ca4",
+        "fa1d41e20d5e46d0289449ed",
+        "de16c9816042dc6789f620c0",
+        "1d41423da4eaf1a2c0f00a6f",
+        "fddc56996ece804d61803f4c",
+        "a3c705ee5c19c6d6d41915b6",
+        "917eaa931a9a5f7c331c62a4",
+        "5bc79b27cdc67b811f23ac4b",
+        "6bd654924e11a15495c00bb8",
+        "1a836c9c49ef63c8d492b06b"
+      ],
+      "id": "u-s2-04",
+      "inferred": false,
+      "kind": "definition",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 14766.31,
+      "summary": "Stage 4 (HIR): High-level Intermediate Representation desugars constructs like `for` loops and runs type checking and inference."
+    },
+    {
+      "confidence": "high",
+      "detail": "Every borrow, move, and drop is represented as an explicit step in MIR so borrow-checking rules can be verified precisely.",
+      "disposition": "included",
+      "end": 14805.19,
+      "evidence_ids": [
+        "6bd654924e11a15495c00bb8",
+        "b3e32cd730e8472334452aca",
+        "aef6d67a395e83f83220fcc1",
+        "f5c5f50fac3e3a3345d52b79",
+        "3b0f400729e9f61012cee0c6",
+        "b25888f5f1fbf2dc57779ee1",
+        "dbcba93c1ed1efbd59f7357b",
+        "fa547874aaf46e948160d0c1"
+      ],
+      "id": "u-s2-05",
+      "inferred": false,
+      "kind": "definition",
+      "materiality": "core",
+      "modalities": [
+        "speech"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 14787.43,
+      "summary": "Stage 5 (MIR): Mid-level Intermediate Representation breaks functions into basic steps and jumps where the borrow checker runs."
+    },
+    {
+      "confidence": "high",
+      "detail": "LLVM (also used by Clang for C/C++) optimizes LLVM IR (e.g., `@price_for(i32 %weight)`) into target machine code, then the linker joins compiled crates and native libraries such as `libcxb_label` into one executable.",
+      "disposition": "included",
+      "end": 14828.39,
+      "evidence_ids": [
+        "fa547874aaf46e948160d0c1",
+        "ce795fa4654272125fd8020a",
+        "d2766e41146cc0e6f2426150",
+        "3924ef484750375bfec5c908",
+        "623c0a58bc06a2625558c777",
+        "b77ad98f0ee26be90ead8d3d",
+        "6b6c7d806cd0c7f579cfd7cb",
+        "436aa43dde58a7a1db6adc1c",
+        "82d495ab3d00269ed9b7b707",
+        "3ca71eaeda351988b9a2d3c7"
+      ],
+      "id": "u-s2-06",
+      "inferred": false,
+      "kind": "definition",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 14805.19,
+      "summary": "Stages 6–7 (LLVM IR & Linking): `rustc` lowers MIR to LLVM IR, LLVM optimizes and emits machine code, and the linker builds the final binary."
+    },
+    {
+      "confidence": "high",
+      "detail": "Calling `largest<T: PartialOrd>` with `Vec<u32>` and `Vec<usize>` produces two specialized functions optimized for each type—delivering hand-written speed at the cost of extra LLVM work and larger executable size.",
+      "disposition": "included",
+      "end": 14850.15,
+      "evidence_ids": [
+        "82d495ab3d00269ed9b7b707",
+        "e40558d141417139c169980e",
+        "22c4d32bcbcbdc7a6de038a4",
+        "ddb83409ab15dbc7fc2b480d",
+        "8949ba135abbcfed4988cdf6",
+        "941b8646da322168a86a628c",
+        "7cbc17163ee986ccc0a95ccb",
+        "cdcf26a4118512675f7e6b76",
+        "102d58d8fea8b72f77b955c8"
+      ],
+      "id": "u-s2-07",
+      "inferred": false,
+      "kind": "definition",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 14828.39,
+      "summary": "Monomorphization generates separate type-specialized machine-code copies of generic functions on the way to LLVM."
+    },
+    {
+      "confidence": "high",
+      "detail": "Slide illustrates a `3m 12s` release build split largely across LLVM optimizing and per-type generic copies, plus pre-compiling proc macros and first-time dependencies.",
+      "disposition": "included",
+      "end": 14867.43,
+      "evidence_ids": [
+        "038c045a994fedfc18161fc1",
+        "261bc9da66e2c47c9c187dec",
+        "f7ad5343b88fe106a4c261e7",
+        "dc1e3d0fa713a9fd6ec22509",
+        "3aedf3e2ff3befa25690242f",
+        "d344c6eb92d462c3bac13190",
+        "16b36e5dee51a48a65cbf1b9",
+        "f6cd10a5bb4deac80350ccc2",
+        "dd18a71d1ef6da5f16e85491"
+      ],
+      "id": "u-s2-08",
+      "inferred": false,
+      "kind": "reason",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 14850.15,
+      "summary": "Compile times are dominated by monomorphized generic copies, LLVM release optimizations, procedural macro execution, and initial dependency builds."
+    },
+    {
+      "confidence": "high",
+      "detail": "Unchanged crates (`serde`, `chrono`, `cxb-label`) are reused while only modified `parcels-core` rebuilds; `target/debug/incremental` reuses unchanged functions (`incremental = true` in `[profile.dev]`, `false` in `[profile.release]` by default); `cargo check` stops before LLVM.",
+      "disposition": "included",
+      "end": 14892.71,
+      "evidence_ids": [
+        "f6cd10a5bb4deac80350ccc2",
+        "90a7e3577ae65bfaf6edb49e",
+        "cbeee468a3179cd65003be82",
+        "7ace76529fb6f585e5f52425",
+        "5aaa3dc8941e5e194d0f98e2",
+        "6685b973ab608aeedd4dcf91",
+        "6e651a48768fb1446d7b0e77",
+        "8c9331ed8860597df68d7254",
+        "e89c0034700b573383975c6e",
+        "1eb1964efaae2d61f9543c36",
+        "ed09121e5b16cc800d27aef7",
+        "0315a1ac814e75f9b1d7482c"
+      ],
+      "id": "u-s2-09",
+      "inferred": false,
+      "kind": "recommendation",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 14867.43,
+      "summary": "Cargo crate reuse, incremental compilation (`dev` default), parallel workspace crate builds, and `cargo check` accelerate iteration."
+    },
+    {
+      "confidence": "high",
+      "detail": "Examples: `p.iter().map(|x| x.price()).sum()` typically compiles to the same machine code as a manual `for` loop; `Option<&T>` is pointer-sized because `None` uses address 0; newtype `TrackingCode` adds zero runtime overhead beyond its inner `String`.",
+      "disposition": "included",
+      "end": 14920.71,
+      "evidence_ids": [
+        "91e8cd5ffae34b6c8e9c02d5",
+        "bb237bb665063d4efe8330df",
+        "9716eb6ceaf79e70358241bf",
+        "dfcc4081966e11e597c10bb8",
+        "2aa748635b6b2aca409a9880",
+        "e07ce3ab0e26de2cc774cbbd",
+        "30a8800ab48be8cccb40c1c9",
+        "2cc7061fa4262ab9c3f0ba11",
+        "68a4fee1937422aecae458bb",
+        "d6af9518d3fe5675fbf99fa7",
+        "07434ba03ef4cb54128330b6",
+        "ed89b389290223b164c9e742",
+        "c9edc9f0ec27fc5b8a549f3f"
+      ],
+      "id": "u-s2-10",
+      "inferred": false,
+      "kind": "definition",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 14892.71,
+      "summary": "\"Zero-cost abstractions\" means using an abstraction adds no runtime overhead compared with equivalent hand-written code."
+    },
+    {
+      "confidence": "high",
+      "detail": "Debug builds skip most optimizations so iterator chains run slower there, and \"zero-cost\" describes what the optimizer usually achieves rather than a line-by-line guarantee—measure when performance matters.",
+      "disposition": "included",
+      "end": 14940.0,
+      "evidence_ids": [
+        "2137745c3c38b46ed595dcf3",
+        "b2ae4b987b4a309489cced62",
+        "0c5f2c461956347d80a7bb9f",
+        "3d8edcf1bea632e6c7b5c69a",
+        "8cde416cb5e983039d3a58ab",
+        "d5d38a072de371b159c81072",
+        "0fcd7c06f1625ed679675ee8",
+        "f8f55aab08b39ff439f8e42c",
+        "15f0ec9b0a85720bac8a7388",
+        "e1fe20d1e3b60408440ad1d8"
+      ],
+      "id": "u-s2-11",
+      "inferred": false,
+      "kind": "qualification",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 14920.71,
+      "summary": "Zero-cost abstractions are not \"free\": cost shifts to compile time and binary size, debug builds run slower, and optimization must be measured."
+    },
+    {
+      "confidence": "medium",
+      "detail": "Slide shows `unsafe { *p.add(w.len()) }` out-of-bounds undefined behavior in `weights.rs`. Auto-caption transcribes \"Miri\" as \"MRI\".",
+      "disposition": "included",
+      "end": 14960.63,
+      "evidence_ids": [
+        "15f0ec9b0a85720bac8a7388",
+        "335fe87cbe45a73d71f74896",
+        "ca8ec72dcae5324bafeadd26",
+        "1a87ee3682b6c77af1909813",
+        "38c6da69f4d7984d23877971",
+        "46645db4f8f87b735f024be8",
+        "44157b268b518ffd394f1f66",
+        "4bc5c4adf84d128055ae44c9",
+        "d7d63c20bc87fcbd35e7bee3"
+      ],
+      "id": "u-s3-01",
+      "inferred": false,
+      "kind": "claim",
+      "materiality": "supporting",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 14939.83,
+      "summary": "Recap: `unsafe` unlocks five extra operations while keeping normal checks; breaking invariants causes undefined behavior, tested with safety comments and Miri."
+    },
+    {
+      "confidence": "high",
+      "detail": "Summarizes Lectures 60–62 across `unsafe`, FFI ownership (`cxb_free`), and `macro_rules!` (`label!`, `ident`, `ty`).",
+      "disposition": "included",
+      "end": 14991.27,
+      "evidence_ids": [
+        "7f7654294e55bce14fd7227f",
+        "13275b7c99c1e7415ab23d55",
+        "04890b6378bdd08d7623161d",
+        "2c2ed758955dd7a8a7e1233f",
+        "0412113a3523f2fd7de36245",
+        "0df1ae1ef8814888dcd9c2a0",
+        "e04886e0f6d03cee282716d1",
+        "6ae842c82bd00a4e9f518d6e",
+        "e84cfbc7abb6c42ba753bd8c",
+        "43c240d0505df25a48b46042",
+        "03ee9539c0b5f0af0b6a8c8f",
+        "e657dcea18c96c39e48dc7bc",
+        "20fb9bc9a9323a0366c3b575",
+        "d4aa6aa2ebc5494c749a6886"
+      ],
+      "id": "u-s3-02",
+      "inferred": false,
+      "kind": "claim",
+      "materiality": "contextual",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 14960.63,
+      "summary": "Recap: `parcels-printer` isolates `unsafe extern \"C\"`, `CString`/`CStr`, and `cxb_free` so `parcels-cli` stays safe, while declarative macros manipulate syntax early."
+    },
+    {
+      "confidence": "high",
+      "detail": "Slide compares plain loop (`1.20 ms`) vs iterators and generics (`1.20 ms`) under release optimization.",
+      "disposition": "included",
+      "end": 15005.99,
+      "evidence_ids": [
+        "20fb9bc9a9323a0366c3b575",
+        "a6110f3309af8b94aae2c537",
+        "332af4057c8635ab2f91283b",
+        "595ef6e79d78bd638ea87cd6",
+        "31ceafb71de38d10c02221d4",
+        "661dd4c49a44fd00a1009932"
+      ],
+      "id": "u-s3-03",
+      "inferred": false,
+      "kind": "claim",
+      "materiality": "contextual",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 14991.27,
+      "summary": "Recap: Compilation moves from tokens to machine code with MIR borrow checking before LLVM, trading compile time and binary size for zero runtime overhead."
+    }
+  ],
+  "sources": [
+    {
+      "coverage": "complete",
+      "id": "youtube-7eInvwz7m7U",
+      "title": "RUST Full Course in 4 Hours [FREE]",
+      "url": "https://www.youtube.com/watch?v=7eInvwz7m7U"
+    }
+  ]
+}

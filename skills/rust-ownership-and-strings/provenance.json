@@ -1,0 +1,5061 @@
+{
+  "assets": [
+    {
+      "candidate_id": "string-stack-heap-layout",
+      "claim_ids": [
+        "claim-ch01-string-layout"
+      ],
+      "description": "Code (String::from(\"CXB-1042\") + push_str(\"-EXP\")) paired with String stack header (ptr: 0x7A10, len: 8, cap: 8) pointing to heap byte array.",
+      "evidence_ids": [
+        "ca358a85f3eab5c0596b2b93"
+      ],
+      "path": "assets/string-stack-heap-layout.png",
+      "presentation": "frame",
+      "semantic_unit_ids": [
+        "u-13-12",
+        "u-13-13"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "source_sha256": "8dc1f76c9aec166c4d71de319d3c2283fc8e0c9bcfe861361f0520ec37468ce0",
+      "used_by": [
+        "chapters/01-stack-and-heap.md"
+      ]
+    },
+    {
+      "candidate_id": "three-ownership-rules",
+      "claim_ids": [
+        "claim-ch02-three-rules"
+      ],
+      "description": "Three-panel diagram summarizing Rust's ownership rules: (1) every value has an owner, (2) one owner at a time (code -> sorted), (3) dropped/freed at { } scope end.",
+      "evidence_ids": [
+        "4521bcf88683e7d2c60303ba"
+      ],
+      "path": "assets/three-ownership-rules.png",
+      "presentation": "frame",
+      "semantic_unit_ids": [
+        "u-14-02"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "source_sha256": "c2b0c060df7a1d95801160458158d3e0673894f50612c32e795a4eedcc817195",
+      "used_by": [
+        "chapters/02-ownership-and-scopes.md"
+      ]
+    },
+    {
+      "candidate_id": "vec-reallocation-e0502-and-fixes",
+      "claim_ids": [
+        "claim-ch07-e0502-visual"
+      ],
+      "description": "Two-frame sequence showing E0502 where weights.push(2300) reallocates the Vec heap buffer (cap 3->6) leaving first: &u32 pointing at freed memory, followed by the two fixes.",
+      "evidence_ids": [
+        "6448463ba367fc3c98d17d12",
+        "7847a943a3271a7f920284e2"
+      ],
+      "path": "assets/vec-reallocation-e0502-and-fixes.png",
+      "presentation": "sequence",
+      "semantic_unit_ids": [
+        "u-17-05",
+        "u-17-06",
+        "u-17-07"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "source_sha256": "5e6d7615c301bf629a86c7853c151cc457e0b0279871ac3607d6bd9649b28ea8",
+      "used_by": [
+        "chapters/07-mutable-borrowing-and-nll.md"
+      ]
+    },
+    {
+      "candidate_id": "string-vs-str-memory-diagram",
+      "claim_ids": [
+        "claim-ch08-string-vs-str-visual"
+      ],
+      "description": "Stack-vs-heap diagram comparing owned String (ptr, len, cap) with borrowed &str slice (ptr, len) pointing into the heap buffer.",
+      "evidence_ids": [
+        "98ca74a23a9db5e0607fa1d6"
+      ],
+      "path": "assets/string-vs-str-memory-diagram.png",
+      "presentation": "frame",
+      "semantic_unit_ids": [
+        "s25-string-owned-definition",
+        "s25-str-slice-definition"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "source_sha256": "20dd5804ce4b4780585b5721a436a1546698a86acfc60dd3c5190256257c962d",
+      "used_by": [
+        "chapters/08-string-vs-str-and-slices.md"
+      ]
+    },
+    {
+      "candidate_id": "utf8-zurich-bytes-vs-chars",
+      "claim_ids": [
+        "claim-ch09-utf8-visual"
+      ],
+      "description": "Code comparing city.len() and city.chars().count() on \"Zürich\", with hex byte breakdown (5A, C3 BC, 72, 69, 63, 68 = 7 bytes).",
+      "evidence_ids": [
+        "7d6e9e8ec3d37a71d6d81351"
+      ],
+      "path": "assets/utf8-zurich-bytes-vs-chars.png",
+      "presentation": "frame",
+      "semantic_unit_ids": [
+        "s26-utf8-encoding-definition",
+        "s26-len-vs-chars-count-distinction"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "source_sha256": "3af3ccc7ecba03943fbcfecb0207b597d46fad37c6775fc15fe666732179edd1",
+      "used_by": [
+        "chapters/09-utf8-and-string-methods.md"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "anchor": "Stack vs. Heap Memory Model",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 3095.59,
+          "evidence_ids": [
+            "9015bd6d6f45bb44dd029f52",
+            "646058200a28088b6fab2214",
+            "48b1acf42b0a4cb7193b2dfd",
+            "368023bda5c244816840c662",
+            "fb93eebb0d007c7494826791",
+            "ee0e1acbd67acbd8d8884191",
+            "5aeae895a7ad6c518e07df77",
+            "a0064a52bf190791bfa9bbf8",
+            "1af6eb41cac7332b4a6d760c",
+            "3c55fb8a310478577c3232e0",
+            "c08b7384db9bd8cb6fbf62c4",
+            "f103bfc17716f1690660d77d",
+            "b0803a50c83b63970e1d62b1",
+            "b0a6c31084b2aece75ae981d",
+            "9362f8dc0b2d2bdad7723064",
+            "e91fcfe494484d96ba993079",
+            "0d8f63736e1921b9f68f616c",
+            "78ba7faf12565f270c6b6fa1",
+            "d886aaf08cb25057cdd17d4e",
+            "bd597b97eedbeb14a8eac76e",
+            "0d62e23795aaaa0bd6e9cd9a",
+            "253d99b777b862ac8ba8fd91",
+            "611c4bf10426ab7e2de94d35",
+            "ca358a85f3eab5c0596b2b93"
+          ],
+          "modalities": [
+            "speech",
+            "visual",
+            "ocr"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 2980.15
+        }
+      ],
+      "file": "SKILL.md",
+      "id": "claim-skill-stack-heap",
+      "inferred": false,
+      "kind": "memory-model",
+      "semantic_unit_ids": [
+        "u-13-02",
+        "u-13-03",
+        "u-13-07",
+        "u-13-12"
+      ],
+      "summary": "Fixed-size values live in fast LIFO stack frames, whereas runtime-sized or growable data such as String stores a 3-field header (ptr, len, cap) on the stack pointing to character bytes on the heap."
+    },
+    {
+      "anchor": "Three Rules of Ownership & RAII Drop",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 3890.71,
+          "evidence_ids": [
+            "a1f867ef5cb5426692c788d0",
+            "7ef746f4691b41630313051c",
+            "1018c1412558dfc51240fa49",
+            "25be5f14db3b479d848dd62a",
+            "eb93eee0471daa07a45f63a8",
+            "6cf5394e0c8e0f53f7f1ade3",
+            "94fd2409586f5451057fdf43",
+            "4521bcf88683e7d2c60303ba",
+            "87d3bb001dedb7e3876e418d",
+            "e421dc4a76e4161e9c119ab7",
+            "1d9db3661556a0e5f98d25d7",
+            "382591b25f51648ebb17e5ad",
+            "49c66abe61ad9ff85bab7585",
+            "a5e663e340919a6ddc6d9cec",
+            "0e94f3a7d60ed743854a404d",
+            "b033791bdde71fb81165d5d7",
+            "e4c470837feeb8b016052a4b",
+            "86a30c418e534707d3ca9826",
+            "764ab6d2c2440d3f626842d7",
+            "2b0d1853f11f8c06e6641d5e",
+            "18f0affb4af710fbc290a5bc",
+            "f0285a356a9564743abb6e00",
+            "65bbf3797b5f43069112c4e9",
+            "6a6f0d28d77ed2314c35b7f3",
+            "0398de8f4ed197646e261574",
+            "19637bd5461857c2534bb5e4",
+            "14c8e251d1da670a86546276",
+            "ebcfb3333040824945a7d3b2",
+            "b49cead3abcf696dd8fca29a",
+            "d0c193e37bff2845fa365f8c",
+            "325878b410636ac120d4ece2",
+            "4a2ad13e2b0721748f9f9b22",
+            "3c683253bc8810754e5cfd41",
+            "f00a4e9bf6afec994e1d7eb5",
+            "9e5b5624e240e090d2a78f43",
+            "1cf17bd49ec36bbe183aef9d",
+            "e1f58f4710fb3b494bf9424c",
+            "d28e5ea87d0321d918439796",
+            "48d213d9dea789780e61ad95",
+            "c38ebf71316a1e4514845076",
+            "2724fafaed6497767a6a4b7e",
+            "4c750def01193642268ee3f7",
+            "70b63af9e31eed7051fcc1f3"
+          ],
+          "modalities": [
+            "speech",
+            "visual",
+            "ocr"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 3151.35
+        }
+      ],
+      "file": "SKILL.md",
+      "id": "claim-skill-ownership-drop",
+      "inferred": false,
+      "kind": "ownership-invariant",
+      "semantic_unit_ids": [
+        "u-14-02",
+        "u-18-01",
+        "u-18-03",
+        "u-18-04"
+      ],
+      "summary": "Every value has one owner at a time and is dropped deterministically at scope exit in reverse creation order without a runtime garbage collector."
+    },
+    {
+      "anchor": "Move vs. Copy vs. Clone",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 3424.79,
+          "evidence_ids": [
+            "1987fc36fcea62e163e6c548",
+            "84c8208e08c811adfa5a2928",
+            "b0d76e2b5ba5dd5cffedf03d",
+            "d658281fd1217dd314085aa1",
+            "456836b35b5eacb6edfa54c7",
+            "98e9c8aec9ac7fdb79aa78cc",
+            "45bb7bda894e05ef12e0e16c",
+            "699c3c63e0c637862c131802",
+            "634b78a45dce361ab512135d",
+            "d3dc057c5a350716f9127af0",
+            "f0e781b988ee8230be537e06",
+            "8c65a8edf7b307fb19cb39c8",
+            "1c4e999bf641d298173cffc5",
+            "fd036463e86bf6a1e2dc20b0",
+            "1c74107bb4197579a9be0a71",
+            "d4f9539260552ac7610ee5f6",
+            "74a0f260df18b18371e7cc88",
+            "5eb87830adc405e01cebfd65",
+            "1e8717e9707ec7e3ed812a4e",
+            "5fda1cd5f3813d5c9129c434",
+            "ac681fd33976a2bbc861395e",
+            "c6679021d7bc73efb36c4b59",
+            "d220871fce279761c446efa8",
+            "eeeeeecb50ad1c01863b3dcb",
+            "c2db14bd7e6ef12c442309f9",
+            "6b02778158525341b805ccd3",
+            "5f7965a417960135e3686a73",
+            "1af30ec44d69724b12b86680",
+            "9badb15ca9451d4ec008c6e5",
+            "f19cb29a491c37f0587c1023",
+            "023852f249298be69cd06036",
+            "cbcc77738012ba3cdf2de4d9",
+            "0227a85e05e595b83e277f3c",
+            "bb8d88c8b1d9fb1eedfd1161",
+            "ea3a294f9f4fb01f24e9c1a1",
+            "dab9db62ed6c07e27be2a802",
+            "ec0dc41252d0c8cb998eaf26",
+            "09ba350361a4d53daf15330a",
+            "fdaa6f7c508e12d02bfba151",
+            "a1291690c960be3359917aa8",
+            "d26104ca5b8227dc3e2292c5",
+            "5643e1008fc2e3077246cf11",
+            "6284392216af158cab7390c3"
+          ],
+          "modalities": [
+            "speech",
+            "visual",
+            "ocr"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 3218.55
+        }
+      ],
+      "file": "SKILL.md",
+      "id": "claim-skill-move-copy-clone",
+      "inferred": false,
+      "kind": "value-semantics",
+      "semantic_unit_ids": [
+        "u-14-06",
+        "u-14-12",
+        "u-15-02",
+        "u-15-04",
+        "u-15-05",
+        "u-15-06"
+      ],
+      "summary": "Stack-only types implement Copy (implicit cheap byte copy), while heap-owning types like String move their 24-byte stack header (E0382 on reuse) unless explicitly deep-copied via .clone()."
+    },
+    {
+      "anchor": "Borrowing & NLL",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 16356.309,
+          "evidence_ids": [
+            "cbefe0bc9cd117e830511ade",
+            "64c6ed2c42492e35fe247865",
+            "b2b06d74864fd29e47fed80a",
+            "e6aaba501b543ff6d9971876",
+            "071e33d89a61fe1eb521cd31",
+            "8e0ce2926791541b46fc1c8c",
+            "0be1c47f5d671e5d1fd373df",
+            "423de53fa0c687bc824bd901",
+            "40235623189b53cc18b990b3",
+            "d000bc20ab778965988331ea",
+            "51f1504f49ba62fc1a52f6f4",
+            "a4d8be99cc305a7c170a9a19",
+            "b59e79a125004e357e84823f",
+            "3d8295be7406c731a8e381d6",
+            "6a76f3088e6f1763e2086517",
+            "b014324c75c04f7de4077606",
+            "1e2004a1cad3afb10395aeb0",
+            "855b1678923cb8cfb3d1d1d3",
+            "5542a0ce6e21056867b5d7e5",
+            "c673911cee14840f991b0217",
+            "25f31be2eea4c81371cb5723",
+            "2854a0eb1bf7ab086453f61f",
+            "43d095111d9e50e79b17c8c7",
+            "d55763922b9bbd86dcba0749",
+            "b517d0c449cca98d0cde50fd",
+            "253ea603d660244fdf4291a6",
+            "1f2f486cc614fe0de7c8b43e",
+            "9e4c7fde49952e89b4f67f96",
+            "f908c00266a7d81420307c2d",
+            "dc0c47e46f8985b16d1a7517",
+            "ccd460cced18d5c3e942ee18",
+            "0bd439621a08e8b17b3a0b0f",
+            "fb246328c58ca47f0b76d86f",
+            "ea3ba7c93273a5e6feb90b3d",
+            "091a3ea21e4c07ff4c5cb014",
+            "26587ba5a14ece9428fc601a",
+            "f290ccbbd04df1acafa365f1",
+            "8f6ecf13d35078028dca7a11",
+            "e6833c271e416d91179826b9",
+            "81d109ac38f4ab65c84dfab4",
+            "69c48e43e09149c89441b39d",
+            "97b62ac7c159e54c90a8dea4",
+            "a9199e203cd7ea663f70e3b3",
+            "89daad63f91d51e0666f4bf9",
+            "80d7805610ed2682cf194031",
+            "af4a495a49cd8155ac576ae3",
+            "c6f8e6bd955e1239b164955d",
+            "097b1aea20a6a51a3bdf7ff2",
+            "61418a92000b81107bb78299",
+            "4982d71eb29339124a305943",
+            "8acf105191947fcee226c3c4",
+            "596d3598055f6933fb04e91e"
+          ],
+          "modalities": [
+            "speech",
+            "visual",
+            "ocr"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 3533.27
+        }
+      ],
+      "file": "SKILL.md",
+      "id": "claim-skill-borrowing-nll",
+      "inferred": false,
+      "kind": "borrowing-invariant",
+      "semantic_unit_ids": [
+        "u-16-05",
+        "u-16-09",
+        "u-17-03",
+        "u-17-08",
+        "u-17-09",
+        "u-96-02"
+      ],
+      "summary": "Borrowing enforces 'many immutable readers (&T) or one mutable writer (&mut T)' and prevents dangling references (E0515) and data races at compile time, with borrows ending at last use (NLL)."
+    },
+    {
+      "anchor": "String vs. &str and UTF-8",
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 4183.03,
+          "evidence_ids": [
+            "a8716b7f0d2749b80c03bf41",
+            "d36e225b3b60785759ff8c9c",
+            "546f521954a9705445a1f76a",
+            "ad52404553e4ce20ac02c0b5",
+            "f9f13daebfac32910312d41c",
+            "af7fad1b95c3b878b3bd3e38",
+            "d468939081a51902b84cd017",
+            "82e96394940abd5c734cbcf2",
+            "8a8a9ad0e1d571f8e65a4dba",
+            "323036f388c0753b29e0d69b",
+            "859540a7945afaccd352ab94",
+            "0a14f909cca0a885258962cf",
+            "4286de4d096cfe12edbd6ac2",
+            "822f9a925008b1faed149365",
+            "0877e5c3d7d320e05c54cf55",
+            "e94e1fe9f0a22b19e1bb9ac7",
+            "30933698e1b10180a4ae9956",
+            "aadb2a3d9ef1a5a67ac3018a",
+            "64f37f32afb201cfa0802f81",
+            "6b5ba3bc678c6dcddc4f8e82",
+            "5e055db718874e6249cd0ee9",
+            "0af2432a2c1d73861945c38e",
+            "a5d9761076837f0d167fe52b",
+            "59d8733c8cc1c5b67165035c",
+            "903b1a6dbe1469af5ab15ed0",
+            "301814dd99ef33957f3677cb",
+            "41c9abedda53c9610de1edf1",
+            "73be47032c20ce1e02528fab",
+            "39bd7bfd18244273b59af461",
+            "991e40dfd54d5cb5da70d794",
+            "747881a52ec511d2cc682d3f",
+            "bfb49e7e52f48c97c02971ac",
+            "ecf81e46270b239b0d87fefc",
+            "46918e7ea5765d211f601633",
+            "07dcda335e34375ba8d4076f",
+            "da9a379abbc4d4a3f4546aad",
+            "bd52b62b18c8e8af043293d6",
+            "24604ec963b268165d6e6075",
+            "7d6e9e8ec3d37a71d6d81351"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 3948.39
+        }
+      ],
+      "file": "SKILL.md",
+      "id": "claim-skill-strings-utf8",
+      "inferred": false,
+      "kind": "string-utf8-model",
+      "semantic_unit_ids": [
+        "s25-string-vs-str-overview",
+        "s25-function-string-parameter-rule",
+        "s26-utf8-encoding-definition",
+        "s26-len-vs-chars-count-distinction"
+      ],
+      "summary": "String owns heap text while &str borrows a view; functions accept &str to read, accept or return String to own/build text, and UTF-8 means .len() counts bytes (1-4 per char) rather than characters."
+    },
+    {
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 2980.15,
+          "evidence_ids": [
+            "afad53276037fc96ca3f9ca3",
+            "c653af6774d365f60e454aa6",
+            "e590a75ee6dd25ea648d43d4",
+            "497764e39849efa1ac71ea4f",
+            "49535dfb9519803fff28b53c",
+            "076af335ff2997c4a2917da5",
+            "ed370585e4116c5dc1046a04",
+            "59373e2a0adf1cbfb74ce0bc",
+            "a5c12f7cfc3a407f5f4791b7",
+            "403cf8905a5412ba30994da9",
+            "a0447affee0f9c2a72d0b90d",
+            "9676f206aeba45a270d2d292",
+            "71adba7834e0102771c8caf0",
+            "0eb6944ac3d815797608714a",
+            "5afecc0bde5ab86299e8c421",
+            "fbe7b5e0e963faacfb0a1552",
+            "c701cb5c61362586e4c7935a",
+            "7cdbd00c0bb0467e3ed9e369",
+            "8a66d5154e09d02f95c32fee",
+            "9015bd6d6f45bb44dd029f52"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 2938.79
+        }
+      ],
+      "file": "learning-path.md",
+      "id": "claim-lp-roadmap",
+      "inferred": false,
+      "kind": "curriculum-roadmap",
+      "semantic_unit_ids": [
+        "u51-module-3-ownership-roadmap",
+        "u-13-01"
+      ],
+      "summary": "Module 3 previews stack vs. heap storage, moves vs. Copy/Clone, borrowing, GC-free cleanup, and String vs. &str slices before Lecture 13."
+    },
+    {
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 3077.03,
+          "evidence_ids": [
+            "9015bd6d6f45bb44dd029f52",
+            "646058200a28088b6fab2214",
+            "48b1acf42b0a4cb7193b2dfd",
+            "368023bda5c244816840c662",
+            "fb93eebb0d007c7494826791",
+            "ee0e1acbd67acbd8d8884191",
+            "5aeae895a7ad6c518e07df77",
+            "a0064a52bf190791bfa9bbf8",
+            "1af6eb41cac7332b4a6d760c",
+            "3c55fb8a310478577c3232e0",
+            "3c1dc1459c6dacd3f020dc95",
+            "1d26d3a3ed7850c2ce7bcebe",
+            "8f4a03d4383d440c5caba843",
+            "55bc2e568dd2917337e8f1a4",
+            "a0fdd29dd8f79e08df730ce6",
+            "ead6f9d8537da2f210334882",
+            "578b161b1dc3c3a4f4661633",
+            "1da500f2372c5e3e81e10671",
+            "c08b7384db9bd8cb6fbf62c4",
+            "f103bfc17716f1690660d77d",
+            "b0803a50c83b63970e1d62b1",
+            "b0a6c31084b2aece75ae981d",
+            "9362f8dc0b2d2bdad7723064",
+            "ec4ccfa4e43af7ed7e6a2f17",
+            "03dd5c3069fe3c4fbafd8b86",
+            "0a805d6c3ce377ffff014733",
+            "db58a42bf57c3bf647f48e0f",
+            "dcd72501f6ae53543f7118f2",
+            "a35fe2d58227da7631b73f70",
+            "b996dd3055900548107a9150",
+            "2b899ad564c6f302045c67bd",
+            "889db1626e8a2cf1488431a1",
+            "650d2d403e44aaa97ae89f96",
+            "3eb396bbff068165bc20dec1",
+            "07429ed1d0a80238bb60c583",
+            "d251a0cdcf88f2f77285a5b9",
+            "b83ecc146ef2fe26da2632f5",
+            "bc8ee16eb1062584425f8731",
+            "f54355671fc1308d3b9966c3",
+            "5e7d956720bb49b4f0f291a8",
+            "c102cf0d846c9f70d3459c3b",
+            "ea1bc939ec096b2b72335596",
+            "c7461c55e95311d4195547a3",
+            "1ea003e3d3a2b0bd6eb292b3",
+            "491fa2267f1c8ed0c7b667de"
+          ],
+          "modalities": [
+            "speech",
+            "visual",
+            "ocr"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 2980.15
+        }
+      ],
+      "file": "chapters/01-stack-and-heap.md",
+      "id": "claim-ch01-stack",
+      "inferred": false,
+      "kind": "memory-model",
+      "semantic_unit_ids": [
+        "u-13-02",
+        "u-13-03",
+        "u-13-04",
+        "u-13-05",
+        "u-13-06",
+        "u-13-07",
+        "u-13-08",
+        "u-13-09",
+        "u-13-10",
+        "u-13-11"
+      ],
+      "summary": "Stack frames store compile-time known-size values (u32, bool, [u32; 3]) in LIFO order, while runtime-sized input like stdin::read_line requires heap allocation."
+    },
+    {
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 3140.47,
+          "evidence_ids": [
+            "e91fcfe494484d96ba993079",
+            "0d8f63736e1921b9f68f616c",
+            "78ba7faf12565f270c6b6fa1",
+            "d886aaf08cb25057cdd17d4e",
+            "bd597b97eedbeb14a8eac76e",
+            "0d62e23795aaaa0bd6e9cd9a",
+            "253d99b777b862ac8ba8fd91",
+            "611c4bf10426ab7e2de94d35",
+            "ca358a85f3eab5c0596b2b93",
+            "c6a2757ab06cd4653ae13ab6",
+            "03a6cfcc1805e2dfba2a5c03",
+            "cc1ad1ab5a1f8fdb210e7eb6",
+            "0a6c4746ec094ee4a6f01266",
+            "bcb7791a6ff3efc18a04dc49",
+            "37622bfb6a33ae9ee4a416ac",
+            "77bd83cd1e179df846c9a8d8",
+            "691702231c15c8f7213a176a",
+            "b476c35f2f0b8e894f76ceca",
+            "b41001df73532e114e4da79d",
+            "e2056b2b7121abad9688a208",
+            "266936066351804c9afab57f",
+            "3cfcf1ad685adb3c11eb70e7",
+            "cc1869f61248d13587f62522",
+            "66dfd7946eeb882d66476467",
+            "50d9a8fc9bf23681832986bb",
+            "cdd99a41822d4acad67c3694",
+            "0024f47afb0b4cf93ae3cd5f",
+            "e5c491cf97851bc26b610d20",
+            "806c144addb9aa15864bc30b",
+            "58bbb398b4c3781065305b9b"
+          ],
+          "modalities": [
+            "speech",
+            "visual",
+            "ocr"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 3077.03
+        }
+      ],
+      "file": "chapters/01-stack-and-heap.md",
+      "id": "claim-ch01-string-layout",
+      "inferred": false,
+      "kind": "visual-memory-layout",
+      "semantic_unit_ids": [
+        "u-13-12",
+        "u-13-13",
+        "u-13-14",
+        "u-13-15",
+        "u-13-16"
+      ],
+      "summary": "String::from(\"CXB-1042\") starts with stack header (ptr 0x7A10, len 8, cap 8) pointing to heap bytes and reallocates to a new heap block when push_str(\"-EXP\") exceeds cap."
+    },
+    {
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 3190.71,
+          "evidence_ids": [
+            "0a58521bad4665bd41141c37",
+            "df0c519ba7384ad068413ac6",
+            "0cdc513cc780818944eb950c",
+            "b61065a28d51b439f3717052",
+            "e7e1e3f6e027987742190fc5",
+            "fdca50fe72a7aee3aacbed89",
+            "a1f867ef5cb5426692c788d0",
+            "7ef746f4691b41630313051c",
+            "1018c1412558dfc51240fa49",
+            "25be5f14db3b479d848dd62a",
+            "eb93eee0471daa07a45f63a8",
+            "6cf5394e0c8e0f53f7f1ade3",
+            "94fd2409586f5451057fdf43",
+            "4521bcf88683e7d2c60303ba",
+            "240e8fe81f374118992ec07f",
+            "907de564a5ab018a715049d5",
+            "5a45d19b700fa19a6cac7fb8",
+            "d4870a0f1a3f99dd788dc940",
+            "ba3ed60be55f83b7aca7cd42",
+            "90cb01cacb88e36dc021cb21",
+            "e0549649dab91e873f283bba",
+            "46a6eeb7abc278d1e5cac3a2",
+            "a9d6b03de6fee2ba7b4322bd",
+            "add6aed46191234cf3111fae"
+          ],
+          "modalities": [
+            "speech",
+            "visual",
+            "ocr"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 3140.47
+        }
+      ],
+      "file": "chapters/02-ownership-and-scopes.md",
+      "id": "claim-ch02-three-rules",
+      "inferred": false,
+      "kind": "ownership-rules",
+      "semantic_unit_ids": [
+        "u-14-01",
+        "u-14-02",
+        "u-14-03",
+        "u-14-04"
+      ],
+      "summary": "Rust enforces single ownership across lexical { } scopes (illustrated by CXB Parcels handoffs from code to sorted) and frees the heap value at scope exit."
+    },
+    {
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 3890.71,
+          "evidence_ids": [
+            "87d3bb001dedb7e3876e418d",
+            "e421dc4a76e4161e9c119ab7",
+            "1d9db3661556a0e5f98d25d7",
+            "382591b25f51648ebb17e5ad",
+            "49c66abe61ad9ff85bab7585",
+            "a5e663e340919a6ddc6d9cec",
+            "0e94f3a7d60ed743854a404d",
+            "b033791bdde71fb81165d5d7",
+            "e4c470837feeb8b016052a4b",
+            "86a30c418e534707d3ca9826",
+            "764ab6d2c2440d3f626842d7",
+            "2b0d1853f11f8c06e6641d5e",
+            "18f0affb4af710fbc290a5bc",
+            "f0285a356a9564743abb6e00",
+            "65bbf3797b5f43069112c4e9",
+            "6a6f0d28d77ed2314c35b7f3",
+            "60d91faf1e0fd4bdee3624d4",
+            "a415ebb5fcfab6bb9b6f4ddf",
+            "391a64b30c3371fae748be77",
+            "0398de8f4ed197646e261574",
+            "19637bd5461857c2534bb5e4",
+            "14c8e251d1da670a86546276",
+            "ebcfb3333040824945a7d3b2",
+            "b49cead3abcf696dd8fca29a",
+            "d0c193e37bff2845fa365f8c",
+            "325878b410636ac120d4ece2",
+            "4a2ad13e2b0721748f9f9b22",
+            "3c683253bc8810754e5cfd41",
+            "f00a4e9bf6afec994e1d7eb5",
+            "9e5b5624e240e090d2a78f43",
+            "1cf17bd49ec36bbe183aef9d",
+            "e1f58f4710fb3b494bf9424c",
+            "d28e5ea87d0321d918439796",
+            "48d213d9dea789780e61ad95",
+            "c38ebf71316a1e4514845076",
+            "2724fafaed6497767a6a4b7e",
+            "4c750def01193642268ee3f7",
+            "70b63af9e31eed7051fcc1f3",
+            "347487931d15ca62b8eba9c7"
+          ],
+          "modalities": [
+            "speech",
+            "visual",
+            "ocr"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 3807.99
+        }
+      ],
+      "file": "chapters/03-raii-and-deterministic-drop.md",
+      "id": "claim-ch03-raii-drop",
+      "inferred": false,
+      "kind": "raii-cleanup",
+      "semantic_unit_ids": [
+        "u-18-01",
+        "u-18-02",
+        "u-18-03",
+        "u-18-04",
+        "u-18-05"
+      ],
+      "summary": "Rust inserts compile-time cleanup at closing braces for memory and OS resources (files, sockets, locks), dropping same-scope values in reverse creation order (BufWriter before File)."
+    },
+    {
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 3946.07,
+          "evidence_ids": [
+            "8aa4ac713a7c66fed90cd9e2",
+            "2f9a5c3d41d8e108891e310c",
+            "a707a59fa13a81839d96b923",
+            "46c21512428fe5aeceb16c00",
+            "23d95b1e951484a24c8c389e",
+            "bd2a129569600f30525494d6",
+            "18803f06c992025b0e314e70",
+            "9128b1d799adcd1f5000cae9",
+            "9512749a0fc5fa11655e1232",
+            "4f384a5768b7389ab23acca0",
+            "8e4f9f1f8ea19d2c46952c06",
+            "1e6353e8f5e191cda2f9b54c",
+            "53563adbeeef13e7ec5e1afb"
+          ],
+          "modalities": [
+            "speech",
+            "visual",
+            "ocr"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 3917.91
+        }
+      ],
+      "file": "reference/drop-trait-and-safety-boundaries.md",
+      "id": "claim-ref-drop-limits",
+      "inferred": false,
+      "kind": "safety-boundary",
+      "semantic_unit_ids": [
+        "u-18-08",
+        "u-18-09"
+      ],
+      "summary": "Types customize cleanup via Drop (Module 8); safe Rust prevents use-after-free and double free at compile time, though leaks remain possible in unusual cases (Module 10)."
+    },
+    {
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 3324.47,
+          "evidence_ids": [
+            "a672ff5ca354924655e4ac35",
+            "9fb1c3001683aa3ca9e7cdb7",
+            "44cbc327f77f601f7f7f78c4",
+            "c205ecb634dcb1020ab7f799",
+            "216cf70948647d63b525d495",
+            "5d69ae3597602e5ccd392a3b",
+            "499d1bfbf94caa28d218337a",
+            "903fc5c5bfd1dff0f4a8867d",
+            "e4507d20b30d82a236ff7261",
+            "8e4ac2c2edf666596cc0b5c5",
+            "d4c42e2acb99b6fcefe5f27a",
+            "2abb46fd20c9179cc58bbff0",
+            "1987fc36fcea62e163e6c548",
+            "84c8208e08c811adfa5a2928",
+            "b0d76e2b5ba5dd5cffedf03d",
+            "d658281fd1217dd314085aa1",
+            "456836b35b5eacb6edfa54c7",
+            "eeb86f1f6162dd08c56b679c",
+            "d04112d2fd45a1d2f7654ecc",
+            "11c07a16514534b7107b55a9",
+            "68e41e11be4437d6ef02ad50",
+            "c176c3bfeb7bb65c76ceeec0",
+            "6fecdcae5768c10c6afd49d6",
+            "a46bb9cac03f078cfa2d7a76",
+            "535f5b0830237c028a1f53d6",
+            "0a5eeea5cc4bcc6f5f7a32a2",
+            "51f52f993b126615f3a80423",
+            "856f45a73894117c200cda1f",
+            "19c196f3ad0cb5f8c0493fe1",
+            "4832773d0a47772e6a18d179",
+            "c263e39d9eb08ffe5a977a98",
+            "fe91ce63ff0d3823923ea9e3",
+            "2c75c1e04e95f70d0edec10b",
+            "6a19541d9e2cbfa6427600b8",
+            "658662a6f0af2cefacb860e5",
+            "624dc5284ef8c37a453a4916",
+            "e11a63b54af62de8eb5c4f50",
+            "714d8e2ea9b5ab24c9919c61",
+            "64f7195e5a76df10905c7664",
+            "9abbdcd33c012c6ccf67e623",
+            "0568537c7b183012e308c919",
+            "455f8ec6d93afa71ce6a78d6",
+            "b2d551fbf2a1bcf77785ee44",
+            "feb911d569834a66c613efb0",
+            "c3cb8ef7a68a11a41e0777bb",
+            "88c5e0f06eb0c834402eb171",
+            "c738444a959f24db150c629f",
+            "a9339792bbb14024a219765d",
+            "4f885faf79d7668d56809484",
+            "07888abc20e302b82d2ea0fa",
+            "9dd27c07582210c6c76763f6",
+            "98e9c8aec9ac7fdb79aa78cc",
+            "45bb7bda894e05ef12e0e16c",
+            "699c3c63e0c637862c131802",
+            "634b78a45dce361ab512135d",
+            "d3dc057c5a350716f9127af0",
+            "f0e781b988ee8230be537e06",
+            "8c65a8edf7b307fb19cb39c8",
+            "1c4e999bf641d298173cffc5",
+            "fd036463e86bf6a1e2dc20b0"
+          ],
+          "modalities": [
+            "speech",
+            "visual",
+            "ocr"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 3190.71
+        }
+      ],
+      "file": "chapters/04-moves-and-e0382.md",
+      "id": "claim-ch04-moves-e0382",
+      "inferred": false,
+      "kind": "move-semantics",
+      "semantic_unit_ids": [
+        "u-14-05",
+        "u-14-06",
+        "u-14-07",
+        "u-14-08",
+        "u-14-09",
+        "u-14-10",
+        "u-14-11",
+        "u-14-12"
+      ],
+      "summary": "Assigning or passing a String moves its 24-byte stack header without copying heap bytes, invalidating the prior binding statically (E0382) so blind .clone() should be avoided."
+    },
+    {
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 3917.91,
+          "evidence_ids": [
+            "de02d34d48c8e605764e2fdc",
+            "9d11762ab97f416e85628188",
+            "8cfcefa581d74bfece2a3bfc",
+            "bc9013903a89f318be16f4af",
+            "b5c11f54c5127dd9ab9f5af2",
+            "f75c2aa994c72a02daf9d4fc",
+            "b224cf7182d7bf5ce7303749",
+            "620725b32e5550c84d1d5b6f",
+            "7de6fbea26e2c49006f6a837",
+            "b3a8611b3eec673c377166b2",
+            "ca78ef2bb0d034d060ea292a",
+            "e8e75294906a8fc4e1096c34",
+            "36cd5818f826073adf9789ca"
+          ],
+          "modalities": [
+            "speech",
+            "visual",
+            "ocr"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 3890.71
+        }
+      ],
+      "file": "playbooks/early-drop-and-cleanup.md",
+      "id": "claim-pb-early-drop",
+      "inferred": false,
+      "kind": "operational-procedure",
+      "semantic_unit_ids": [
+        "u-18-06",
+        "u-18-07"
+      ],
+      "summary": "Moved values are never dropped at their old variable name, and calling drop(buffer) takes ownership to free a 50 MB buffer immediately before downstream calls."
+    },
+    {
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 3456.0,
+          "evidence_ids": [
+            "9d1143c3e38bbaf7e4ce007c",
+            "5612427d9ab1d277d33c505f",
+            "8671d20f736ddcd67694edb4",
+            "5be1d5c0d731a63bd778a500",
+            "86312a8977aa3f558a01636b",
+            "e60abb59c239e13db200df42",
+            "ea5c5192fdd161261c0915c6",
+            "b2503a006a37c3bef9805449",
+            "1c74107bb4197579a9be0a71",
+            "d4f9539260552ac7610ee5f6",
+            "74a0f260df18b18371e7cc88",
+            "b5c7bd05e84f7579565ff3de",
+            "8d75b362b21da80a2537fbab",
+            "1d00a7d9618d96eb16ab7a4c",
+            "787ed58f19b224c478096273",
+            "ce339abf43fbb00e76a122c5",
+            "62f0957fbcf307303f0e5674",
+            "cd3236600bb1aa44938f335d",
+            "6676808fe09e446fb34e7b24",
+            "5eb87830adc405e01cebfd65",
+            "1e8717e9707ec7e3ed812a4e",
+            "5fda1cd5f3813d5c9129c434",
+            "ac681fd33976a2bbc861395e",
+            "c6679021d7bc73efb36c4b59",
+            "d220871fce279761c446efa8",
+            "eeeeeecb50ad1c01863b3dcb",
+            "c2db14bd7e6ef12c442309f9",
+            "6b02778158525341b805ccd3",
+            "5f7965a417960135e3686a73",
+            "1af30ec44d69724b12b86680",
+            "9badb15ca9451d4ec008c6e5",
+            "f19cb29a491c37f0587c1023",
+            "023852f249298be69cd06036",
+            "cbcc77738012ba3cdf2de4d9",
+            "0227a85e05e595b83e277f3c",
+            "bb8d88c8b1d9fb1eedfd1161",
+            "ea3a294f9f4fb01f24e9c1a1",
+            "dab9db62ed6c07e27be2a802",
+            "ec0dc41252d0c8cb998eaf26",
+            "09ba350361a4d53daf15330a",
+            "fdaa6f7c508e12d02bfba151",
+            "a1291690c960be3359917aa8",
+            "d26104ca5b8227dc3e2292c5",
+            "5643e1008fc2e3077246cf11",
+            "6284392216af158cab7390c3",
+            "c041b42f00c3260d01671e40",
+            "c59bbb78f4310b10a517153c",
+            "04ccc5c3954d241be597e9b6",
+            "1b1e884493ff8e925377d815",
+            "7dd199b320ffe98e4dc9768f",
+            "85c5d032d66bb56feb594361",
+            "436bfa69ddfcaac6c417bd07",
+            "9ab9e8ef4eda48a4b66e1c01",
+            "a5f125595ef1461ed9537d46",
+            "36c94e1c78eb48f484a9ad85",
+            "15cd22182a855b50cdcc4ae1",
+            "e98bdb0a9ac3594d718ff174",
+            "e1b83f29a75fbafe19f240c5",
+            "7dbfe364bee9c0a5ec27b03b",
+            "c87e02dc8b1af8b2b6749d11",
+            "251ff3dc16a628de9aa8c762",
+            "73c270cce09383ab9d2a6d3c"
+          ],
+          "modalities": [
+            "speech",
+            "visual",
+            "ocr"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 3324.47
+        }
+      ],
+      "file": "chapters/05-copy-vs-clone.md",
+      "id": "claim-ch05-copy-clone",
+      "inferred": false,
+      "kind": "value-semantics",
+      "semantic_unit_ids": [
+        "u-15-01",
+        "u-15-02",
+        "u-15-03",
+        "u-15-04",
+        "u-15-05",
+        "u-15-06",
+        "u-15-07",
+        "u-15-08"
+      ],
+      "summary": "Numeric types, bool, char, &T, and all-Copy tuples/arrays implement Copy (stack-only byte copy), whereas String requires explicit .clone() for an independent heap duplicate."
+    },
+    {
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 3631.35,
+          "evidence_ids": [
+            "4c5f0d184a834d5aad46bb14",
+            "98a811104f998c1987da2e39",
+            "a295c49caa24225edc9ae6e3",
+            "7eced1030f25e6b5f0ae5c74",
+            "f42515ac7a7ae511432f0ba4",
+            "81bac5ae92eae7e05e75da6a",
+            "04b1d1487989e6e8fba48bb7",
+            "5dfb045a3c972bf5fec82b54",
+            "31c5e54e006ed99d5fb23f09",
+            "cb33455fb6248dbd7179feec",
+            "ce7e7058da58e72581233d73",
+            "ad410db091d9e7cb01bd7327",
+            "ba8b4ec283eac3d093f394ce",
+            "3f5561bab8f50d06d0158044",
+            "0e412705bf1b5068f70b2368",
+            "615836ef2d70f20658d950da",
+            "e8af77213d9583c341042c49",
+            "6abeafe802a2036d021763d0",
+            "a80595869cccfe757c9ecc7f",
+            "25f31be2eea4c81371cb5723",
+            "2b9c7c7359e2ccfa0bc73595",
+            "4ac391e8896406a5c5d8a736",
+            "cab914ea73636d35dbd58cce",
+            "033ac22a5ca183e580b24b4f",
+            "3a61766f3ba1c3092c14def8",
+            "ca7320201312a03d111be717",
+            "a53f5faf020c36eb2e6ee30b",
+            "aea03a58be3fbb14605d0dea",
+            "006312559005857263500bb6",
+            "1bcd14934387b6593fcd071d",
+            "116f83831abe3075283b6d10",
+            "868db81231d77424f7e42399",
+            "f127678228ad1ad1d0528b01",
+            "b043e6d8a863b3cc7f79a697",
+            "21714e29cde4f7d33592a1eb",
+            "1647fd712e3c000bea5585b3",
+            "10cb63fadcc6476fe1b35609",
+            "d024a02695e87fd17e298417",
+            "cbefe0bc9cd117e830511ade",
+            "64c6ed2c42492e35fe247865",
+            "b2b06d74864fd29e47fed80a",
+            "e6aaba501b543ff6d9971876",
+            "071e33d89a61fe1eb521cd31",
+            "8e0ce2926791541b46fc1c8c",
+            "0be1c47f5d671e5d1fd373df",
+            "423de53fa0c687bc824bd901",
+            "630b5bb23c087c84b35c3827",
+            "7d7b817aa477dc15aec30cdf",
+            "be29c90d6ad9a60e70c1b8d7",
+            "67b2b3702c1b3aa3c49c8910",
+            "0c155f42d6fb8798eed19d98",
+            "fcca98abe0f9fd594328de91",
+            "1682d726fdb2803a4e5a71dc",
+            "875984d5f924884dc5c8a370",
+            "6e6e53ebcf5fc465525af6fb",
+            "5df98cacf6b0f0336d30a3d6",
+            "d1af86d8ff5cb8c0a39a76bc",
+            "743b06b8ef3bd8fa1f6eb224",
+            "592329ddb5c216348ef5f1e5",
+            "65e58f7481bee10db60b6e2a",
+            "29b9bf7876d6c67cc64dfd03",
+            "cd0d2bb220dd96e5ed777a03",
+            "d3312dc7343b69992b50f6b7",
+            "b1f75fae9abcb837d88ecf74",
+            "3879d50c48925649cc2ca4b6",
+            "81c211383cc644f8a801390c",
+            "8d8f62d2457289d18dc6335e",
+            "ae00711feb3c32ce6fc5e19b",
+            "9c8df004565d82f902c95ccc",
+            "4a39766b559b146503f1e7b1",
+            "6ea637b88cd9b486be5a6b11",
+            "c333a26c3a787cd040425fbf",
+            "40235623189b53cc18b990b3",
+            "d000bc20ab778965988331ea",
+            "51f1504f49ba62fc1a52f6f4",
+            "a4d8be99cc305a7c170a9a19",
+            "b59e79a125004e357e84823f",
+            "3d8295be7406c731a8e381d6",
+            "6a76f3088e6f1763e2086517",
+            "b014324c75c04f7de4077606",
+            "1e2004a1cad3afb10395aeb0",
+            "855b1678923cb8cfb3d1d1d3",
+            "5542a0ce6e21056867b5d7e5",
+            "c673911cee14840f991b0217"
+          ],
+          "modalities": [
+            "speech",
+            "visual",
+            "ocr"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 3457.11
+        }
+      ],
+      "file": "chapters/06-shared-borrowing.md",
+      "id": "claim-ch06-shared-borrow",
+      "inferred": false,
+      "kind": "borrowing-rules",
+      "semantic_unit_ids": [
+        "u-16-01",
+        "u-16-02",
+        "u-16-03",
+        "u-16-04",
+        "u-16-05",
+        "u-16-06",
+        "u-16-07",
+        "u-16-08",
+        "u-16-09"
+      ],
+      "summary": "Shared references (&T) borrow read-only without moving (E0596 on mutation), forbid returning references to local variables (E0515 / E0106), and have zero runtime overhead."
+    },
+    {
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 3806.55,
+          "evidence_ids": [
+            "bfbd96a937af68b3601ccfa7",
+            "5122d32c20d038223f3b1dc6",
+            "c303449119650b5cc0b5a7e3",
+            "1fea6a9d8a386e3c1fab50c8",
+            "3aa5c546069698073de7e052",
+            "3dfffaf5bf8761c8afeb839a",
+            "a5ddf3cc3b4b93260052a4c1",
+            "65246e091955f91c92e88cf7",
+            "e2e88a0c82d0e1717f77b49c",
+            "70ae41c96a2ed44bc48f2191",
+            "328b3f2d0445c8236ced55b9",
+            "ba9737040ed252d314e331bb",
+            "5147e3438ecb77b4d245f83b",
+            "5a39fbdd26213cde220b7783",
+            "c7d24a77a0e9a685723d060e",
+            "2854a0eb1bf7ab086453f61f",
+            "43d095111d9e50e79b17c8c7",
+            "d55763922b9bbd86dcba0749",
+            "b517d0c449cca98d0cde50fd",
+            "253ea603d660244fdf4291a6",
+            "1f2f486cc614fe0de7c8b43e",
+            "9e4c7fde49952e89b4f67f96",
+            "a74fe2bc38214a90483c64e9",
+            "86fc1a25f02a9c4298ac8a7e",
+            "ff2866229cb199e45546f674",
+            "c9f5cae4fbf6a1b18f1049ba",
+            "75542d8293f47af55b3214eb",
+            "6fae6987fd04b1524eba3e5e",
+            "2acdbc7a2d091a248cfaa638",
+            "fc7a10c018903f5ea7eb4b6d",
+            "9ac178b6495f4c83ce3dff19",
+            "34abd44cae98ced2883fc099",
+            "f908c00266a7d81420307c2d",
+            "dc0c47e46f8985b16d1a7517",
+            "ccd460cced18d5c3e942ee18",
+            "0bd439621a08e8b17b3a0b0f",
+            "fb246328c58ca47f0b76d86f",
+            "ea3ba7c93273a5e6feb90b3d",
+            "091a3ea21e4c07ff4c5cb014",
+            "26587ba5a14ece9428fc601a",
+            "f290ccbbd04df1acafa365f1",
+            "8f6ecf13d35078028dca7a11",
+            "e6833c271e416d91179826b9",
+            "81d109ac38f4ab65c84dfab4",
+            "69c48e43e09149c89441b39d",
+            "97b62ac7c159e54c90a8dea4",
+            "a9199e203cd7ea663f70e3b3"
+          ],
+          "modalities": [
+            "speech",
+            "visual",
+            "ocr"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 3631.35
+        }
+      ],
+      "file": "chapters/07-mutable-borrowing-and-nll.md",
+      "id": "claim-ch07-mut-borrow",
+      "inferred": false,
+      "kind": "mutable-borrowing",
+      "semantic_unit_ids": [
+        "u-17-01",
+        "u-17-02",
+        "u-17-03",
+        "u-17-04",
+        "u-17-08",
+        "u-17-09"
+      ],
+      "summary": "Mutable references (&mut T) enforce 'many readers or one writer' (rejecting E0499), end at their last use (NLL), and prevent multi-threaded data races at compile time."
+    },
+    {
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 3773.19,
+          "evidence_ids": [
+            "1d8479e26cb1a6238ab0a99f",
+            "2d3b93a3a34498b411382bf3",
+            "b4f5e5bb8460ddc224fba573",
+            "ce0b8361eae145a7d2f4e6fc",
+            "ad2a6ba29989c2bb5c6f24ac",
+            "ead2e63c68405e58a70fbafe",
+            "5dc99ea892eed570f2b9e094",
+            "7b9ec7866d46f5ae8041c8b1",
+            "86c0b8efb147b7acbee81a75",
+            "607ba8866aa358ef57692cae",
+            "6640e046bb7940570882980a",
+            "dc9ce275e258793f9f94833b",
+            "6448463ba367fc3c98d17d12",
+            "5bd6f2059d3f24e122e273e7",
+            "6b664f8f8af7ada3ecc62bb9",
+            "9e747844dc343130e0f7ddb7",
+            "ba3231e5a9eab46c1ae756ff",
+            "a7f4f1b44b585f5233c26f4d",
+            "c07f90fab9c150600ca48aa2",
+            "7ac4aeab59780046871f93ec",
+            "2aec7db6159b2e23eaad8dac",
+            "a5c7f4e20a76f0d9c21767d6",
+            "fb181023ee8e59eefbc63926",
+            "21d714bbf5edb8a32f5fe241",
+            "6f2a6780cdd7d0fb476df323",
+            "13e96aa1a0e2b1fc45548d7d",
+            "f9361c86415c5ac2587334ff",
+            "28613c1dc7bf858744b5d74b",
+            "99a18998433e07f6b4024f48",
+            "f0ae4bd9794afe4f53b4c932",
+            "eb740329c6f4e923cf4b8d82",
+            "11215ce01aeda2d163ad734e",
+            "8873f174e5bbe9ddf6a5203c",
+            "86c85388f1f97ddf55cd8ac1",
+            "7847a943a3271a7f920284e2"
+          ],
+          "modalities": [
+            "speech",
+            "visual",
+            "ocr"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 3698.71
+        }
+      ],
+      "file": "chapters/07-mutable-borrowing-and-nll.md",
+      "id": "claim-ch07-e0502-visual",
+      "inferred": false,
+      "kind": "visual-diagnostic",
+      "semantic_unit_ids": [
+        "u-17-05",
+        "u-17-06",
+        "u-17-07"
+      ],
+      "summary": "Borrowing &weights[0] across weights.push(2300) triggers E0502 because Vec reallocation frees the old heap block; copying out the u32 or printing first before push resolves it."
+    },
+    {
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 4013.19,
+          "evidence_ids": [
+            "f99fa29221a0224a54145559",
+            "a8716b7f0d2749b80c03bf41",
+            "d36e225b3b60785759ff8c9c",
+            "546f521954a9705445a1f76a",
+            "ad52404553e4ce20ac02c0b5",
+            "f9f13daebfac32910312d41c",
+            "af7fad1b95c3b878b3bd3e38",
+            "d468939081a51902b84cd017",
+            "82e96394940abd5c734cbcf2",
+            "dd32f8a4b4269c51f1e1902d",
+            "f4f559cdde0e656b6ce8b1fc",
+            "7c2d601339a2aa621e01b482",
+            "2edba6b8a6184bfe06e49a0f",
+            "98ca74a23a9db5e0607fa1d6",
+            "6368451feb3ec3d411dbf05c",
+            "5e4ea77733ee85eef6c5c7d1",
+            "0479b266f6c5ab550f764973",
+            "f7483a42f82e0943036f3ef4",
+            "623da8fdce193168bd75a6d8",
+            "7a291d49f17f1f207957bd65",
+            "ddde8020f79ce911c2c38b87",
+            "1d6c352600539c1099cb75da",
+            "db13af5fdae6b1fed5a8ad94",
+            "46f2c23df3b01146a07d248e",
+            "a3f4cbe313c142b8f72be609",
+            "eb4dbdf8f24c750f0e642b05",
+            "abdd047469fd33c07162e9e2",
+            "79dda025f30da5b250c6089d",
+            "6755b14122b347787681a562"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 3946.07
+        }
+      ],
+      "file": "chapters/08-string-vs-str-and-slices.md",
+      "id": "claim-ch08-string-vs-str-visual",
+      "inferred": false,
+      "kind": "visual-memory-layout",
+      "semantic_unit_ids": [
+        "u-18-10",
+        "s25-string-vs-str-overview",
+        "s25-string-owned-definition",
+        "s25-str-slice-definition",
+        "s25-string-literal-binary-reason",
+        "s25-creating-mutable-string-example"
+      ],
+      "summary": "Owned String holds (ptr, len, cap) for heap text while borrowed &str holds (ptr, len) viewing immutable binary literals or heap buffers."
+    },
+    {
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 4132.87,
+          "evidence_ids": [
+            "8683302d9eb213150ef95ccb",
+            "2970581440dd12a957bceb75",
+            "a626675064a3f9866d79d538",
+            "3f1111aa2ed84c3ccecb8a14",
+            "0ae53538ff8d3ff39f350e70",
+            "38be57d72cd032f8edd9340d",
+            "7137977c55a6bfbda95ae1cc",
+            "c2c8e5e01825b3238db095c2",
+            "89deddf77e3e33938d28e133",
+            "6348c51cf719fa6fae571fc1",
+            "6908ffadeb10ea5540eade74",
+            "ef21917c6c247f5f7271adc1",
+            "f6803c571c264214e39cf709",
+            "adaadb8b88402bc87ed7e868",
+            "0dbd1f878eb037eb759ab8b2",
+            "9971585f254dd1af48689fd8",
+            "8a8a9ad0e1d571f8e65a4dba",
+            "323036f388c0753b29e0d69b",
+            "859540a7945afaccd352ab94",
+            "0a14f909cca0a885258962cf",
+            "4286de4d096cfe12edbd6ac2",
+            "822f9a925008b1faed149365",
+            "0877e5c3d7d320e05c54cf55",
+            "e94e1fe9f0a22b19e1bb9ac7",
+            "30933698e1b10180a4ae9956",
+            "dc0f601b3c584710b67a87bc",
+            "8f7ffd9717ac4bb190bd5ccd",
+            "d23489fbdd7ad9e3fd3eee2f",
+            "51f34ce6fa537e18b94b7f41",
+            "1a03ab59a17a1f23e0541452",
+            "b937a5f42cf1606e7fa41fcb",
+            "b3e6b2590ee44e44d1b0d3c7",
+            "3a70b499b9fb6fe599f744d3",
+            "eca8188b0f6bbf678810579d",
+            "3736956266bbf049525a6fe3",
+            "10675f122460877cc46af0ea",
+            "b3cdc0fe544df83a96979a42",
+            "24f31cec19af30f2b4b44433",
+            "b20dc8b7407657391b2f34b6",
+            "ee9e854d4ee55ac961a17112",
+            "02fe47d61002bcdd3e52f997",
+            "d9eae67f1a217ba5e32ea1dd",
+            "6a368b07f9e81c4c68ee7252",
+            "2710b0a57b7564532e2854b8",
+            "033c160ceb672f376dec2d66",
+            "b21c221b75e218b154b6b9a2",
+            "559f89b19658bd61ac7202a5",
+            "862c38015666bf8bd226b720",
+            "b96df31ea813e78c340ffe09"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 4013.19
+        }
+      ],
+      "file": "chapters/08-string-vs-str-and-slices.md",
+      "id": "claim-ch08-slices-params",
+      "inferred": false,
+      "kind": "api-design",
+      "semantic_unit_ids": [
+        "s25-string-slicing-example",
+        "s25-slice-borrow-rules-qualification",
+        "s25-function-parameter-question",
+        "s25-function-string-parameter-rule",
+        "s25-str-vs-ref-string-reason",
+        "s25-array-vec-slice-generalization",
+        "s25-slice-bounds-panic-warning",
+        "s25-byte-vs-letter-qualification"
+      ],
+      "summary": "Slicing a String borrows without allocating under borrow-checker rules, functions prefer &str over &String to read text, &[T] generalizes slices, and non-ASCII/out-of-bounds slicing hazards require care."
+    },
+    {
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 4200.31,
+          "evidence_ids": [
+            "aadb2a3d9ef1a5a67ac3018a",
+            "64f37f32afb201cfa0802f81",
+            "6b5ba3bc678c6dcddc4f8e82",
+            "5e055db718874e6249cd0ee9",
+            "0af2432a2c1d73861945c38e",
+            "a5d9761076837f0d167fe52b",
+            "59d8733c8cc1c5b67165035c",
+            "903b1a6dbe1469af5ab15ed0",
+            "301814dd99ef33957f3677cb",
+            "41c9abedda53c9610de1edf1",
+            "73be47032c20ce1e02528fab",
+            "39bd7bfd18244273b59af461",
+            "991e40dfd54d5cb5da70d794",
+            "747881a52ec511d2cc682d3f",
+            "bfb49e7e52f48c97c02971ac",
+            "ecf81e46270b239b0d87fefc",
+            "46918e7ea5765d211f601633",
+            "07dcda335e34375ba8d4076f",
+            "da9a379abbc4d4a3f4546aad",
+            "bd52b62b18c8e8af043293d6",
+            "24604ec963b268165d6e6075",
+            "7d6e9e8ec3d37a71d6d81351",
+            "3fba9fc40972133233db0775",
+            "16c6f585433019ad4775f402",
+            "00e4d92ec3e9d0c399e2fd1e",
+            "1d427f24f5f0b248beb525a4",
+            "b3bcf4d6d9260457016b0639",
+            "393e5c1257359f71be443cb5",
+            "88538a1bb3b8a3d70854dd76",
+            "fb5c827c2f45078f5c5c7587"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 4132.87
+        }
+      ],
+      "file": "chapters/09-utf8-and-string-methods.md",
+      "id": "claim-ch09-utf8-visual",
+      "inferred": false,
+      "kind": "visual-utf8-layout",
+      "semantic_unit_ids": [
+        "s26-utf8-encoding-definition",
+        "s26-len-vs-chars-count-distinction",
+        "s26-chars-vs-grapheme-qualification"
+      ],
+      "summary": "UTF-8 encodes characters in 1-4 bytes so \"Zürich\".len() returns 7 bytes (5A C3 BC 72 69 63 68) while .chars().count() returns 6 (distinct from grapheme clusters)."
+    },
+    {
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 16356.309,
+          "evidence_ids": [
+            "45e1275e21034e9addefd867",
+            "99caa5a721f8ba50f63e6e23",
+            "cd6dde3dfd1011eef912ccb6",
+            "4722cfa6334ebd00dcb4723f",
+            "7c5e6a8f80e4a774513644aa",
+            "6be389d53fc806c2b8b49360",
+            "ddcb872459a2ea9552d40cc4",
+            "5805c854c746c76d0afdeae4",
+            "fe36adaeec478d54ef49342a",
+            "af9063fc20b7266d9234c749",
+            "f47571593c1f7a05a47aa989",
+            "1af5a41659192c3ca6beef6c",
+            "b79cf00776b2f922e25ee986",
+            "ff76f344b01a1cbd78785db5",
+            "7f6cd10b58137d943a9cbf37",
+            "f519bb1eecb32716d51ef062",
+            "8a350625e8e79e4bc8f5ec76",
+            "d2e91a74d98cdf8490f1174c",
+            "bfba3215cee73b5063a79f4a",
+            "a3758c8ee07da9f76a912418",
+            "4b284fa5fbf5d965f3ca844c",
+            "f0ce90024706f974ffc529ec",
+            "7c5a24175c62c6ba409433d0",
+            "b08f35bcdb6c2294c3924f99",
+            "612a85656af020ad0923e8c1",
+            "8517b10bb672bbdc11371062",
+            "1e4c2df70e632849d99ea95f",
+            "d8b750c759e28c0e68148479",
+            "14ede716d89faf7bc5bed006",
+            "bdfb2998e7f15dfdc05cb3ec",
+            "dc8b79e697d228a8c0952058",
+            "b004fd70e32485fd36cf7310",
+            "659616ffba6e46d3f0e58ed4",
+            "5b3ebf1b12d95528e7b096db",
+            "c07234041975f7dffadcef2b",
+            "a2132dcc29e3b46c87d920ef",
+            "27dfdf4b5b6392568a9bb1f8",
+            "0e65015526a9aa1d15a65cdd",
+            "2e39a04e30396d097b6f3cea",
+            "72763095be62c2cbf4197ce5",
+            "89e2e695d2f9c4459615db43",
+            "11ebfb5e26d5952e45ff0641",
+            "77933d54c99137d042061fa2",
+            "c065e927906b176143682fa5",
+            "6d73b7146dcb428b4f26935c",
+            "a45f824c7a2d32112ff4ba99",
+            "b1e4333a18224c2d258946c5",
+            "742201ad70ed798aecba1cd9",
+            "d3c1db871166184a9fb27228",
+            "65a87e00cac14037336214ff",
+            "d9b9070be31f9ebe3f7bd07e",
+            "810477cec0d16067dc65008f",
+            "d291b0b7da9d2713b83466b5",
+            "6acd9c85d70cc18eaf083332",
+            "d8860b55f81814ba75ba9b06",
+            "98a36952d7e84de968bad861",
+            "e4a9a6a4a87e0baee77a0d15",
+            "e0faddd911460d44cdae7586",
+            "a91daa4a56275aa519529140",
+            "ef852f1780c552d8f8f780cd",
+            "33a2316436009f6072e4df98",
+            "109ab03ee1e485f3854ec5c9",
+            "dfabe33d8e74567939120db7",
+            "bb2696831b4903d703d30d0b",
+            "e780730964cef3dc30f7a797",
+            "d03723e2337c38d7b55a6b92",
+            "17d3b1864df466a0eab945e1",
+            "0395d9dfafaa4fab8be912ff",
+            "73be628a9993143913abc17e",
+            "3e5def73ac54815deb9b51bf",
+            "afd16412cf1bf0700f5a458a",
+            "959e80d6345623d47e129438",
+            "b12c359ee909faa06124b872",
+            "1fe674c88f96740a6d4488f6",
+            "0aa8da04a23f2d7064ff6527",
+            "c3f541d0489ad801a3bb013a",
+            "ebdf8e25fe1357ebaf02e373",
+            "89daad63f91d51e0666f4bf9",
+            "80d7805610ed2682cf194031",
+            "af4a495a49cd8155ac576ae3",
+            "c6f8e6bd955e1239b164955d",
+            "097b1aea20a6a51a3bdf7ff2",
+            "61418a92000b81107bb78299",
+            "4982d71eb29339124a305943",
+            "8acf105191947fcee226c3c4",
+            "596d3598055f6933fb04e91e"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 4200.31
+        }
+      ],
+      "file": "chapters/09-utf8-and-string-methods.md",
+      "id": "claim-ch09-methods-recap",
+      "inferred": false,
+      "kind": "utf8-methods-and-recap",
+      "semantic_unit_ids": [
+        "s26-no-string-indexing-reason",
+        "s26-mid-char-slice-panic-warning",
+        "s26-char-safe-methods-recommendation",
+        "s26-trim-check-split-parse-example",
+        "s26-to-uppercase-and-format-example",
+        "s26-methods-slice-vs-string-distinction",
+        "s27-recap-stack-heap",
+        "s27-recap-ownership-move-copy-clone",
+        "s27-recap-borrowing-drop-strings",
+        "u-96-02"
+      ],
+      "summary": "Rust forbids city[0] and panics on mid-char slicing (&city[0..2]); safe methods split into view slices (.trim, .split) vs. owned Strings (.to_uppercase, format!), synthesizing Module 3."
+    },
+    {
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 4316.79,
+          "evidence_ids": [
+            "f99fa29221a0224a54145559",
+            "a8716b7f0d2749b80c03bf41",
+            "d36e225b3b60785759ff8c9c",
+            "546f521954a9705445a1f76a",
+            "ad52404553e4ce20ac02c0b5",
+            "f9f13daebfac32910312d41c",
+            "af7fad1b95c3b878b3bd3e38",
+            "d468939081a51902b84cd017",
+            "82e96394940abd5c734cbcf2",
+            "8a8a9ad0e1d571f8e65a4dba",
+            "323036f388c0753b29e0d69b",
+            "859540a7945afaccd352ab94",
+            "0a14f909cca0a885258962cf",
+            "4286de4d096cfe12edbd6ac2",
+            "822f9a925008b1faed149365",
+            "0877e5c3d7d320e05c54cf55",
+            "e94e1fe9f0a22b19e1bb9ac7",
+            "30933698e1b10180a4ae9956",
+            "dc0f601b3c584710b67a87bc",
+            "8f7ffd9717ac4bb190bd5ccd",
+            "d23489fbdd7ad9e3fd3eee2f",
+            "51f34ce6fa537e18b94b7f41",
+            "1a03ab59a17a1f23e0541452",
+            "b937a5f42cf1606e7fa41fcb",
+            "aadb2a3d9ef1a5a67ac3018a",
+            "64f37f32afb201cfa0802f81",
+            "6b5ba3bc678c6dcddc4f8e82",
+            "5e055db718874e6249cd0ee9",
+            "0af2432a2c1d73861945c38e",
+            "a5d9761076837f0d167fe52b",
+            "59d8733c8cc1c5b67165035c",
+            "903b1a6dbe1469af5ab15ed0",
+            "301814dd99ef33957f3677cb",
+            "41c9abedda53c9610de1edf1",
+            "73be47032c20ce1e02528fab",
+            "39bd7bfd18244273b59af461",
+            "991e40dfd54d5cb5da70d794",
+            "747881a52ec511d2cc682d3f",
+            "ddcb872459a2ea9552d40cc4",
+            "5805c854c746c76d0afdeae4",
+            "fe36adaeec478d54ef49342a",
+            "af9063fc20b7266d9234c749",
+            "f47571593c1f7a05a47aa989",
+            "1af5a41659192c3ca6beef6c",
+            "b79cf00776b2f922e25ee986",
+            "ff76f344b01a1cbd78785db5",
+            "7f6cd10b58137d943a9cbf37",
+            "f519bb1eecb32716d51ef062",
+            "8a350625e8e79e4bc8f5ec76",
+            "d2e91a74d98cdf8490f1174c",
+            "bfba3215cee73b5063a79f4a",
+            "a3758c8ee07da9f76a912418",
+            "4b284fa5fbf5d965f3ca844c",
+            "f0ce90024706f974ffc529ec",
+            "7c5a24175c62c6ba409433d0",
+            "b08f35bcdb6c2294c3924f99",
+            "612a85656af020ad0923e8c1",
+            "8517b10bb672bbdc11371062",
+            "1e4c2df70e632849d99ea95f",
+            "d8b750c759e28c0e68148479",
+            "14ede716d89faf7bc5bed006",
+            "bdfb2998e7f15dfdc05cb3ec",
+            "dc8b79e697d228a8c0952058",
+            "b004fd70e32485fd36cf7310",
+            "659616ffba6e46d3f0e58ed4",
+            "5b3ebf1b12d95528e7b096db",
+            "c07234041975f7dffadcef2b",
+            "77933d54c99137d042061fa2",
+            "c065e927906b176143682fa5",
+            "6d73b7146dcb428b4f26935c",
+            "a45f824c7a2d32112ff4ba99",
+            "b1e4333a18224c2d258946c5",
+            "742201ad70ed798aecba1cd9",
+            "d3c1db871166184a9fb27228",
+            "65a87e00cac14037336214ff"
+          ],
+          "modalities": [
+            "speech",
+            "visual"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 3946.07
+        }
+      ],
+      "file": "playbooks/string-and-utf8-playbook.md",
+      "id": "claim-pb-string-utf8",
+      "inferred": true,
+      "kind": "operational-procedure",
+      "semantic_unit_ids": [
+        "u-18-10",
+        "s25-string-vs-str-overview",
+        "s25-function-string-parameter-rule",
+        "s25-str-vs-ref-string-reason",
+        "s26-utf8-encoding-definition",
+        "s26-mid-char-slice-panic-warning",
+        "s26-char-safe-methods-recommendation",
+        "s26-trim-check-split-parse-example",
+        "s26-methods-slice-vs-string-distinction"
+      ],
+      "summary": "Synthesizes the course's String vs. &str parameter rules, slicing constraints, and UTF-8 safe method pipeline into a unified text-handling playbook."
+    },
+    {
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 3787.03,
+          "evidence_ids": [
+            "eeb86f1f6162dd08c56b679c",
+            "d04112d2fd45a1d2f7654ecc",
+            "11c07a16514534b7107b55a9",
+            "68e41e11be4437d6ef02ad50",
+            "c176c3bfeb7bb65c76ceeec0",
+            "6fecdcae5768c10c6afd49d6",
+            "a46bb9cac03f078cfa2d7a76",
+            "535f5b0830237c028a1f53d6",
+            "0a5eeea5cc4bcc6f5f7a32a2",
+            "51f52f993b126615f3a80423",
+            "856f45a73894117c200cda1f",
+            "19c196f3ad0cb5f8c0493fe1",
+            "4832773d0a47772e6a18d179",
+            "c263e39d9eb08ffe5a977a98",
+            "fe91ce63ff0d3823923ea9e3",
+            "2c75c1e04e95f70d0edec10b",
+            "6a19541d9e2cbfa6427600b8",
+            "658662a6f0af2cefacb860e5",
+            "624dc5284ef8c37a453a4916",
+            "e11a63b54af62de8eb5c4f50",
+            "714d8e2ea9b5ab24c9919c61",
+            "64f7195e5a76df10905c7664",
+            "9abbdcd33c012c6ccf67e623",
+            "0568537c7b183012e308c919",
+            "455f8ec6d93afa71ce6a78d6",
+            "a5f125595ef1461ed9537d46",
+            "36c94e1c78eb48f484a9ad85",
+            "15cd22182a855b50cdcc4ae1",
+            "e98bdb0a9ac3594d718ff174",
+            "e1b83f29a75fbafe19f240c5",
+            "7dbfe364bee9c0a5ec27b03b",
+            "c87e02dc8b1af8b2b6749d11",
+            "251ff3dc16a628de9aa8c762",
+            "73c270cce09383ab9d2a6d3c",
+            "006312559005857263500bb6",
+            "1bcd14934387b6593fcd071d",
+            "116f83831abe3075283b6d10",
+            "868db81231d77424f7e42399",
+            "f127678228ad1ad1d0528b01",
+            "b043e6d8a863b3cc7f79a697",
+            "21714e29cde4f7d33592a1eb",
+            "1647fd712e3c000bea5585b3",
+            "10cb63fadcc6476fe1b35609",
+            "d024a02695e87fd17e298417",
+            "630b5bb23c087c84b35c3827",
+            "7d7b817aa477dc15aec30cdf",
+            "be29c90d6ad9a60e70c1b8d7",
+            "67b2b3702c1b3aa3c49c8910",
+            "0c155f42d6fb8798eed19d98",
+            "fcca98abe0f9fd594328de91",
+            "1682d726fdb2803a4e5a71dc",
+            "875984d5f924884dc5c8a370",
+            "6e6e53ebcf5fc465525af6fb",
+            "5df98cacf6b0f0336d30a3d6",
+            "d1af86d8ff5cb8c0a39a76bc",
+            "743b06b8ef3bd8fa1f6eb224",
+            "592329ddb5c216348ef5f1e5",
+            "65e58f7481bee10db60b6e2a",
+            "29b9bf7876d6c67cc64dfd03",
+            "cd0d2bb220dd96e5ed777a03",
+            "d3312dc7343b69992b50f6b7",
+            "b1f75fae9abcb837d88ecf74",
+            "3879d50c48925649cc2ca4b6",
+            "81c211383cc644f8a801390c",
+            "8d8f62d2457289d18dc6335e",
+            "ae00711feb3c32ce6fc5e19b",
+            "9c8df004565d82f902c95ccc",
+            "4a39766b559b146503f1e7b1",
+            "6ea637b88cd9b486be5a6b11",
+            "c333a26c3a787cd040425fbf",
+            "a74fe2bc38214a90483c64e9",
+            "86fc1a25f02a9c4298ac8a7e",
+            "ff2866229cb199e45546f674",
+            "c9f5cae4fbf6a1b18f1049ba",
+            "75542d8293f47af55b3214eb",
+            "6fae6987fd04b1524eba3e5e",
+            "2acdbc7a2d091a248cfaa638",
+            "fc7a10c018903f5ea7eb4b6d",
+            "9ac178b6495f4c83ce3dff19",
+            "34abd44cae98ced2883fc099",
+            "1d8479e26cb1a6238ab0a99f",
+            "2d3b93a3a34498b411382bf3",
+            "b4f5e5bb8460ddc224fba573",
+            "ce0b8361eae145a7d2f4e6fc",
+            "ad2a6ba29989c2bb5c6f24ac",
+            "ead2e63c68405e58a70fbafe",
+            "5dc99ea892eed570f2b9e094",
+            "7b9ec7866d46f5ae8041c8b1",
+            "86c0b8efb147b7acbee81a75",
+            "607ba8866aa358ef57692cae",
+            "6640e046bb7940570882980a",
+            "dc9ce275e258793f9f94833b",
+            "6448463ba367fc3c98d17d12",
+            "f0ae4bd9794afe4f53b4c932",
+            "eb740329c6f4e923cf4b8d82",
+            "11215ce01aeda2d163ad734e",
+            "8873f174e5bbe9ddf6a5203c",
+            "86c85388f1f97ddf55cd8ac1",
+            "7847a943a3271a7f920284e2",
+            "f908c00266a7d81420307c2d",
+            "dc0c47e46f8985b16d1a7517",
+            "ccd460cced18d5c3e942ee18",
+            "0bd439621a08e8b17b3a0b0f",
+            "fb246328c58ca47f0b76d86f",
+            "ea3ba7c93273a5e6feb90b3d"
+          ],
+          "modalities": [
+            "speech",
+            "visual",
+            "ocr"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 3228.15
+        }
+      ],
+      "file": "playbooks/borrow-checker-recovery.md",
+      "id": "claim-pb-borrow-recovery",
+      "inferred": true,
+      "kind": "operational-procedure",
+      "semantic_unit_ids": [
+        "u-14-07",
+        "u-14-08",
+        "u-14-09",
+        "u-15-08",
+        "u-16-04",
+        "u-16-06",
+        "u-16-07",
+        "u-16-08",
+        "u-17-04",
+        "u-17-05",
+        "u-17-07",
+        "u-17-08"
+      ],
+      "summary": "Organizes the course's demonstrated E0382, E0596, E0515, E0106, E0499, and E0502 compiler diagnostics into an error-code recovery playbook."
+    },
+    {
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 4316.79,
+          "evidence_ids": [
+            "bb8d88c8b1d9fb1eedfd1161",
+            "ea3a294f9f4fb01f24e9c1a1",
+            "dab9db62ed6c07e27be2a802",
+            "ec0dc41252d0c8cb998eaf26",
+            "09ba350361a4d53daf15330a",
+            "fdaa6f7c508e12d02bfba151",
+            "a1291690c960be3359917aa8",
+            "d26104ca5b8227dc3e2292c5",
+            "5643e1008fc2e3077246cf11",
+            "6284392216af158cab7390c3",
+            "c041b42f00c3260d01671e40",
+            "c59bbb78f4310b10a517153c",
+            "04ccc5c3954d241be597e9b6",
+            "1b1e884493ff8e925377d815",
+            "7dd199b320ffe98e4dc9768f",
+            "85c5d032d66bb56feb594361",
+            "436bfa69ddfcaac6c417bd07",
+            "9ab9e8ef4eda48a4b66e1c01",
+            "a5f125595ef1461ed9537d46",
+            "36c94e1c78eb48f484a9ad85",
+            "15cd22182a855b50cdcc4ae1",
+            "e98bdb0a9ac3594d718ff174",
+            "e1b83f29a75fbafe19f240c5",
+            "7dbfe364bee9c0a5ec27b03b",
+            "c87e02dc8b1af8b2b6749d11",
+            "251ff3dc16a628de9aa8c762",
+            "73c270cce09383ab9d2a6d3c",
+            "29b9bf7876d6c67cc64dfd03",
+            "cd0d2bb220dd96e5ed777a03",
+            "d3312dc7343b69992b50f6b7",
+            "2854a0eb1bf7ab086453f61f",
+            "43d095111d9e50e79b17c8c7",
+            "d55763922b9bbd86dcba0749",
+            "b517d0c449cca98d0cde50fd",
+            "253ea603d660244fdf4291a6",
+            "1f2f486cc614fe0de7c8b43e",
+            "9e4c7fde49952e89b4f67f96",
+            "f0ae4bd9794afe4f53b4c932",
+            "eb740329c6f4e923cf4b8d82",
+            "11215ce01aeda2d163ad734e",
+            "8873f174e5bbe9ddf6a5203c",
+            "86c85388f1f97ddf55cd8ac1",
+            "7847a943a3271a7f920284e2",
+            "f908c00266a7d81420307c2d",
+            "dc0c47e46f8985b16d1a7517",
+            "ccd460cced18d5c3e942ee18",
+            "0bd439621a08e8b17b3a0b0f",
+            "fb246328c58ca47f0b76d86f",
+            "ea3ba7c93273a5e6feb90b3d",
+            "8a8a9ad0e1d571f8e65a4dba",
+            "323036f388c0753b29e0d69b",
+            "859540a7945afaccd352ab94",
+            "0a14f909cca0a885258962cf",
+            "4286de4d096cfe12edbd6ac2",
+            "822f9a925008b1faed149365",
+            "0877e5c3d7d320e05c54cf55",
+            "e94e1fe9f0a22b19e1bb9ac7",
+            "30933698e1b10180a4ae9956",
+            "dc0f601b3c584710b67a87bc",
+            "8f7ffd9717ac4bb190bd5ccd",
+            "d23489fbdd7ad9e3fd3eee2f",
+            "51f34ce6fa537e18b94b7f41",
+            "1a03ab59a17a1f23e0541452",
+            "b937a5f42cf1606e7fa41fcb",
+            "bfba3215cee73b5063a79f4a",
+            "a3758c8ee07da9f76a912418",
+            "4b284fa5fbf5d965f3ca844c",
+            "f0ce90024706f974ffc529ec",
+            "77933d54c99137d042061fa2",
+            "c065e927906b176143682fa5",
+            "6d73b7146dcb428b4f26935c",
+            "a45f824c7a2d32112ff4ba99",
+            "b1e4333a18224c2d258946c5",
+            "742201ad70ed798aecba1cd9",
+            "d3c1db871166184a9fb27228",
+            "65a87e00cac14037336214ff"
+          ],
+          "modalities": [
+            "speech",
+            "visual",
+            "ocr"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 3402.55
+        }
+      ],
+      "file": "reference/ownership-and-string-decision-rules.md",
+      "id": "claim-ref-decision-rules",
+      "inferred": true,
+      "kind": "decision-reference",
+      "semantic_unit_ids": [
+        "u-15-06",
+        "u-15-07",
+        "u-15-08",
+        "u-16-07",
+        "u-17-03",
+        "u-17-07",
+        "u-17-08",
+        "s25-function-string-parameter-rule",
+        "s25-str-vs-ref-string-reason",
+        "s26-char-safe-methods-recommendation",
+        "s26-methods-slice-vs-string-distinction"
+      ],
+      "summary": "Distills the source's borrow-vs-clone, E0502 resolution, &str-vs-String signature, and slice-vs-String method rules into quick-lookup tables."
+    },
+    {
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 4285.19,
+          "evidence_ids": [
+            "c6a2757ab06cd4653ae13ab6",
+            "03a6cfcc1805e2dfba2a5c03",
+            "cc1ad1ab5a1f8fdb210e7eb6",
+            "0a6c4746ec094ee4a6f01266",
+            "bcb7791a6ff3efc18a04dc49",
+            "37622bfb6a33ae9ee4a416ac",
+            "77bd83cd1e179df846c9a8d8",
+            "ca358a85f3eab5c0596b2b93",
+            "eeb86f1f6162dd08c56b679c",
+            "d04112d2fd45a1d2f7654ecc",
+            "11c07a16514534b7107b55a9",
+            "68e41e11be4437d6ef02ad50",
+            "c176c3bfeb7bb65c76ceeec0",
+            "6fecdcae5768c10c6afd49d6",
+            "a46bb9cac03f078cfa2d7a76",
+            "535f5b0830237c028a1f53d6",
+            "0a5eeea5cc4bcc6f5f7a32a2",
+            "51f52f993b126615f3a80423",
+            "856f45a73894117c200cda1f",
+            "19c196f3ad0cb5f8c0493fe1",
+            "fe91ce63ff0d3823923ea9e3",
+            "2c75c1e04e95f70d0edec10b",
+            "6a19541d9e2cbfa6427600b8",
+            "658662a6f0af2cefacb860e5",
+            "624dc5284ef8c37a453a4916",
+            "e11a63b54af62de8eb5c4f50",
+            "714d8e2ea9b5ab24c9919c61",
+            "64f7195e5a76df10905c7664",
+            "9abbdcd33c012c6ccf67e623",
+            "0568537c7b183012e308c919",
+            "455f8ec6d93afa71ce6a78d6",
+            "d220871fce279761c446efa8",
+            "eeeeeecb50ad1c01863b3dcb",
+            "c2db14bd7e6ef12c442309f9",
+            "6b02778158525341b805ccd3",
+            "5f7965a417960135e3686a73",
+            "1af30ec44d69724b12b86680",
+            "9badb15ca9451d4ec008c6e5",
+            "f19cb29a491c37f0587c1023",
+            "023852f249298be69cd06036",
+            "cbcc77738012ba3cdf2de4d9",
+            "0227a85e05e595b83e277f3c",
+            "006312559005857263500bb6",
+            "1bcd14934387b6593fcd071d",
+            "116f83831abe3075283b6d10",
+            "868db81231d77424f7e42399",
+            "f127678228ad1ad1d0528b01",
+            "b043e6d8a863b3cc7f79a697",
+            "21714e29cde4f7d33592a1eb",
+            "1647fd712e3c000bea5585b3",
+            "10cb63fadcc6476fe1b35609",
+            "d024a02695e87fd17e298417",
+            "630b5bb23c087c84b35c3827",
+            "7d7b817aa477dc15aec30cdf",
+            "be29c90d6ad9a60e70c1b8d7",
+            "67b2b3702c1b3aa3c49c8910",
+            "0c155f42d6fb8798eed19d98",
+            "fcca98abe0f9fd594328de91",
+            "1682d726fdb2803a4e5a71dc",
+            "875984d5f924884dc5c8a370",
+            "6e6e53ebcf5fc465525af6fb",
+            "5df98cacf6b0f0336d30a3d6",
+            "d1af86d8ff5cb8c0a39a76bc",
+            "743b06b8ef3bd8fa1f6eb224",
+            "592329ddb5c216348ef5f1e5",
+            "65e58f7481bee10db60b6e2a",
+            "a74fe2bc38214a90483c64e9",
+            "86fc1a25f02a9c4298ac8a7e",
+            "ff2866229cb199e45546f674",
+            "c9f5cae4fbf6a1b18f1049ba",
+            "75542d8293f47af55b3214eb",
+            "6fae6987fd04b1524eba3e5e",
+            "2acdbc7a2d091a248cfaa638",
+            "fc7a10c018903f5ea7eb4b6d",
+            "9ac178b6495f4c83ce3dff19",
+            "34abd44cae98ced2883fc099",
+            "1d8479e26cb1a6238ab0a99f",
+            "2d3b93a3a34498b411382bf3",
+            "b4f5e5bb8460ddc224fba573",
+            "ce0b8361eae145a7d2f4e6fc",
+            "ad2a6ba29989c2bb5c6f24ac",
+            "ead2e63c68405e58a70fbafe",
+            "5dc99ea892eed570f2b9e094",
+            "7b9ec7866d46f5ae8041c8b1",
+            "86c0b8efb147b7acbee81a75",
+            "607ba8866aa358ef57692cae",
+            "6640e046bb7940570882980a",
+            "dc9ce275e258793f9f94833b",
+            "6448463ba367fc3c98d17d12",
+            "f0ae4bd9794afe4f53b4c932",
+            "eb740329c6f4e923cf4b8d82",
+            "11215ce01aeda2d163ad734e",
+            "8873f174e5bbe9ddf6a5203c",
+            "86c85388f1f97ddf55cd8ac1",
+            "7847a943a3271a7f920284e2",
+            "8683302d9eb213150ef95ccb",
+            "2970581440dd12a957bceb75",
+            "a626675064a3f9866d79d538",
+            "3f1111aa2ed84c3ccecb8a14",
+            "0ae53538ff8d3ff39f350e70",
+            "38be57d72cd032f8edd9340d",
+            "7137977c55a6bfbda95ae1cc",
+            "c2c8e5e01825b3238db095c2",
+            "89deddf77e3e33938d28e133",
+            "bfb49e7e52f48c97c02971ac",
+            "ecf81e46270b239b0d87fefc",
+            "46918e7ea5765d211f601633",
+            "07dcda335e34375ba8d4076f",
+            "da9a379abbc4d4a3f4546aad",
+            "bd52b62b18c8e8af043293d6",
+            "24604ec963b268165d6e6075",
+            "7d6e9e8ec3d37a71d6d81351",
+            "ddcb872459a2ea9552d40cc4",
+            "5805c854c746c76d0afdeae4",
+            "fe36adaeec478d54ef49342a",
+            "af9063fc20b7266d9234c749",
+            "f47571593c1f7a05a47aa989",
+            "1af5a41659192c3ca6beef6c",
+            "b79cf00776b2f922e25ee986",
+            "ff76f344b01a1cbd78785db5",
+            "7f6cd10b58137d943a9cbf37",
+            "f519bb1eecb32716d51ef062",
+            "8a350625e8e79e4bc8f5ec76",
+            "d2e91a74d98cdf8490f1174c",
+            "7c5a24175c62c6ba409433d0",
+            "b08f35bcdb6c2294c3924f99",
+            "612a85656af020ad0923e8c1",
+            "8517b10bb672bbdc11371062",
+            "1e4c2df70e632849d99ea95f",
+            "d8b750c759e28c0e68148479",
+            "14ede716d89faf7bc5bed006",
+            "bdfb2998e7f15dfdc05cb3ec",
+            "dc8b79e697d228a8c0952058",
+            "b004fd70e32485fd36cf7310",
+            "659616ffba6e46d3f0e58ed4",
+            "5b3ebf1b12d95528e7b096db",
+            "f0ce90024706f974ffc529ec",
+            "c07234041975f7dffadcef2b"
+          ],
+          "modalities": [
+            "speech",
+            "visual",
+            "ocr"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 3093.19
+        }
+      ],
+      "file": "exercises/ownership-borrowing-and-strings.md",
+      "id": "claim-ex-practice-set",
+      "inferred": true,
+      "kind": "inferred-practice",
+      "semantic_unit_ids": [
+        "u-13-13",
+        "u-14-07",
+        "u-14-09",
+        "u-15-05",
+        "u-16-04",
+        "u-16-06",
+        "u-17-04",
+        "u-17-05",
+        "u-17-07",
+        "s25-string-slicing-example",
+        "s26-len-vs-chars-count-distinction",
+        "s26-mid-char-slice-panic-warning",
+        "s26-trim-check-split-parse-example"
+      ],
+      "summary": "Author-synthesized practice tasks, progressive hints, and retry loop built directly from the course's demonstrated code snippets, compiler errors, and UTF-8 examples."
+    },
+    {
+      "confidence": "high",
+      "evidence": [
+        {
+          "end": 4285.19,
+          "evidence_ids": [
+            "c6a2757ab06cd4653ae13ab6",
+            "03a6cfcc1805e2dfba2a5c03",
+            "cc1ad1ab5a1f8fdb210e7eb6",
+            "0a6c4746ec094ee4a6f01266",
+            "bcb7791a6ff3efc18a04dc49",
+            "37622bfb6a33ae9ee4a416ac",
+            "77bd83cd1e179df846c9a8d8",
+            "ca358a85f3eab5c0596b2b93",
+            "eeb86f1f6162dd08c56b679c",
+            "d04112d2fd45a1d2f7654ecc",
+            "11c07a16514534b7107b55a9",
+            "68e41e11be4437d6ef02ad50",
+            "c176c3bfeb7bb65c76ceeec0",
+            "6fecdcae5768c10c6afd49d6",
+            "a46bb9cac03f078cfa2d7a76",
+            "535f5b0830237c028a1f53d6",
+            "0a5eeea5cc4bcc6f5f7a32a2",
+            "51f52f993b126615f3a80423",
+            "856f45a73894117c200cda1f",
+            "19c196f3ad0cb5f8c0493fe1",
+            "fe91ce63ff0d3823923ea9e3",
+            "2c75c1e04e95f70d0edec10b",
+            "6a19541d9e2cbfa6427600b8",
+            "658662a6f0af2cefacb860e5",
+            "624dc5284ef8c37a453a4916",
+            "e11a63b54af62de8eb5c4f50",
+            "714d8e2ea9b5ab24c9919c61",
+            "64f7195e5a76df10905c7664",
+            "9abbdcd33c012c6ccf67e623",
+            "0568537c7b183012e308c919",
+            "455f8ec6d93afa71ce6a78d6",
+            "d220871fce279761c446efa8",
+            "eeeeeecb50ad1c01863b3dcb",
+            "c2db14bd7e6ef12c442309f9",
+            "6b02778158525341b805ccd3",
+            "5f7965a417960135e3686a73",
+            "1af30ec44d69724b12b86680",
+            "9badb15ca9451d4ec008c6e5",
+            "f19cb29a491c37f0587c1023",
+            "023852f249298be69cd06036",
+            "cbcc77738012ba3cdf2de4d9",
+            "0227a85e05e595b83e277f3c",
+            "006312559005857263500bb6",
+            "1bcd14934387b6593fcd071d",
+            "116f83831abe3075283b6d10",
+            "868db81231d77424f7e42399",
+            "f127678228ad1ad1d0528b01",
+            "b043e6d8a863b3cc7f79a697",
+            "21714e29cde4f7d33592a1eb",
+            "1647fd712e3c000bea5585b3",
+            "10cb63fadcc6476fe1b35609",
+            "d024a02695e87fd17e298417",
+            "630b5bb23c087c84b35c3827",
+            "7d7b817aa477dc15aec30cdf",
+            "be29c90d6ad9a60e70c1b8d7",
+            "67b2b3702c1b3aa3c49c8910",
+            "0c155f42d6fb8798eed19d98",
+            "fcca98abe0f9fd594328de91",
+            "1682d726fdb2803a4e5a71dc",
+            "875984d5f924884dc5c8a370",
+            "6e6e53ebcf5fc465525af6fb",
+            "5df98cacf6b0f0336d30a3d6",
+            "d1af86d8ff5cb8c0a39a76bc",
+            "743b06b8ef3bd8fa1f6eb224",
+            "592329ddb5c216348ef5f1e5",
+            "65e58f7481bee10db60b6e2a",
+            "a74fe2bc38214a90483c64e9",
+            "86fc1a25f02a9c4298ac8a7e",
+            "ff2866229cb199e45546f674",
+            "c9f5cae4fbf6a1b18f1049ba",
+            "75542d8293f47af55b3214eb",
+            "6fae6987fd04b1524eba3e5e",
+            "2acdbc7a2d091a248cfaa638",
+            "fc7a10c018903f5ea7eb4b6d",
+            "9ac178b6495f4c83ce3dff19",
+            "34abd44cae98ced2883fc099",
+            "1d8479e26cb1a6238ab0a99f",
+            "2d3b93a3a34498b411382bf3",
+            "b4f5e5bb8460ddc224fba573",
+            "ce0b8361eae145a7d2f4e6fc",
+            "ad2a6ba29989c2bb5c6f24ac",
+            "ead2e63c68405e58a70fbafe",
+            "5dc99ea892eed570f2b9e094",
+            "7b9ec7866d46f5ae8041c8b1",
+            "86c0b8efb147b7acbee81a75",
+            "607ba8866aa358ef57692cae",
+            "6640e046bb7940570882980a",
+            "dc9ce275e258793f9f94833b",
+            "6448463ba367fc3c98d17d12",
+            "f0ae4bd9794afe4f53b4c932",
+            "eb740329c6f4e923cf4b8d82",
+            "11215ce01aeda2d163ad734e",
+            "8873f174e5bbe9ddf6a5203c",
+            "86c85388f1f97ddf55cd8ac1",
+            "7847a943a3271a7f920284e2",
+            "8683302d9eb213150ef95ccb",
+            "2970581440dd12a957bceb75",
+            "a626675064a3f9866d79d538",
+            "3f1111aa2ed84c3ccecb8a14",
+            "0ae53538ff8d3ff39f350e70",
+            "38be57d72cd032f8edd9340d",
+            "7137977c55a6bfbda95ae1cc",
+            "c2c8e5e01825b3238db095c2",
+            "89deddf77e3e33938d28e133",
+            "bfb49e7e52f48c97c02971ac",
+            "ecf81e46270b239b0d87fefc",
+            "46918e7ea5765d211f601633",
+            "07dcda335e34375ba8d4076f",
+            "da9a379abbc4d4a3f4546aad",
+            "bd52b62b18c8e8af043293d6",
+            "24604ec963b268165d6e6075",
+            "7d6e9e8ec3d37a71d6d81351",
+            "ddcb872459a2ea9552d40cc4",
+            "5805c854c746c76d0afdeae4",
+            "fe36adaeec478d54ef49342a",
+            "af9063fc20b7266d9234c749",
+            "f47571593c1f7a05a47aa989",
+            "1af5a41659192c3ca6beef6c",
+            "b79cf00776b2f922e25ee986",
+            "ff76f344b01a1cbd78785db5",
+            "7f6cd10b58137d943a9cbf37",
+            "f519bb1eecb32716d51ef062",
+            "8a350625e8e79e4bc8f5ec76",
+            "d2e91a74d98cdf8490f1174c",
+            "7c5a24175c62c6ba409433d0",
+            "b08f35bcdb6c2294c3924f99",
+            "612a85656af020ad0923e8c1",
+            "8517b10bb672bbdc11371062",
+            "1e4c2df70e632849d99ea95f",
+            "d8b750c759e28c0e68148479",
+            "14ede716d89faf7bc5bed006",
+            "bdfb2998e7f15dfdc05cb3ec",
+            "dc8b79e697d228a8c0952058",
+            "b004fd70e32485fd36cf7310",
+            "659616ffba6e46d3f0e58ed4",
+            "5b3ebf1b12d95528e7b096db",
+            "f0ce90024706f974ffc529ec",
+            "c07234041975f7dffadcef2b"
+          ],
+          "modalities": [
+            "speech",
+            "visual",
+            "ocr"
+          ],
+          "source_id": "youtube-7eInvwz7m7U",
+          "start": 3093.19
+        }
+      ],
+      "file": "solutions/ownership-borrowing-and-strings.md",
+      "id": "claim-sol-rubric",
+      "inferred": true,
+      "kind": "inferred-rubric",
+      "semantic_unit_ids": [
+        "u-13-13",
+        "u-14-07",
+        "u-14-09",
+        "u-15-05",
+        "u-16-04",
+        "u-16-06",
+        "u-17-04",
+        "u-17-05",
+        "u-17-07",
+        "s25-string-slicing-example",
+        "s26-len-vs-chars-count-distinction",
+        "s26-mid-char-slice-panic-warning",
+        "s26-trim-check-split-parse-example"
+      ],
+      "summary": "After-attempt solutions and 12-point scored rubric synthesized from the course's verified cargo check diagnostics, memory layouts, and runtime outputs."
+    }
+  ],
+  "course_coverage": {
+    "entries": [
+      {
+        "detail_digest": "b6d57c57622826eda936f2bd",
+        "inspection_key": null,
+        "key": "active-f182bb557877e5a8f77a33ee",
+        "kind": "active-source",
+        "ordinal": null,
+        "platform": "youtube",
+        "source_id": "youtube-7eInvwz7m7U",
+        "status": "accessible",
+        "title": "RUST Full Course in 4 Hours [FREE]",
+        "workspace_coverage": "complete"
+      },
+      {
+        "detail_digest": "354da0acc725f72d18ae5f52",
+        "inspection_key": "input-c8235f878b661001b7a6fa1a",
+        "key": "inspection-f13d4491141648a094b0b5e9",
+        "kind": "inspection-entry",
+        "ordinal": 1,
+        "platform": "youtube",
+        "source_id": "youtube-7eInvwz7m7U",
+        "status": "accessible",
+        "title": "RUST Full Course in 4 Hours [FREE]",
+        "workspace_coverage": null
+      }
+    ],
+    "input_count": 1,
+    "input_fingerprint": "1b90d234dc5e2fc2d3b4dae9",
+    "inspections": [
+      {
+        "accessible_entries": 1,
+        "completeness_proven": true,
+        "disclaimer_digest": null,
+        "expected_entries": 1,
+        "failed_entries": 0,
+        "inaccessible_entries": 0,
+        "key": "input-c8235f878b661001b7a6fa1a",
+        "platform": "youtube"
+      }
+    ],
+    "schema_version": 1,
+    "state": "complete",
+    "workspace_job_id": "b5dcbdc193644aa5f70d"
+  },
+  "schema_version": 2,
+  "semantic_relations": [
+    {
+      "explanation": "price_for(1200) demonstrates stack frame push/pop.",
+      "from_unit_id": "u-13-04",
+      "kind": "exemplifies",
+      "to_unit_id": "u-13-03"
+    },
+    {
+      "explanation": "Tray-stack analogy explains LIFO frame ordering.",
+      "from_unit_id": "u-13-05",
+      "kind": "explains",
+      "to_unit_id": "u-13-03"
+    },
+    {
+      "explanation": "Stack speed requires compile-time known value sizes.",
+      "from_unit_id": "u-13-07",
+      "kind": "qualifies",
+      "to_unit_id": "u-13-06"
+    },
+    {
+      "explanation": "u32, bool, and [u32; 3] satisfy the known-size rule.",
+      "from_unit_id": "u-13-08",
+      "kind": "exemplifies",
+      "to_unit_id": "u-13-07"
+    },
+    {
+      "explanation": "Runtime user input cannot satisfy compile-time known size, motivating heap allocation.",
+      "from_unit_id": "u-13-09",
+      "kind": "contrasts-with",
+      "to_unit_id": "u-13-07"
+    },
+    {
+      "explanation": "String::from(\"CXB-1042\") and push_str illustrate stack header + heap reallocation.",
+      "from_unit_id": "u-13-13",
+      "kind": "exemplifies",
+      "to_unit_id": "u-13-12"
+    },
+    {
+      "explanation": "Ownership solves the manual heap deallocation dilemma.",
+      "from_unit_id": "u-13-16",
+      "kind": "explains",
+      "to_unit_id": "u-13-14"
+    },
+    {
+      "explanation": "Ownership prevents use-after-free, double free, and leaks.",
+      "from_unit_id": "u-13-16",
+      "kind": "answers",
+      "to_unit_id": "u-13-15"
+    },
+    {
+      "explanation": "Parcel handoff analogy illustrates single-owner responsibility.",
+      "from_unit_id": "u-14-01",
+      "kind": "explains",
+      "to_unit_id": "u-14-02"
+    },
+    {
+      "explanation": "Avoiding slow deep copies and double free explains why String assignment moves.",
+      "from_unit_id": "u-14-05",
+      "kind": "supports",
+      "to_unit_id": "u-14-06"
+    },
+    {
+      "explanation": "E0382 demonstrates compiler enforcement after a move.",
+      "from_unit_id": "u-14-07",
+      "kind": "exemplifies",
+      "to_unit_id": "u-14-06"
+    },
+    {
+      "explanation": "Warns against blindly following E0382's clone suggestion.",
+      "from_unit_id": "u-14-08",
+      "kind": "qualifies",
+      "to_unit_id": "u-14-07"
+    },
+    {
+      "explanation": "Returning the String restores ownership to the caller.",
+      "from_unit_id": "u-14-10",
+      "kind": "answers",
+      "to_unit_id": "u-14-09"
+    },
+    {
+      "explanation": "Returning ownership is verbose; borrowing is usually preferred.",
+      "from_unit_id": "u-14-11",
+      "kind": "qualifies",
+      "to_unit_id": "u-14-10"
+    },
+    {
+      "explanation": "Lists concrete Copy types.",
+      "from_unit_id": "u-15-03",
+      "kind": "exemplifies",
+      "to_unit_id": "u-15-02"
+    },
+    {
+      "explanation": "Explains why String cannot implement Copy.",
+      "from_unit_id": "u-15-04",
+      "kind": "contrasts-with",
+      "to_unit_id": "u-15-02"
+    },
+    {
+      "explanation": "Contrasts implicit cheap Copy with explicit potentially costly Clone.",
+      "from_unit_id": "u-15-06",
+      "kind": "qualifies",
+      "to_unit_id": "u-15-05"
+    },
+    {
+      "explanation": "Distinguishes legitimate clone use from clone-to-silence-errors anti-pattern.",
+      "from_unit_id": "u-15-08",
+      "kind": "qualifies",
+      "to_unit_id": "u-15-07"
+    },
+    {
+      "explanation": "Borrowing with & solves the clumsiness of returning ownership.",
+      "from_unit_id": "u-16-01",
+      "kind": "answers",
+      "to_unit_id": "u-14-11"
+    },
+    {
+      "explanation": "Specifies that plain &T references are read-only (E0596).",
+      "from_unit_id": "u-16-04",
+      "kind": "qualifies",
+      "to_unit_id": "u-16-01"
+    },
+    {
+      "explanation": "make_label() returning &label demonstrates E0515 dangling-reference rejection.",
+      "from_unit_id": "u-16-06",
+      "kind": "exemplifies",
+      "to_unit_id": "u-16-05"
+    },
+    {
+      "explanation": "Returning owned String resolves E0515.",
+      "from_unit_id": "u-16-07",
+      "kind": "answers",
+      "to_unit_id": "u-16-06"
+    },
+    {
+      "explanation": "Signature without reference inputs triggers E0106 and points to Module 8 lifetimes.",
+      "from_unit_id": "u-16-08",
+      "kind": "raises",
+      "to_unit_id": "u-16-06"
+    },
+    {
+      "explanation": "&mut T allows mutation whereas &T is read-only.",
+      "from_unit_id": "u-17-01",
+      "kind": "contrasts-with",
+      "to_unit_id": "u-16-04"
+    },
+    {
+      "explanation": "E0499 demonstrates single-mutable-borrow enforcement.",
+      "from_unit_id": "u-17-04",
+      "kind": "exemplifies",
+      "to_unit_id": "u-17-03"
+    },
+    {
+      "explanation": "E0502 demonstrates conflict between active immutable and mutable borrows.",
+      "from_unit_id": "u-17-05",
+      "kind": "exemplifies",
+      "to_unit_id": "u-17-03"
+    },
+    {
+      "explanation": "Vec heap reallocation explains why E0502 prevents a dangling reference.",
+      "from_unit_id": "u-17-06",
+      "kind": "explains",
+      "to_unit_id": "u-17-05"
+    },
+    {
+      "explanation": "Provides two valid ways to resolve E0502.",
+      "from_unit_id": "u-17-07",
+      "kind": "answers",
+      "to_unit_id": "u-17-05"
+    },
+    {
+      "explanation": "Non-lexical borrow lifetimes (ending at last use) explain why printing first fixes E0502.",
+      "from_unit_id": "u-17-08",
+      "kind": "explains",
+      "to_unit_id": "u-17-07"
+    },
+    {
+      "explanation": "Extends deterministic scope drop beyond heap memory to files, sockets, and locks.",
+      "from_unit_id": "u-18-03",
+      "kind": "supports",
+      "to_unit_id": "u-18-01"
+    },
+    {
+      "explanation": "BufWriter over File demonstrates why reverse drop order is required.",
+      "from_unit_id": "u-18-05",
+      "kind": "exemplifies",
+      "to_unit_id": "u-18-04"
+    },
+    {
+      "explanation": "Qualifies that while safe Rust prevents use-after-free and double free, memory leaks remain possible in unusual cases.",
+      "from_unit_id": "u-18-09",
+      "kind": "qualifies",
+      "to_unit_id": "u-13-15"
+    },
+    {
+      "explanation": "Clarifies the boundary of ownership's leak guarantee.",
+      "from_unit_id": "u-18-09",
+      "kind": "qualifies",
+      "to_unit_id": "u-13-16"
+    },
+    {
+      "explanation": "Explains why string literals have type &str and cannot be modified.",
+      "from_unit_id": "s25-string-literal-binary-reason",
+      "kind": "explains",
+      "to_unit_id": "s25-str-slice-definition"
+    },
+    {
+      "explanation": "Shows how to allocate a mutable String from an immutable &str literal.",
+      "from_unit_id": "s25-creating-mutable-string-example",
+      "kind": "exemplifies",
+      "to_unit_id": "s25-string-literal-binary-reason"
+    },
+    {
+      "explanation": "Constrains String slicing with borrow-checker aliasing/mutation rules.",
+      "from_unit_id": "s25-slice-borrow-rules-qualification",
+      "kind": "qualifies",
+      "to_unit_id": "s25-string-slicing-example"
+    },
+    {
+      "explanation": "Provides the decision rule for &str vs String parameters and return types.",
+      "from_unit_id": "s25-function-string-parameter-rule",
+      "kind": "answers",
+      "to_unit_id": "s25-function-parameter-question"
+    },
+    {
+      "explanation": "Justifies preferring &str over &String for read-only parameters.",
+      "from_unit_id": "s25-str-vs-ref-string-reason",
+      "kind": "supports",
+      "to_unit_id": "s25-function-string-parameter-rule"
+    },
+    {
+      "explanation": "Limits byte-range slicing to ASCII text and introduces UTF-8.",
+      "from_unit_id": "s25-byte-vs-letter-qualification",
+      "kind": "qualifies",
+      "to_unit_id": "s25-string-slicing-example"
+    },
+    {
+      "explanation": "Because UTF-8 characters are 1-4 bytes, byte count (.len()) differs from char count.",
+      "from_unit_id": "s26-len-vs-chars-count-distinction",
+      "kind": "depends-on",
+      "to_unit_id": "s26-utf8-encoding-definition"
+    },
+    {
+      "explanation": "Notes that .chars() counts Unicode scalar values rather than user-perceived grapheme clusters.",
+      "from_unit_id": "s26-chars-vs-grapheme-qualification",
+      "kind": "qualifies",
+      "to_unit_id": "s26-len-vs-chars-count-distinction"
+    },
+    {
+      "explanation": "Variable-width UTF-8 encoding explains why city[0] indexing is disallowed.",
+      "from_unit_id": "s26-no-string-indexing-reason",
+      "kind": "depends-on",
+      "to_unit_id": "s26-utf8-encoding-definition"
+    },
+    {
+      "explanation": "Demonstrates the runtime panic when byte slicing splits a multi-byte UTF-8 character.",
+      "from_unit_id": "s26-mid-char-slice-panic-warning",
+      "kind": "exemplifies",
+      "to_unit_id": "s25-byte-vs-letter-qualification"
+    },
+    {
+      "explanation": "Recommends pattern/character-safe methods instead of manual byte slicing.",
+      "from_unit_id": "s26-char-safe-methods-recommendation",
+      "kind": "answers",
+      "to_unit_id": "s26-mid-char-slice-panic-warning"
+    },
+    {
+      "explanation": "Shows the &str vs String split reflected directly in standard method return types.",
+      "from_unit_id": "s26-methods-slice-vs-string-distinction",
+      "kind": "supports",
+      "to_unit_id": "s25-string-vs-str-overview"
+    },
+    {
+      "explanation": "Module 3's ownership roadmap introduces stack vs. heap storage, which Lecture 13 immediately unpacks.",
+      "from_unit_id": "u51-module-3-ownership-roadmap",
+      "kind": "explains",
+      "to_unit_id": "u-13-02"
+    },
+    {
+      "explanation": "Lecture 18 transitions directly to Lecture 19's String vs. &str breakdown.",
+      "from_unit_id": "u-18-10",
+      "kind": "explains",
+      "to_unit_id": "s25-string-vs-str-overview"
+    }
+  ],
+  "semantic_units": [
+    {
+      "confidence": "high",
+      "detail": "Visual frames preview stack frames (`label: 0x40`, `weight: 2.4`, `qty: 3`, `zone: 2`) pointing to heap allocations (`0x40 -> \"CXB-1042\"`), plus `let name: String = String::from(\"Emma\"); let code: &str = \"CXB-1042\"; let part = &code[0..3]; let hi = \"Grüße\";`.",
+      "disposition": "context-only",
+      "disposition_reason": "Forward-looking module roadmap; detailed instructional content begins in subsequent sections not in this packet.",
+      "end": 2980.15,
+      "evidence_ids": [
+        "afad53276037fc96ca3f9ca3",
+        "c653af6774d365f60e454aa6",
+        "e590a75ee6dd25ea648d43d4",
+        "497764e39849efa1ac71ea4f",
+        "49535dfb9519803fff28b53c",
+        "076af335ff2997c4a2917da5",
+        "ed370585e4116c5dc1046a04",
+        "59373e2a0adf1cbfb74ce0bc",
+        "a5c12f7cfc3a407f5f4791b7",
+        "403cf8905a5412ba30994da9",
+        "a0447affee0f9c2a72d0b90d",
+        "9676f206aeba45a270d2d292",
+        "71adba7834e0102771c8caf0",
+        "0eb6944ac3d815797608714a",
+        "5afecc0bde5ab86299e8c421",
+        "fbe7b5e0e963faacfb0a1552",
+        "c701cb5c61362586e4c7935a",
+        "7cdbd00c0bb0467e3ed9e369",
+        "8a66d5154e09d02f95c32fee"
+      ],
+      "id": "u51-module-3-ownership-roadmap",
+      "inferred": false,
+      "kind": "claim",
+      "materiality": "contextual",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 2938.79,
+      "summary": "Module 3 previews Rust's ownership system: stack vs. heap storage, moves vs. copies/clones, borrowing (many readers or one writer), GC-free cleanup, and String vs. &str slices."
+    },
+    {
+      "confidence": "high",
+      "detail": "Boundary transition into Module 3 / Lecture 13 noting that string types, slices, and multilingual text handling build on stack vs. heap memory.",
+      "disposition": "context-only",
+      "disposition_reason": "Module framing transition into Lecture 13.",
+      "end": 2980.15,
+      "evidence_ids": [
+        "c701cb5c61362586e4c7935a",
+        "9015bd6d6f45bb44dd029f52"
+      ],
+      "id": "u-13-01",
+      "inferred": false,
+      "kind": "open-question",
+      "materiality": "contextual",
+      "modalities": [
+        "speech"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 2977.27,
+      "summary": "Module context framing: upcoming module covers Rust's two string types, slices, and handling text across languages."
+    },
+    {
+      "confidence": "high",
+      "detail": "Understanding whether a value lives on the stack or the heap makes ownership, moves, and strings straightforward to follow.",
+      "disposition": "included",
+      "end": 2991.27,
+      "evidence_ids": [
+        "9015bd6d6f45bb44dd029f52",
+        "646058200a28088b6fab2214",
+        "48b1acf42b0a4cb7193b2dfd",
+        "368023bda5c244816840c662",
+        "fb93eebb0d007c7494826791"
+      ],
+      "id": "u-13-02",
+      "inferred": false,
+      "kind": "claim",
+      "materiality": "core",
+      "modalities": [
+        "speech"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 2980.15,
+      "summary": "Every value in a running Rust program lives in memory, primarily in one of two areas: the stack or the heap."
+    },
+    {
+      "confidence": "high",
+      "detail": "When a function starts, it receives a frame on top of the stack; when it calls another function, a new frame is pushed on top; when that callee returns, its frame is discarded and the caller resumes.",
+      "disposition": "included",
+      "end": 3009.91,
+      "evidence_ids": [
+        "ee0e1acbd67acbd8d8884191",
+        "5aeae895a7ad6c518e07df77",
+        "a0064a52bf190791bfa9bbf8",
+        "1af6eb41cac7332b4a6d760c",
+        "3c55fb8a310478577c3232e0"
+      ],
+      "id": "u-13-03",
+      "inferred": false,
+      "kind": "definition",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 2991.27,
+      "summary": "The stack stores a function's own local values while it runs inside a dedicated memory block called a stack frame."
+    },
+    {
+      "confidence": "high",
+      "detail": "Code on screen (`main.rs`): ```rust fn price_for(weight: u32) -> u32 { match weight { 0..=2000 => 450, _ => 820, } } fn main() { let cents = price_for(1200); println!(\"{cents}\"); } ```",
+      "disposition": "included",
+      "end": 3009.91,
+      "evidence_ids": [
+        "a0064a52bf190791bfa9bbf8",
+        "3c1dc1459c6dacd3f020dc95",
+        "1d26d3a3ed7850c2ce7bcebe",
+        "8f4a03d4383d440c5caba843",
+        "55bc2e568dd2917337e8f1a4",
+        "3c55fb8a310478577c3232e0"
+      ],
+      "id": "u-13-04",
+      "inferred": false,
+      "kind": "example",
+      "materiality": "supporting",
+      "modalities": [
+        "speech",
+        "visual",
+        "ocr"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 2996.23,
+      "summary": "Calling price_for(1200) from main pushes a price_for frame onto the stack above main's frame (cents) and pops it on return."
+    },
+    {
+      "confidence": "high",
+      "disposition": "included",
+      "end": 3014.71,
+      "evidence_ids": [
+        "a0fdd29dd8f79e08df730ce6",
+        "ead6f9d8537da2f210334882"
+      ],
+      "id": "u-13-05",
+      "inferred": false,
+      "kind": "analogy",
+      "materiality": "supporting",
+      "modalities": [
+        "speech"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3009.91,
+      "summary": "The call stack behaves like a stack of trays: values are always pushed onto the top and popped from the top (LIFO)."
+    },
+    {
+      "confidence": "high",
+      "disposition": "included",
+      "end": 3018.95,
+      "evidence_ids": [
+        "578b161b1dc3c3a4f4661633",
+        "1da500f2372c5e3e81e10671",
+        "c08b7384db9bd8cb6fbf62c4"
+      ],
+      "id": "u-13-06",
+      "inferred": false,
+      "kind": "reason",
+      "materiality": "core",
+      "modalities": [
+        "speech"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3014.71,
+      "summary": "The stack is very fast because there is no searching for free memory—the next free space is always right on top."
+    },
+    {
+      "confidence": "high",
+      "detail": "Slide title: 'One rule: a known size'.",
+      "disposition": "included",
+      "end": 3026.87,
+      "evidence_ids": [
+        "c08b7384db9bd8cb6fbf62c4",
+        "f103bfc17716f1690660d77d",
+        "b0803a50c83b63970e1d62b1",
+        "b0a6c31084b2aece75ae981d",
+        "9362f8dc0b2d2bdad7723064"
+      ],
+      "id": "u-13-07",
+      "inferred": false,
+      "kind": "qualification",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual",
+        "ocr"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3018.95,
+      "summary": "Stack rule: Rust must know the exact size of every stack value at compile time."
+    },
+    {
+      "confidence": "high",
+      "detail": "Code on screen (`main.rs`): ```rust fn main() { let weight: u32 = 1200; let fragile: bool = true; let sizes: [u32; 3] = [30, 20, 15]; } ``` Transcript refers back to Module 2 values.",
+      "disposition": "included",
+      "end": 3041.43,
+      "evidence_ids": [
+        "ec4ccfa4e43af7ed7e6a2f17",
+        "03dd5c3069fe3c4fbafd8b86",
+        "0a805d6c3ce377ffff014733",
+        "db58a42bf57c3bf647f48e0f",
+        "dcd72501f6ae53543f7118f2",
+        "9362f8dc0b2d2bdad7723064"
+      ],
+      "id": "u-13-08",
+      "inferred": false,
+      "kind": "example",
+      "materiality": "supporting",
+      "modalities": [
+        "speech",
+        "visual",
+        "ocr"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3026.87,
+      "summary": "Fixed-size primitive and array types live on the stack: u32 (4 bytes), bool (1 byte), and [u32; 3] (12 bytes)."
+    },
+    {
+      "confidence": "high",
+      "detail": "Code on screen (`main.rs`): ```rust use std::io; fn main() { let mut code = String::new(); io::stdin().read_line(&mut code).expect(\"read failed\"); } ``` Terminal shows tracking code input `CXB-1042-EXP` with unknown compile-time byte count (`? bytes`).",
+      "disposition": "included",
+      "end": 3056.55,
+      "evidence_ids": [
+        "a35fe2d58227da7631b73f70",
+        "b996dd3055900548107a9150",
+        "2b899ad564c6f302045c67bd",
+        "889db1626e8a2cf1488431a1",
+        "650d2d403e44aaa97ae89f96",
+        "3eb396bbff068165bc20dec1",
+        "07429ed1d0a80238bb60c583"
+      ],
+      "id": "u-13-09",
+      "inferred": false,
+      "kind": "example",
+      "materiality": "supporting",
+      "modalities": [
+        "speech",
+        "visual",
+        "ocr"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3041.43,
+      "summary": "Values whose length is unknown at compile time or that grow at runtime—such as user input via io::stdin().read_line(&mut code)—must live on the heap."
+    },
+    {
+      "confidence": "high",
+      "detail": "Visual diagram shows 3 steps: (1) `main` requests space for `code` from the `ALLOCATOR`, (2) the allocator locates a free block at `0x7A10`, and (3) returns the pointer `ptr: 0x7A10` to `code` on the stack.",
+      "disposition": "included",
+      "end": 3069.99,
+      "evidence_ids": [
+        "d251a0cdcf88f2f77285a5b9",
+        "b83ecc146ef2fe26da2632f5",
+        "bc8ee16eb1062584425f8731",
+        "f54355671fc1308d3b9966c3",
+        "5e7d956720bb49b4f0f291a8",
+        "c102cf0d846c9f70d3459c3b",
+        "ea1bc939ec096b2b72335596"
+      ],
+      "id": "u-13-10",
+      "inferred": false,
+      "kind": "definition",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual",
+        "ocr"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3056.55,
+      "summary": "The heap is a large shared memory pool; an allocator finds a free block of the requested size and returns its address, called a pointer."
+    },
+    {
+      "confidence": "high",
+      "disposition": "included",
+      "end": 3077.03,
+      "evidence_ids": [
+        "c7461c55e95311d4195547a3",
+        "1ea003e3d3a2b0bd6eb292b3",
+        "491fa2267f1c8ed0c7b667de"
+      ],
+      "id": "u-13-11",
+      "inferred": false,
+      "kind": "distinction",
+      "materiality": "core",
+      "modalities": [
+        "speech"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3069.99,
+      "summary": "Heap allocation is slower than stack allocation, and heap memory must be explicitly returned when finished."
+    },
+    {
+      "confidence": "high",
+      "detail": "Stack header fields: (1) pointer (`ptr`) to the heap buffer, (2) length (`len`: bytes currently in use), and (3) capacity (`cap`: total bytes allocated in the heap block). The text bytes themselves live on the heap.",
+      "disposition": "included",
+      "end": 3095.59,
+      "evidence_ids": [
+        "e91fcfe494484d96ba993079",
+        "0d8f63736e1921b9f68f616c",
+        "78ba7faf12565f270c6b6fa1",
+        "d886aaf08cb25057cdd17d4e",
+        "bd597b97eedbeb14a8eac76e",
+        "0d62e23795aaaa0bd6e9cd9a",
+        "253d99b777b862ac8ba8fd91",
+        "611c4bf10426ab7e2de94d35",
+        "ca358a85f3eab5c0596b2b93"
+      ],
+      "id": "u-13-12",
+      "inferred": false,
+      "kind": "claim",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual",
+        "ocr"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3077.03,
+      "summary": "A String uses both memory areas: a fixed-size header on the stack holding pointer, length, and capacity, plus the character bytes on the heap."
+    },
+    {
+      "confidence": "high",
+      "detail": "Code on screen (`main.rs`): ```rust fn main() { let mut code = String::from(\"CXB-1042\"); code.push_str(\"-EXP\"); } ``` When `push_str` exceeds `cap` (8), `String` requests a larger heap block, copies the text bytes, frees the old block, and updates `ptr`—so the heap text grows while the stack header stays fixed-size.",
+      "disposition": "included",
+      "end": 3109.83,
+      "evidence_ids": [
+        "c6a2757ab06cd4653ae13ab6",
+        "03a6cfcc1805e2dfba2a5c03",
+        "cc1ad1ab5a1f8fdb210e7eb6",
+        "0a6c4746ec094ee4a6f01266",
+        "bcb7791a6ff3efc18a04dc49",
+        "37622bfb6a33ae9ee4a416ac",
+        "77bd83cd1e179df846c9a8d8",
+        "ca358a85f3eab5c0596b2b93"
+      ],
+      "id": "u-13-13",
+      "inferred": false,
+      "kind": "example",
+      "materiality": "supporting",
+      "modalities": [
+        "speech",
+        "visual",
+        "ocr"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3093.19,
+      "summary": "In `let mut code = String::from(\"CXB-1042\"); code.push_str(\"-EXP\");`, `code` on the stack starts with ptr 0x7A10, len 8, cap 8, and reallocates on push_str when full."
+    },
+    {
+      "confidence": "high",
+      "disposition": "included",
+      "end": 3120.31,
+      "evidence_ids": [
+        "691702231c15c8f7213a176a",
+        "b476c35f2f0b8e894f76ceca",
+        "b41001df73532e114e4da79d",
+        "e2056b2b7121abad9688a208"
+      ],
+      "id": "u-13-14",
+      "inferred": false,
+      "kind": "distinction",
+      "materiality": "core",
+      "modalities": [
+        "speech"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3109.83,
+      "summary": "Stack frames clean themselves up automatically on function return, whereas heap blocks do not and must be freed at the right moment, exactly once."
+    },
+    {
+      "confidence": "high",
+      "detail": "Recalls Module 1 discussion of manual memory management pitfalls ('Left to people').",
+      "disposition": "included",
+      "end": 3132.47,
+      "evidence_ids": [
+        "266936066351804c9afab57f",
+        "3cfcf1ad685adb3c11eb70e7",
+        "cc1869f61248d13587f62522",
+        "66dfd7946eeb882d66476467",
+        "50d9a8fc9bf23681832986bb",
+        "cdd99a41822d4acad67c3694"
+      ],
+      "id": "u-13-15",
+      "inferred": false,
+      "kind": "warning",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3120.31,
+      "summary": "Leaving heap deallocation to programmers causes three failure modes: freeing too early (use-after-free), freeing twice (memory corruption), or never freeing (memory leak)."
+    },
+    {
+      "confidence": "high",
+      "disposition": "included",
+      "end": 3140.47,
+      "evidence_ids": [
+        "0024f47afb0b4cf93ae3cd5f",
+        "e5c491cf97851bc26b610d20",
+        "806c144addb9aa15864bc30b",
+        "58bbb398b4c3781065305b9b"
+      ],
+      "id": "u-13-16",
+      "inferred": false,
+      "kind": "definition",
+      "materiality": "core",
+      "modalities": [
+        "speech"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3132.47,
+      "summary": "Ownership is Rust's model for determining which variable is responsible for returning each heap block, setting Rust apart from most other languages."
+    },
+    {
+      "confidence": "high",
+      "detail": "Transcript auto-caption reads 'sorder' for 'sorter'. Slide 14 shows Front desk holding `CXB-1042 Emma Carter`.",
+      "disposition": "included",
+      "end": 3151.35,
+      "evidence_ids": [
+        "0a58521bad4665bd41141c37",
+        "df0c519ba7384ad068413ac6",
+        "0cdc513cc780818944eb950c",
+        "b61065a28d51b439f3717052",
+        "e7e1e3f6e027987742190fc5",
+        "fdca50fe72a7aee3aacbed89"
+      ],
+      "id": "u-14-01",
+      "inferred": false,
+      "kind": "analogy",
+      "materiality": "supporting",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3140.47,
+      "summary": "CXB Parcels analogy: a parcel record (`CXB-1042`) passes from the front desk to the sorter to a van, with exactly one station responsible for it at any time."
+    },
+    {
+      "confidence": "high",
+      "detail": "Slide 'Three rules of ownership' illustrates: 1. `code` owns `CXB-1042`; 2. `sorted` takes ownership while `code` becomes empty; 3. `{ code }` exits scope -> `FREE`.",
+      "disposition": "included",
+      "end": 3168.63,
+      "evidence_ids": [
+        "a1f867ef5cb5426692c788d0",
+        "7ef746f4691b41630313051c",
+        "1018c1412558dfc51240fa49",
+        "25be5f14db3b479d848dd62a",
+        "eb93eee0471daa07a45f63a8",
+        "6cf5394e0c8e0f53f7f1ade3",
+        "94fd2409586f5451057fdf43",
+        "4521bcf88683e7d2c60303ba"
+      ],
+      "id": "u-14-02",
+      "inferred": false,
+      "kind": "claim",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual",
+        "ocr"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3151.35,
+      "summary": "Rust enforces three rules of ownership: (1) every value has an owner variable, (2) there is only one owner at a time, and (3) when the owner goes out of scope, the value is dropped (freed)."
+    },
+    {
+      "confidence": "high",
+      "disposition": "included",
+      "end": 3173.11,
+      "evidence_ids": [
+        "240e8fe81f374118992ec07f",
+        "907de564a5ab018a715049d5"
+      ],
+      "id": "u-14-03",
+      "inferred": false,
+      "kind": "definition",
+      "materiality": "core",
+      "modalities": [
+        "speech"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3168.63,
+      "summary": "A scope is the region between a pair of curly braces `{ }` where a variable is valid and can be used."
+    },
+    {
+      "confidence": "high",
+      "detail": "Transcript auto-caption reads 'string col from' for `String::from`. Code on screen: ```rust fn main() { let code = String::from(\"CXB-1042\"); let sorted = code; } ``` Stack `code` (`ptr`, `len: 8`, `cap: 8`) -> Heap `CXB-1042`.",
+      "disposition": "included",
+      "end": 3190.71,
+      "evidence_ids": [
+        "5a45d19b700fa19a6cac7fb8",
+        "d4870a0f1a3f99dd788dc940",
+        "ba3ed60be55f83b7aca7cd42",
+        "90cb01cacb88e36dc021cb21",
+        "e0549649dab91e873f283bba",
+        "46a6eeb7abc278d1e5cac3a2",
+        "a9d6b03de6fee2ba7b4322bd",
+        "add6aed46191234cf3111fae"
+      ],
+      "id": "u-14-04",
+      "inferred": false,
+      "kind": "example",
+      "materiality": "supporting",
+      "modalities": [
+        "speech",
+        "visual",
+        "ocr"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3173.11,
+      "summary": "Creating `let code = String::from(\"CXB-1042\");` in `main` makes `code` the owner; when `main` ends, `code` goes out of scope and Rust frees its heap block automatically."
+    },
+    {
+      "confidence": "high",
+      "detail": "Slide 'Two owners, a double free' shows `code` and `sorted` stack headers (`ptr`, `len: 8`, `cap: 8`) both pointing to the same heap block `CXB-1042`, causing a double free when `main` exits.",
+      "disposition": "included",
+      "end": 3218.55,
+      "evidence_ids": [
+        "a672ff5ca354924655e4ac35",
+        "9fb1c3001683aa3ca9e7cdb7",
+        "44cbc327f77f601f7f7f78c4",
+        "c205ecb634dcb1020ab7f799",
+        "216cf70948647d63b525d495",
+        "5d69ae3597602e5ccd392a3b",
+        "499d1bfbf94caa28d218337a",
+        "903fc5c5bfd1dff0f4a8867d",
+        "e4507d20b30d82a236ff7261",
+        "8e4ac2c2edf666596cc0b5c5",
+        "d4c42e2acb99b6fcefe5f27a",
+        "2abb46fd20c9179cc58bbff0"
+      ],
+      "id": "u-14-05",
+      "inferred": false,
+      "kind": "reason",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual",
+        "ocr"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3190.71,
+      "summary": "Rust avoids automatic deep copying on `let sorted = code;` because heap copies can be slow, yet copying only the stack header would give two owners for one heap block and cause a double free."
+    },
+    {
+      "confidence": "high",
+      "disposition": "included",
+      "end": 3228.15,
+      "evidence_ids": [
+        "1987fc36fcea62e163e6c548",
+        "84c8208e08c811adfa5a2928",
+        "b0d76e2b5ba5dd5cffedf03d",
+        "d658281fd1217dd314085aa1",
+        "456836b35b5eacb6edfa54c7"
+      ],
+      "id": "u-14-06",
+      "inferred": false,
+      "kind": "claim",
+      "materiality": "core",
+      "modalities": [
+        "speech"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3218.55,
+      "summary": "After `let sorted = code;`, the String value has moved to `sorted` and `code` is invalidated, so only `sorted` owns and frees the heap block."
+    },
+    {
+      "confidence": "high",
+      "detail": "Exact terminal output on screen (`src/main.rs:4:20`): ``` error[E0382]: borrow of moved value: `code` --> src/main.rs:4:20 2 | let code = String::from(\"CXB-1042\"); | ---- move occurs because `code` has type `String`, which does not implement the `Copy` trait 3 | let sorted = code; | ---- value moved here 4 | println!(\"{}\", code); | ^^^^ value borrowed here after move help: consider cloning the value if the performance cost is acceptable 3 | let sorted = code.clone(); ```",
+      "disposition": "included",
+      "end": 3257.99,
+      "evidence_ids": [
+        "eeb86f1f6162dd08c56b679c",
+        "d04112d2fd45a1d2f7654ecc",
+        "11c07a16514534b7107b55a9",
+        "68e41e11be4437d6ef02ad50",
+        "c176c3bfeb7bb65c76ceeec0",
+        "6fecdcae5768c10c6afd49d6",
+        "a46bb9cac03f078cfa2d7a76",
+        "535f5b0830237c028a1f53d6",
+        "0a5eeea5cc4bcc6f5f7a32a2",
+        "51f52f993b126615f3a80423",
+        "856f45a73894117c200cda1f",
+        "19c196f3ad0cb5f8c0493fe1"
+      ],
+      "id": "u-14-07",
+      "inferred": false,
+      "kind": "example",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual",
+        "ocr"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3228.15,
+      "summary": "Printing `code` after `let sorted = code;` fails `cargo check` with `error[E0382]: borrow of moved value: code`, whose labels trace type (`String` lacks `Copy`), move site, and invalid reuse."
+    },
+    {
+      "confidence": "high",
+      "disposition": "included",
+      "end": 3262.55,
+      "evidence_ids": [
+        "4832773d0a47772e6a18d179",
+        "c263e39d9eb08ffe5a977a98"
+      ],
+      "id": "u-14-08",
+      "inferred": false,
+      "kind": "qualification",
+      "materiality": "supporting",
+      "modalities": [
+        "speech"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3257.99,
+      "summary": "The compiler's `.clone()` suggestion in `E0382` is only sometimes the right fix and should not be applied blindly."
+    },
+    {
+      "confidence": "high",
+      "detail": "Code on screen (`main.rs`): ```rust fn load_van(code: String) { println!(\"Loaded {}\", code); } fn main() { let code = String::from(\"CXB-1042\"); load_van(code); println!(\"{}\", code); // E0382 pointing at load_van(code) as move site } ```",
+      "disposition": "included",
+      "end": 3287.19,
+      "evidence_ids": [
+        "fe91ce63ff0d3823923ea9e3",
+        "2c75c1e04e95f70d0edec10b",
+        "6a19541d9e2cbfa6427600b8",
+        "658662a6f0af2cefacb860e5",
+        "624dc5284ef8c37a453a4916",
+        "e11a63b54af62de8eb5c4f50",
+        "714d8e2ea9b5ab24c9919c61",
+        "64f7195e5a76df10905c7664",
+        "9abbdcd33c012c6ccf67e623",
+        "0568537c7b183012e308c919",
+        "455f8ec6d93afa71ce6a78d6"
+      ],
+      "id": "u-14-09",
+      "inferred": false,
+      "kind": "claim",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual",
+        "ocr"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3262.55,
+      "summary": "Passing a `String` into a function (`load_van(code)`) moves ownership into the parameter, which is dropped when the function returns, causing `E0382` if the caller uses `code` afterward."
+    },
+    {
+      "confidence": "high",
+      "detail": "Code on screen (`main.rs`): ```rust fn load_van(code: String) -> String { println!(\"Loaded {}\", code); code } fn main() { let code = String::from(\"CXB-1042\"); let code = load_van(code); println!(\"{}\", code); } ```",
+      "disposition": "included",
+      "end": 3294.87,
+      "evidence_ids": [
+        "b2d551fbf2a1bcf77785ee44",
+        "feb911d569834a66c613efb0",
+        "c3cb8ef7a68a11a41e0777bb",
+        "88c5e0f06eb0c834402eb171"
+      ],
+      "id": "u-14-10",
+      "inferred": false,
+      "kind": "example",
+      "materiality": "supporting",
+      "modalities": [
+        "speech",
+        "visual",
+        "ocr"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3287.19,
+      "summary": "A function can return ownership back to its caller (`fn load_van(code: String) -> String`) via `let code = load_van(code);`."
+    },
+    {
+      "confidence": "high",
+      "disposition": "included",
+      "end": 3306.55,
+      "evidence_ids": [
+        "c738444a959f24db150c629f",
+        "a9339792bbb14024a219765d",
+        "4f885faf79d7668d56809484",
+        "07888abc20e302b82d2ea0fa",
+        "9dd27c07582210c6c76763f6"
+      ],
+      "id": "u-14-11",
+      "inferred": false,
+      "kind": "qualification",
+      "materiality": "supporting",
+      "modalities": [
+        "speech"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3294.87,
+      "summary": "Returning ownership from functions gets clumsy fast; when a function only needs to inspect a value without keeping it, borrowing (Lecture 16) is preferred."
+    },
+    {
+      "confidence": "high",
+      "detail": "Slide 'Moves are cheap' shows `code` and `sorted` (`ptr`, `len: 40`, `cap: 40`, labeled `3 values · 24 bytes`) pointing to heap string `\"CXB-1042, Emma Carter, 2.4 kg, 14 Oak St\"`. The compiler rejects old-name usage statically with nothing extra running at runtime.",
+      "disposition": "included",
+      "end": 3324.47,
+      "evidence_ids": [
+        "98e9c8aec9ac7fdb79aa78cc",
+        "45bb7bda894e05ef12e0e16c",
+        "699c3c63e0c637862c131802",
+        "634b78a45dce361ab512135d",
+        "d3dc057c5a350716f9127af0",
+        "f0e781b988ee8230be537e06",
+        "8c65a8edf7b307fb19cb39c8",
+        "1c4e999bf641d298173cffc5",
+        "fd036463e86bf6a1e2dc20b0"
+      ],
+      "id": "u-14-12",
+      "inferred": false,
+      "kind": "claim",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual",
+        "ocr"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3306.55,
+      "summary": "Moves are cheap at runtime: only the 3-value, 24-byte stack header (ptr, len, cap) is copied regardless of heap length, and invalidating the old name has zero runtime cost."
+    },
+    {
+      "confidence": "high",
+      "detail": "Code on screen (`main.rs`): ```rust fn main() { let weight: u32 = 1200; println!(\"Weight: {} g\", weight); let price = weight * 3; println!(\"Label: {} g\", weight); } ``` And: ```rust fn main() { let weight: u32 = 1200; let second = weight; println!(\"{} {}\", weight, second); } ```",
+      "disposition": "included",
+      "end": 3339.75,
+      "evidence_ids": [
+        "9d1143c3e38bbaf7e4ce007c",
+        "5612427d9ab1d277d33c505f",
+        "8671d20f736ddcd67694edb4",
+        "5be1d5c0d731a63bd778a500",
+        "86312a8977aa3f558a01636b",
+        "e60abb59c239e13db200df42",
+        "ea5c5192fdd161261c0915c6",
+        "b2503a006a37c3bef9805449"
+      ],
+      "id": "u-15-01",
+      "inferred": false,
+      "kind": "example",
+      "materiality": "supporting",
+      "modalities": [
+        "speech",
+        "visual",
+        "ocr"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3324.47,
+      "summary": "Numeric values like `let weight: u32 = 1200;` can be reused across expressions and `let second = weight;` without moving because some types are copied instead of moved."
+    },
+    {
+      "confidence": "high",
+      "disposition": "included",
+      "end": 3347.19,
+      "evidence_ids": [
+        "1c74107bb4197579a9be0a71",
+        "d4f9539260552ac7610ee5f6",
+        "74a0f260df18b18371e7cc88"
+      ],
+      "id": "u-15-02",
+      "inferred": false,
+      "kind": "definition",
+      "materiality": "core",
+      "modalities": [
+        "speech"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3339.75,
+      "summary": "A type can implement Copy when copying its stack bytes alone is sufficient to produce a safe, complete, independent duplicate."
+    },
+    {
+      "confidence": "high",
+      "detail": "Transcript auto-caption reads 'tupil' for 'tuple'. For `let second = weight;` (`u32`), Rust copies 4 bytes on the stack and both names remain valid.",
+      "disposition": "included",
+      "end": 3366.07,
+      "evidence_ids": [
+        "b5c7bd05e84f7579565ff3de",
+        "8d75b362b21da80a2537fbab",
+        "1d00a7d9618d96eb16ab7a4c",
+        "787ed58f19b224c478096273",
+        "ce339abf43fbb00e76a122c5",
+        "62f0957fbcf307303f0e5674",
+        "cd3236600bb1aa44938f335d",
+        "6676808fe09e446fb34e7b24",
+        "b2503a006a37c3bef9805449"
+      ],
+      "id": "u-15-03",
+      "inferred": false,
+      "kind": "claim",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3347.19,
+      "summary": "All numeric types, bool, char, plain (shared) references, and tuples or arrays composed solely of Copy types are Copy (no heap block to double-free)."
+    },
+    {
+      "confidence": "high",
+      "detail": "Transcript auto-caption reads 'plane' for 'plain'.",
+      "disposition": "included",
+      "end": 3378.07,
+      "evidence_ids": [
+        "5eb87830adc405e01cebfd65",
+        "1e8717e9707ec7e3ed812a4e",
+        "5fda1cd5f3813d5c9129c434",
+        "ac681fd33976a2bbc861395e",
+        "c6679021d7bc73efb36c4b59"
+      ],
+      "id": "u-15-04",
+      "inferred": false,
+      "kind": "reason",
+      "materiality": "core",
+      "modalities": [
+        "speech"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3366.07,
+      "summary": "String cannot be Copy because duplicating its stack header would create two owners of one heap block; therefore plain assignment on String moves."
+    },
+    {
+      "confidence": "high",
+      "detail": "Transcript auto-caption reads 'bite' for 'byte'. Code on screen (`main.rs`): ```rust fn main() { let code = String::from(\"CXB-1042-NYC\"); let van_code = code.clone(); println!(\"{} {}\", code, van_code); } ``` Stack shows separate `code` and `van_code` headers (`ptr`, `len: 12`, `cap: 12`) pointing to two separate 12-byte heap allocations.",
+      "disposition": "included",
+      "end": 3402.55,
+      "evidence_ids": [
+        "d220871fce279761c446efa8",
+        "eeeeeecb50ad1c01863b3dcb",
+        "c2db14bd7e6ef12c442309f9",
+        "6b02778158525341b805ccd3",
+        "5f7965a417960135e3686a73",
+        "1af30ec44d69724b12b86680",
+        "9badb15ca9451d4ec008c6e5",
+        "f19cb29a491c37f0587c1023",
+        "023852f249298be69cd06036",
+        "cbcc77738012ba3cdf2de4d9",
+        "0227a85e05e595b83e277f3c"
+      ],
+      "id": "u-15-05",
+      "inferred": false,
+      "kind": "definition",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual",
+        "ocr"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3378.07,
+      "summary": "`.clone()` performs a deep copy: it allocates a new heap block and copies all bytes of the data, giving two independent owners each dropped separately."
+    },
+    {
+      "confidence": "high",
+      "detail": "Example contrast: cloning a 12-byte tracking code (`\"CXB-1042-NYC\"`) is negligible, whereas cloning a list of 100,000 parcels inside a loop has a major performance cost. Slide shows 'Copy: quiet (just a few bytes)' vs highlighted `.clone()`.",
+      "disposition": "included",
+      "end": 3424.79,
+      "evidence_ids": [
+        "bb8d88c8b1d9fb1eedfd1161",
+        "ea3a294f9f4fb01f24e9c1a1",
+        "dab9db62ed6c07e27be2a802",
+        "ec0dc41252d0c8cb998eaf26",
+        "09ba350361a4d53daf15330a",
+        "fdaa6f7c508e12d02bfba151",
+        "a1291690c960be3359917aa8",
+        "d26104ca5b8227dc3e2292c5",
+        "5643e1008fc2e3077246cf11",
+        "6284392216af158cab7390c3"
+      ],
+      "id": "u-15-06",
+      "inferred": false,
+      "kind": "distinction",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual",
+        "ocr"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3402.55,
+      "summary": "Copy is implicit and quiet because it only copies a few stack bytes, whereas `.clone()` is explicit in source code because deep copies can be expensive."
+    },
+    {
+      "confidence": "high",
+      "detail": "Slide 'When to clone' illustrates: (1) 'Each part needs its own copy' (read & modify independently), (2) 'Small value, simpler code' (`12 bytes`).",
+      "disposition": "included",
+      "end": 3440.23,
+      "evidence_ids": [
+        "c041b42f00c3260d01671e40",
+        "c59bbb78f4310b10a517153c",
+        "04ccc5c3954d241be597e9b6",
+        "1b1e884493ff8e925377d815",
+        "7dd199b320ffe98e4dc9768f",
+        "85c5d032d66bb56feb594361",
+        "436bfa69ddfcaac6c417bd07",
+        "9ab9e8ef4eda48a4b66e1c01"
+      ],
+      "id": "u-15-07",
+      "inferred": false,
+      "kind": "recommendation",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual",
+        "ocr"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3424.79,
+      "summary": "Use `.clone()` when (1) two parts of the program each need their own independent copy to keep or modify, or (2) the value is small, cloning keeps the code clearer, and speed is non-critical."
+    },
+    {
+      "confidence": "high",
+      "detail": "Transition slide 'It only needed to look' shows `fn print_label(code: &String)` called twice with `print_label(&code);` followed by `println!(\"Log: {}\", code);`, compiling cleanly with `cargo build`.",
+      "disposition": "included",
+      "end": 3456.0,
+      "evidence_ids": [
+        "a5f125595ef1461ed9537d46",
+        "36c94e1c78eb48f484a9ad85",
+        "15cd22182a855b50cdcc4ae1",
+        "e98bdb0a9ac3594d718ff174",
+        "e1b83f29a75fbafe19f240c5",
+        "7dbfe364bee9c0a5ec27b03b",
+        "c87e02dc8b1af8b2b6749d11",
+        "251ff3dc16a628de9aa8c762",
+        "73c270cce09383ab9d2a6d3c"
+      ],
+      "id": "u-15-08",
+      "inferred": false,
+      "kind": "warning",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual",
+        "ocr"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3440.23,
+      "summary": "Do not sprinkle `.clone()` everywhere just to silence compiler errors; usually the function did not need ownership at all and only needed to read via a reference."
+    },
+    {
+      "confidence": "high",
+      "detail": "Transcript auto-caption reads 'amperand' for '&'. Code on screen (`main.rs`): ```rust fn print_label(tag: &String) { println!(\"Label: {}\", tag); } fn main() { let code = String::from(\"CXB-1042-NYC\"); print_label(&code); println!(\"Log: {}\", code); } ```",
+      "disposition": "included",
+      "end": 3478.87,
+      "evidence_ids": [
+        "4c5f0d184a834d5aad46bb14",
+        "98a811104f998c1987da2e39",
+        "a295c49caa24225edc9ae6e3",
+        "7eced1030f25e6b5f0ae5c74",
+        "f42515ac7a7ae511432f0ba4",
+        "81bac5ae92eae7e05e75da6a",
+        "04b1d1487989e6e8fba48bb7",
+        "5dfb045a3c972bf5fec82b54",
+        "31c5e54e006ed99d5fb23f09",
+        "cb33455fb6248dbd7179feec"
+      ],
+      "id": "u-16-01",
+      "inferred": false,
+      "kind": "definition",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual",
+        "ocr"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3457.11,
+      "summary": "Borrowing lends a value without transferring ownership using `&`; `&String` is the type of a reference to a String."
+    },
+    {
+      "confidence": "high",
+      "detail": "Transcript auto-caption reads 'Maine' for `main`. Stack diagram shows `tag` (`ptr`) pointing to `code` (`ptr`, `len: 12`, `cap: 12`) which points to heap `\"CXB-1042-NYC\"`. `main` can reuse or re-lend `code` as often as needed.",
+      "disposition": "included",
+      "end": 3499.27,
+      "evidence_ids": [
+        "ce7e7058da58e72581233d73",
+        "ad410db091d9e7cb01bd7327",
+        "ba8b4ec283eac3d093f394ce",
+        "3f5561bab8f50d06d0158044",
+        "0e412705bf1b5068f70b2368",
+        "615836ef2d70f20658d950da",
+        "e8af77213d9583c341042c49",
+        "6abeafe802a2036d021763d0",
+        "a80595869cccfe757c9ecc7f",
+        "cb33455fb6248dbd7179feec",
+        "25f31be2eea4c81371cb5723"
+      ],
+      "id": "u-16-02",
+      "inferred": false,
+      "kind": "definition",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual",
+        "ocr"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3478.87,
+      "summary": "A reference is a compiler-checked pointer to a value owned by someone else; the borrow ends when the function returns, leaving the original owner intact."
+    },
+    {
+      "confidence": "high",
+      "detail": "Slide 'The & in two places' shows `cargo run` output: `Label: CXB-1042-NYC` and `Log: CXB-1042-NYC`.",
+      "disposition": "included",
+      "end": 3514.63,
+      "evidence_ids": [
+        "2b9c7c7359e2ccfa0bc73595",
+        "4ac391e8896406a5c5d8a736",
+        "cab914ea73636d35dbd58cce",
+        "033ac22a5ca183e580b24b4f",
+        "3a61766f3ba1c3092c14def8",
+        "ca7320201312a03d111be717",
+        "a53f5faf020c36eb2e6ee30b",
+        "aea03a58be3fbb14605d0dea"
+      ],
+      "id": "u-16-03",
+      "inferred": false,
+      "kind": "reason",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual",
+        "ocr"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3499.27,
+      "summary": "Rust requires `&` in both the parameter type (`tag: &String`) and the call (`print_label(&code)`) so readers immediately know at the call site that the value is borrowed, not moved."
+    },
+    {
+      "confidence": "high",
+      "detail": "Code & compiler output on screen (`src/main.rs:2:5`): ```rust fn print_label(tag: &String) { tag.push_str(\" FRAGILE\"); println!(\"Label: {}\", tag); } ``` `error[E0596]: cannot borrow `*tag` as mutable, as it is behind a `&` reference`.",
+      "disposition": "included",
+      "end": 3533.27,
+      "evidence_ids": [
+        "006312559005857263500bb6",
+        "1bcd14934387b6593fcd071d",
+        "116f83831abe3075283b6d10",
+        "868db81231d77424f7e42399",
+        "f127678228ad1ad1d0528b01",
+        "b043e6d8a863b3cc7f79a697",
+        "21714e29cde4f7d33592a1eb",
+        "1647fd712e3c000bea5585b3",
+        "10cb63fadcc6476fe1b35609",
+        "d024a02695e87fd17e298417"
+      ],
+      "id": "u-16-04",
+      "inferred": false,
+      "kind": "claim",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual",
+        "ocr"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3514.63,
+      "summary": "A plain reference (`&T`) is read-only; attempting to mutate through it (`tag.push_str(\" FRAGILE\")`) fails with `error[E0596]: cannot borrow *tag as mutable, as it is behind a & reference`."
+    },
+    {
+      "confidence": "high",
+      "disposition": "included",
+      "end": 3550.95,
+      "evidence_ids": [
+        "cbefe0bc9cd117e830511ade",
+        "64c6ed2c42492e35fe247865",
+        "b2b06d74864fd29e47fed80a",
+        "e6aaba501b543ff6d9971876",
+        "071e33d89a61fe1eb521cd31",
+        "8e0ce2926791541b46fc1c8c",
+        "0be1c47f5d671e5d1fd373df",
+        "423de53fa0c687bc824bd901"
+      ],
+      "id": "u-16-05",
+      "inferred": false,
+      "kind": "claim",
+      "materiality": "core",
+      "modalities": [
+        "speech"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3533.27,
+      "summary": "Borrowing invariant: a reference must never outlive the value it points to; dangling references (a classic C bug) do not compile in Rust."
+    },
+    {
+      "confidence": "high",
+      "detail": "Code & compiler output (`src/main.rs:3:5`): ```rust fn make_label() -> &String { let label = String::from(\"CXB-1042-NYC\"); &label } ``` `error[E0515]: cannot return reference to local variable `label`` (`returns a reference to data owned by the current function`). Diagram shows `make_label()` stack frame gone, `HEAP` marked `FREE`, and `main()` `tag` dangling.",
+      "disposition": "included",
+      "end": 3577.99,
+      "evidence_ids": [
+        "630b5bb23c087c84b35c3827",
+        "7d7b817aa477dc15aec30cdf",
+        "be29c90d6ad9a60e70c1b8d7",
+        "67b2b3702c1b3aa3c49c8910",
+        "0c155f42d6fb8798eed19d98",
+        "fcca98abe0f9fd594328de91",
+        "1682d726fdb2803a4e5a71dc",
+        "875984d5f924884dc5c8a370",
+        "6e6e53ebcf5fc465525af6fb",
+        "5df98cacf6b0f0336d30a3d6",
+        "d1af86d8ff5cb8c0a39a76bc",
+        "743b06b8ef3bd8fa1f6eb224",
+        "592329ddb5c216348ef5f1e5",
+        "65e58f7481bee10db60b6e2a"
+      ],
+      "id": "u-16-06",
+      "inferred": false,
+      "kind": "example",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual",
+        "ocr"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3550.95,
+      "summary": "Returning `&label` to a local `String` inside `make_label()` fails with `error[E0515]: cannot return reference to local variable label` because `label` is dropped when `make_label` returns."
+    },
+    {
+      "confidence": "high",
+      "disposition": "included",
+      "end": 3585.19,
+      "evidence_ids": [
+        "29b9bf7876d6c67cc64dfd03",
+        "cd0d2bb220dd96e5ed777a03",
+        "d3312dc7343b69992b50f6b7"
+      ],
+      "id": "u-16-07",
+      "inferred": false,
+      "kind": "recommendation",
+      "materiality": "core",
+      "modalities": [
+        "speech"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3577.99,
+      "summary": "Fix `E0515` by returning the owned `String` itself rather than `&String`, moving ownership out to the caller so the value is not dropped."
+    },
+    {
+      "confidence": "high",
+      "detail": "Because `make_label()` takes `()` (no references in) and returns `&String`, Rust cannot infer what the returned reference borrows from. Lifetimes are covered in full in Module 8.",
+      "disposition": "included",
+      "end": 3604.23,
+      "evidence_ids": [
+        "b1f75fae9abcb837d88ecf74",
+        "3879d50c48925649cc2ca4b6",
+        "81c211383cc644f8a801390c",
+        "8d8f62d2457289d18dc6335e",
+        "ae00711feb3c32ce6fc5e19b",
+        "9c8df004565d82f902c95ccc",
+        "4a39766b559b146503f1e7b1",
+        "6ea637b88cd9b486be5a6b11",
+        "c333a26c3a787cd040425fbf"
+      ],
+      "id": "u-16-08",
+      "inferred": false,
+      "kind": "warning",
+      "materiality": "supporting",
+      "modalities": [
+        "speech",
+        "visual",
+        "ocr"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3585.19,
+      "summary": "Returning a reference from a function that takes no reference inputs triggers `error[E0106]: missing lifetime specifier` (`expected named lifetime parameter`)."
+    },
+    {
+      "confidence": "high",
+      "detail": "Allows the desk (`main`) to lend `code` out repeatedly while retaining ownership, though `&T` only permits reading.",
+      "disposition": "included",
+      "end": 3631.35,
+      "evidence_ids": [
+        "40235623189b53cc18b990b3",
+        "d000bc20ab778965988331ea",
+        "51f1504f49ba62fc1a52f6f4",
+        "a4d8be99cc305a7c170a9a19",
+        "b59e79a125004e357e84823f",
+        "3d8295be7406c731a8e381d6",
+        "6a76f3088e6f1763e2086517",
+        "b014324c75c04f7de4077606",
+        "1e2004a1cad3afb10395aeb0",
+        "855b1678923cb8cfb3d1d1d3",
+        "5542a0ce6e21056867b5d7e5",
+        "c673911cee14840f991b0217",
+        "25f31be2eea4c81371cb5723"
+      ],
+      "id": "u-16-09",
+      "inferred": false,
+      "kind": "definition",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3604.23,
+      "summary": "The borrow checker is the compiler component that proves at compile time no reference is used after its value is dropped; at runtime, a reference is simply an address as fast as a C pointer."
+    },
+    {
+      "confidence": "high",
+      "detail": "Transcript auto-caption reads 'mute' for `mut` and 'push strr' for `push_str`. Code on screen (`main.rs`): ```rust fn add_shelf(note: &mut String) { note.push_str(\" B4\"); } fn main() { let mut note = String::from(\"Fragile\"); add_shelf(&mut note); println!(\"{note}\"); } ```",
+      "disposition": "included",
+      "end": 3653.19,
+      "evidence_ids": [
+        "bfbd96a937af68b3601ccfa7",
+        "5122d32c20d038223f3b1dc6",
+        "c303449119650b5cc0b5a7e3",
+        "1fea6a9d8a386e3c1fab50c8",
+        "3aa5c546069698073de7e052",
+        "3dfffaf5bf8761c8afeb839a",
+        "a5ddf3cc3b4b93260052a4c1",
+        "65246e091955f91c92e88cf7",
+        "e2e88a0c82d0e1717f77b49c",
+        "70ae41c96a2ed44bc48f2191"
+      ],
+      "id": "u-17-01",
+      "inferred": false,
+      "kind": "claim",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual",
+        "ocr"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3631.35,
+      "summary": "Mutable references (`&mut T`) let a function temporarily modify a borrowed value without taking ownership, e.g., `fn add_shelf(note: &mut String) { note.push_str(\" B4\"); }`."
+    },
+    {
+      "confidence": "high",
+      "disposition": "included",
+      "end": 3664.87,
+      "evidence_ids": [
+        "328b3f2d0445c8236ced55b9",
+        "ba9737040ed252d314e331bb",
+        "5147e3438ecb77b4d245f83b",
+        "5a39fbdd26213cde220b7783",
+        "c7d24a77a0e9a685723d060e",
+        "70ae41c96a2ed44bc48f2191"
+      ],
+      "id": "u-17-02",
+      "inferred": false,
+      "kind": "qualification",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3653.19,
+      "summary": "To pass `&mut`, the owner variable must itself be declared `mut` (`let mut note`) and the call site must explicitly write `&mut note`, signaling potential mutation at the call site."
+    },
+    {
+      "confidence": "high",
+      "disposition": "included",
+      "end": 3679.83,
+      "evidence_ids": [
+        "2854a0eb1bf7ab086453f61f",
+        "43d095111d9e50e79b17c8c7",
+        "d55763922b9bbd86dcba0749",
+        "b517d0c449cca98d0cde50fd",
+        "253ea603d660244fdf4291a6",
+        "1f2f486cc614fe0de7c8b43e",
+        "9e4c7fde49952e89b4f67f96"
+      ],
+      "id": "u-17-03",
+      "inferred": false,
+      "kind": "claim",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3664.87,
+      "summary": "Strict borrowing rule ('many readers or one writer'): at any moment, a value may have any number of immutable (`&T`) references OR exactly one mutable (`&mut T`) reference, never both at once."
+    },
+    {
+      "confidence": "high",
+      "detail": "Code & compiler output (`src/main.rs:4:13`): ```rust let mut note = String::from(\"Fragile\"); let a = &mut note; // first mutable borrow occurs here let b = &mut note; // second mutable borrow occurs here a.push_str(\" B4\"); // first borrow later used here b.push_str(\" B5\"); ``` `error[E0499]: cannot borrow `note` as mutable more than once at a time`.",
+      "disposition": "included",
+      "end": 3698.71,
+      "evidence_ids": [
+        "a74fe2bc38214a90483c64e9",
+        "86fc1a25f02a9c4298ac8a7e",
+        "ff2866229cb199e45546f674",
+        "c9f5cae4fbf6a1b18f1049ba",
+        "75542d8293f47af55b3214eb",
+        "6fae6987fd04b1524eba3e5e",
+        "2acdbc7a2d091a248cfaa638",
+        "fc7a10c018903f5ea7eb4b6d",
+        "9ac178b6495f4c83ce3dff19",
+        "34abd44cae98ced2883fc099"
+      ],
+      "id": "u-17-04",
+      "inferred": false,
+      "kind": "example",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual",
+        "ocr"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3679.83,
+      "summary": "Creating two active mutable references (`let a = &mut note; let b = &mut note;`) and using both fails compilation with `error[E0499]: cannot borrow note as mutable more than once at a time`."
+    },
+    {
+      "confidence": "high",
+      "detail": "Transcript auto-caption reads 've' for `Vec`. Code on screen (`main.rs`): ```rust fn main() { let mut weights = vec![1200, 800, 450]; let first = &weights[0]; weights.push(2300); println!(\"{first}\"); } ```",
+      "disposition": "included",
+      "end": 3723.99,
+      "evidence_ids": [
+        "1d8479e26cb1a6238ab0a99f",
+        "2d3b93a3a34498b411382bf3",
+        "b4f5e5bb8460ddc224fba573",
+        "ce0b8361eae145a7d2f4e6fc",
+        "ad2a6ba29989c2bb5c6f24ac",
+        "ead2e63c68405e58a70fbafe",
+        "5dc99ea892eed570f2b9e094",
+        "7b9ec7866d46f5ae8041c8b1",
+        "86c0b8efb147b7acbee81a75",
+        "607ba8866aa358ef57692cae",
+        "6640e046bb7940570882980a",
+        "dc9ce275e258793f9f94833b",
+        "6448463ba367fc3c98d17d12"
+      ],
+      "id": "u-17-05",
+      "inferred": false,
+      "kind": "example",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual",
+        "ocr"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3698.71,
+      "summary": "Borrowing `&weights[0]` on a `Vec` and then calling `weights.push(2300)` before printing `first` triggers `error[E0502]: cannot borrow weights as mutable because it is also borrowed as immutable`."
+    },
+    {
+      "confidence": "high",
+      "detail": "Diagram on slide 'Read and write overlap: E0502' shows `weights` moving to a new heap block (`len: 4, cap: 6`) while `first: &u32` would still point into the freed 3-element block. `push` requires `&mut` while the immutable reader `first` is still active on line 5.",
+      "disposition": "included",
+      "end": 3760.23,
+      "evidence_ids": [
+        "5bd6f2059d3f24e122e273e7",
+        "6b664f8f8af7ada3ecc62bb9",
+        "9e747844dc343130e0f7ddb7",
+        "ba3231e5a9eab46c1ae756ff",
+        "a7f4f1b44b585f5233c26f4d",
+        "c07f90fab9c150600ca48aa2",
+        "7ac4aeab59780046871f93ec",
+        "2aec7db6159b2e23eaad8dac",
+        "a5c7f4e20a76f0d9c21767d6",
+        "fb181023ee8e59eefbc63926",
+        "21d714bbf5edb8a32f5fe241",
+        "6f2a6780cdd7d0fb476df323",
+        "13e96aa1a0e2b1fc45548d7d",
+        "f9361c86415c5ac2587334ff",
+        "28613c1dc7bf858744b5d74b",
+        "99a18998433e07f6b4024f48",
+        "6448463ba367fc3c98d17d12"
+      ],
+      "id": "u-17-06",
+      "inferred": false,
+      "kind": "reason",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual",
+        "ocr"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3723.99,
+      "summary": "`E0502` prevents pointer invalidation: `Vec` stores items in a heap block, and `push` may reallocate to a larger block and free the old one, leaving `first` dangling."
+    },
+    {
+      "confidence": "high",
+      "detail": "Side-by-side slide 'Two fixes': Left ('copy it out'): `let first = weights[0]; weights.push(2300); println!(\"{first}\");` (prints `1200`). Right ('print before you push'): `let first = &weights[0]; println!(\"{first}\"); weights.push(2300);`.",
+      "disposition": "included",
+      "end": 3773.19,
+      "evidence_ids": [
+        "f0ae4bd9794afe4f53b4c932",
+        "eb740329c6f4e923cf4b8d82",
+        "11215ce01aeda2d163ad734e",
+        "8873f174e5bbe9ddf6a5203c",
+        "86c85388f1f97ddf55cd8ac1",
+        "7847a943a3271a7f920284e2"
+      ],
+      "id": "u-17-07",
+      "inferred": false,
+      "kind": "recommendation",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual",
+        "ocr"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3760.23,
+      "summary": "Two fixes for `E0502`: either copy the `u32` value out (`let first = weights[0];`) since `u32` is `Copy`, or print `first` before calling `weights.push(2300)` so the read ends before the write begins."
+    },
+    {
+      "confidence": "high",
+      "disposition": "included",
+      "end": 3787.03,
+      "evidence_ids": [
+        "f908c00266a7d81420307c2d",
+        "dc0c47e46f8985b16d1a7517",
+        "ccd460cced18d5c3e942ee18",
+        "0bd439621a08e8b17b3a0b0f",
+        "fb246328c58ca47f0b76d86f",
+        "ea3ba7c93273a5e6feb90b3d"
+      ],
+      "id": "u-17-08",
+      "inferred": false,
+      "kind": "qualification",
+      "materiality": "core",
+      "modalities": [
+        "speech"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3773.19,
+      "summary": "A borrow lasts only until its last use, not until the closing curly brace, so reading and mutating in the same block compiles whenever their active lifetimes do not overlap."
+    },
+    {
+      "confidence": "high",
+      "detail": "References Module 10 (threads). Slide 'No data races' shows `Module 10 · threads` with `thread 1` and `thread 2`.",
+      "disposition": "included",
+      "end": 3806.55,
+      "evidence_ids": [
+        "091a3ea21e4c07ff4c5cb014",
+        "26587ba5a14ece9428fc601a",
+        "f290ccbbd04df1acafa365f1",
+        "8f6ecf13d35078028dca7a11",
+        "e6833c271e416d91179826b9",
+        "81d109ac38f4ab65c84dfab4",
+        "69c48e43e09149c89441b39d",
+        "97b62ac7c159e54c90a8dea4",
+        "a9199e203cd7ea663f70e3b3"
+      ],
+      "id": "u-17-09",
+      "inferred": false,
+      "kind": "claim",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual",
+        "ocr"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3787.03,
+      "summary": "The 'many readers or one writer' rule eliminates data races—two threads touching one value concurrently with at least one writing—at compile time in safe Rust."
+    },
+    {
+      "confidence": "high",
+      "detail": "Slide 'When a value is dropped' shows `code = String::from(\"CXB-1042\")` freed at closing brace `}` of `main`. Slide 'Known while compiling' traces `code` across lines 2-7 while inner `{ let note = String::from(\"Fragile\"); }` drops earlier at line 5.",
+      "disposition": "included",
+      "end": 3827.67,
+      "evidence_ids": [
+        "87d3bb001dedb7e3876e418d",
+        "e421dc4a76e4161e9c119ab7",
+        "1d9db3661556a0e5f98d25d7",
+        "382591b25f51648ebb17e5ad",
+        "49c66abe61ad9ff85bab7585",
+        "a5e663e340919a6ddc6d9cec",
+        "0e94f3a7d60ed743854a404d",
+        "b033791bdde71fb81165d5d7",
+        "e4c470837feeb8b016052a4b",
+        "86a30c418e534707d3ca9826",
+        "764ab6d2c2440d3f626842d7",
+        "2b0d1853f11f8c06e6641d5e",
+        "18f0affb4af710fbc290a5bc",
+        "f0285a356a9564743abb6e00",
+        "65bbf3797b5f43069112c4e9",
+        "6a6f0d28d77ed2314c35b7f3"
+      ],
+      "id": "u-18-01",
+      "inferred": false,
+      "kind": "claim",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual",
+        "ocr"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3807.99,
+      "summary": "Rust drops values deterministically at the closing curly brace of the owner's scope by inserting cleanup code at compile time, with no runtime garbage collector."
+    },
+    {
+      "confidence": "high",
+      "detail": "Transcript auto-caption reads 've' for `Vec`.",
+      "disposition": "included",
+      "end": 3834.87,
+      "evidence_ids": [
+        "60d91faf1e0fd4bdee3624d4",
+        "a415ebb5fcfab6bb9b6f4ddf",
+        "391a64b30c3371fae748be77",
+        "b033791bdde71fb81165d5d7"
+      ],
+      "id": "u-18-02",
+      "inferred": false,
+      "kind": "example",
+      "materiality": "supporting",
+      "modalities": [
+        "speech"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3825.11,
+      "summary": "Dropping a `String` returns its heap block; dropping a `Vec` drops every element inside it first and then returns the vector's own heap block."
+    },
+    {
+      "confidence": "high",
+      "detail": "Slide 'Nothing to forget' compares Python (`with open(\"orders.log\") as f: data = f.read()`) against Rust (`use std::fs::File; fn main() { let log = File::open(\"orders.log\").unwrap(); }`).",
+      "disposition": "included",
+      "end": 3868.31,
+      "evidence_ids": [
+        "0398de8f4ed197646e261574",
+        "19637bd5461857c2534bb5e4",
+        "14c8e251d1da670a86546276",
+        "ebcfb3333040824945a7d3b2",
+        "b49cead3abcf696dd8fca29a",
+        "d0c193e37bff2845fa365f8c",
+        "325878b410636ac120d4ece2",
+        "4a2ad13e2b0721748f9f9b22",
+        "3c683253bc8810754e5cfd41",
+        "f00a4e9bf6afec994e1d7eb5"
+      ],
+      "id": "u-18-03",
+      "inferred": false,
+      "kind": "claim",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual",
+        "ocr"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3846.39,
+      "summary": "Dropping handles non-memory resources too (RAII): files are closed, network sockets shut, and locks released (Module 10) automatically when their owner leaves scope, without manual `close` or `with` blocks."
+    },
+    {
+      "confidence": "high",
+      "detail": "Spoken example describes three values (tracking code, note, log file) dropped in reverse order (file closed first, tracking code last).",
+      "disposition": "included",
+      "end": 3890.71,
+      "evidence_ids": [
+        "9e5b5624e240e090d2a78f43",
+        "1cf17bd49ec36bbe183aef9d",
+        "e1f58f4710fb3b494bf9424c",
+        "d28e5ea87d0321d918439796",
+        "48d213d9dea789780e61ad95",
+        "c38ebf71316a1e4514845076",
+        "2724fafaed6497767a6a4b7e",
+        "4c750def01193642268ee3f7",
+        "70b63af9e31eed7051fcc1f3"
+      ],
+      "id": "u-18-04",
+      "inferred": false,
+      "kind": "claim",
+      "materiality": "core",
+      "modalities": [
+        "speech"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3868.31,
+      "summary": "Values in the same scope are dropped in reverse order of creation (last created, first dropped), ensuring values created later that depend on earlier ones are cleaned up first."
+    },
+    {
+      "confidence": "high",
+      "detail": "Code on screen (`main.rs`, slide 'Why the order matters'): ```rust use std::fs::File; use std::io::{BufWriter, Write}; fn main() { let log = File::create(\"drop.log\").unwrap(); let mut out = BufWriter::new(&log); writeln!(out, \"CXB-1042 sorted\").unwrap(); } ```",
+      "disposition": "included",
+      "end": 3890.71,
+      "evidence_ids": [
+        "2724fafaed6497767a6a4b7e",
+        "4c750def01193642268ee3f7",
+        "70b63af9e31eed7051fcc1f3",
+        "347487931d15ca62b8eba9c7"
+      ],
+      "id": "u-18-05",
+      "inferred": false,
+      "kind": "example",
+      "materiality": "supporting",
+      "modalities": [
+        "speech",
+        "visual",
+        "ocr"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3883.67,
+      "summary": "When `out = BufWriter::new(&log)` borrows `log: File`, `out` was created after `log`, so `out` is dropped/flushed first before `log` is closed."
+    },
+    {
+      "confidence": "high",
+      "disposition": "included",
+      "end": 3902.15,
+      "evidence_ids": [
+        "de02d34d48c8e605764e2fdc",
+        "9d11762ab97f416e85628188",
+        "8cfcefa581d74bfece2a3bfc",
+        "bc9013903a89f318be16f4af",
+        "b5c11f54c5127dd9ab9f5af2"
+      ],
+      "id": "u-18-06",
+      "inferred": false,
+      "kind": "qualification",
+      "materiality": "core",
+      "modalities": [
+        "speech"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3890.71,
+      "summary": "A moved value is not dropped at its old variable name; only the current owner (`sorted`) drops it at the end of its own scope, ensuring every value is dropped exactly once."
+    },
+    {
+      "confidence": "high",
+      "detail": "Code on screen (`main.rs`, slide 'Dropping early'): ```rust fn desk() { let buffer = vec![0u8; 50_000_000]; sort_parcels(&buffer); drop(buffer); print_labels(); wait_for_van(); } ``` Diagram notes `buffer · 50 MB` freed before `print_labels()` and `wait_for_van()`.",
+      "disposition": "included",
+      "end": 3917.91,
+      "evidence_ids": [
+        "f75c2aa994c72a02daf9d4fc",
+        "b224cf7182d7bf5ce7303749",
+        "620725b32e5550c84d1d5b6f",
+        "7de6fbea26e2c49006f6a837",
+        "b3a8611b3eec673c377166b2",
+        "ca78ef2bb0d034d060ea292a",
+        "e8e75294906a8fc4e1096c34",
+        "36cd5818f826073adf9789ca"
+      ],
+      "id": "u-18-07",
+      "inferred": false,
+      "kind": "recommendation",
+      "materiality": "supporting",
+      "modalities": [
+        "speech",
+        "visual",
+        "ocr"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3902.15,
+      "summary": "To free a large value before its scope ends, call `drop(value)` (e.g., `drop(buffer);`); `drop` takes ownership and immediately runs cleanup, making the name unusable afterward."
+    },
+    {
+      "confidence": "high",
+      "disposition": "included",
+      "end": 3928.55,
+      "evidence_ids": [
+        "8aa4ac713a7c66fed90cd9e2",
+        "2f9a5c3d41d8e108891e310c",
+        "a707a59fa13a81839d96b923",
+        "46c21512428fe5aeceb16c00",
+        "23d95b1e951484a24c8c389e"
+      ],
+      "id": "u-18-08",
+      "inferred": false,
+      "kind": "claim",
+      "materiality": "supporting",
+      "modalities": [
+        "speech"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3917.91,
+      "summary": "Types can define custom cleanup logic via the `Drop` trait (covered in Module 8); `File` and `String` already implement their own `Drop` steps."
+    },
+    {
+      "confidence": "high",
+      "detail": "Slide 'One more thing' displays 3 cards: 'too early' (green shield), 'twice' (green shield), 'can still leak' (warning droplets).",
+      "disposition": "included",
+      "end": 3946.07,
+      "evidence_ids": [
+        "bd2a129569600f30525494d6",
+        "18803f06c992025b0e314e70",
+        "9128b1d799adcd1f5000cae9",
+        "9512749a0fc5fa11655e1232",
+        "4f384a5768b7389ab23acca0",
+        "8e4f9f1f8ea19d2c46952c06",
+        "1e6353e8f5e191cda2f9b54c",
+        "53563adbeeef13e7ec5e1afb"
+      ],
+      "id": "u-18-09",
+      "inferred": false,
+      "kind": "qualification",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual",
+        "ocr"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3928.55,
+      "summary": "Safe Rust prevents freeing memory too early or twice, but safe Rust can still leak memory in a few unusual cases (an example is shown in Module 10)."
+    },
+    {
+      "confidence": "high",
+      "detail": "Boundary transition out of Lecture 18 into the string-types lecture.",
+      "disposition": "context-only",
+      "disposition_reason": "Closing transition out of Lecture 18.",
+      "end": 3950.71,
+      "evidence_ids": [
+        "f99fa29221a0224a54145559",
+        "a8716b7f0d2749b80c03bf41"
+      ],
+      "id": "u-18-10",
+      "inferred": false,
+      "kind": "open-question",
+      "materiality": "contextual",
+      "modalities": [
+        "speech"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3946.07,
+      "summary": "Transition to next lecture: Rust has two string types (`String` and `&str`) that the learner has already encountered."
+    },
+    {
+      "confidence": "high",
+      "detail": "Introduced in earlier modules as text in quotes (&str, e.g. \"CxB Parcels\") and String::new() (String).",
+      "disposition": "included",
+      "end": 3966.63,
+      "evidence_ids": [
+        "a8716b7f0d2749b80c03bf41",
+        "d36e225b3b60785759ff8c9c",
+        "546f521954a9705445a1f76a",
+        "ad52404553e4ce20ac02c0b5",
+        "f9f13daebfac32910312d41c",
+        "af7fad1b95c3b878b3bd3e38",
+        "d468939081a51902b84cd017",
+        "82e96394940abd5c734cbcf2"
+      ],
+      "id": "s25-string-vs-str-overview",
+      "inferred": false,
+      "kind": "distinction",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3948.39,
+      "summary": "Rust has two primary string types—owned String and borrowed &str—and nearly every Rust program uses both."
+    },
+    {
+      "confidence": "high",
+      "detail": "Visual shows code on stack with (ptr, len: 12, cap: 12) pointing to \"CXBP-1042-NY\" on the heap; when its owner goes out of scope, its heap text is dropped.",
+      "disposition": "included",
+      "end": 3976.55,
+      "evidence_ids": [
+        "d468939081a51902b84cd017",
+        "dd32f8a4b4269c51f1e1902d",
+        "f4f559cdde0e656b6ce8b1fc",
+        "7c2d601339a2aa621e01b482",
+        "2edba6b8a6184bfe06e49a0f",
+        "98ca74a23a9db5e0607fa1d6"
+      ],
+      "id": "s25-string-owned-definition",
+      "inferred": false,
+      "kind": "definition",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3966.63,
+      "summary": "String is owned, growable heap-allocated text represented on the stack by a pointer, length, and capacity."
+    },
+    {
+      "confidence": "high",
+      "detail": "Visual shows view (string slice) on the stack with (ptr, len: 4) pointing to \"1042\" inside code's heap buffer. It cannot grow and never frees memory.",
+      "disposition": "included",
+      "end": 3991.75,
+      "evidence_ids": [
+        "6368451feb3ec3d411dbf05c",
+        "5e4ea77733ee85eef6c5c7d1",
+        "0479b266f6c5ab550f764973",
+        "f7483a42f82e0943036f3ef4",
+        "623da8fdce193168bd75a6d8",
+        "7a291d49f17f1f207957bd65",
+        "98ca74a23a9db5e0607fa1d6"
+      ],
+      "id": "s25-str-slice-definition",
+      "inferred": false,
+      "kind": "definition",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3976.55,
+      "summary": "&str (string slice) is borrowed text: a non-owning view holding only a pointer to the first byte and a byte length."
+    },
+    {
+      "confidence": "high",
+      "detail": "Slide depicts cxb-parcels.exe holding immutable bytes for \"CxB Parcels\" with a lock icon.",
+      "disposition": "included",
+      "end": 4004.79,
+      "evidence_ids": [
+        "ddde8020f79ce911c2c38b87",
+        "1d6c352600539c1099cb75da",
+        "db13af5fdae6b1fed5a8ad94",
+        "46f2c23df3b01146a07d248e",
+        "a3f4cbe313c142b8f72be609",
+        "eb4dbdf8f24c750f0e642b05"
+      ],
+      "id": "s25-string-literal-binary-reason",
+      "inferred": false,
+      "kind": "reason",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 3991.75,
+      "summary": "String literals like \"CxB Parcels\" have type &str and cannot be mutated because their bytes live inside the compiled program binary for the entire run."
+    },
+    {
+      "confidence": "high",
+      "detail": "On-screen code: let name = \"CxB Parcels\"; let mut label = String::from(name); let mut copy = name.to_string(); let part = &label[0..3]; with label placed on the heap (\"can change\").",
+      "disposition": "included",
+      "end": 4013.19,
+      "evidence_ids": [
+        "abdd047469fd33c07162e9e2",
+        "79dda025f30da5b250c6089d",
+        "6755b14122b347787681a562",
+        "eb4dbdf8f24c750f0e642b05"
+      ],
+      "id": "s25-creating-mutable-string-example",
+      "inferred": false,
+      "kind": "example",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 4004.79,
+      "summary": "Create a mutable String from a &str literal with String::from(name) or name.to_string()."
+    },
+    {
+      "confidence": "high",
+      "detail": "Code: let code = String::from(\"CXBP-1042-NY\"); let firm = &code[0..3]; let city = &code[10..]; println!(\"{firm} {city}\"); prints \"CXB NY\". Diagram shows firm (ptr at 0, len 3) and city (ptr at 10, len 2).",
+      "disposition": "included",
+      "end": 4036.15,
+      "evidence_ids": [
+        "8683302d9eb213150ef95ccb",
+        "2970581440dd12a957bceb75",
+        "a626675064a3f9866d79d538",
+        "3f1111aa2ed84c3ccecb8a14",
+        "0ae53538ff8d3ff39f350e70",
+        "38be57d72cd032f8edd9340d",
+        "7137977c55a6bfbda95ae1cc",
+        "c2c8e5e01825b3238db095c2",
+        "89deddf77e3e33938d28e133"
+      ],
+      "id": "s25-string-slicing-example",
+      "inferred": false,
+      "kind": "example",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 4013.19,
+      "summary": "Range indexing a String borrows a &str slice directly into its heap buffer without allocating new text."
+    },
+    {
+      "confidence": "high",
+      "detail": "This guarantees a slice can never dangle or point at text that has moved or been freed.",
+      "disposition": "included",
+      "end": 4048.15,
+      "evidence_ids": [
+        "6348c51cf719fa6fae571fc1",
+        "6908ffadeb10ea5540eade74",
+        "ef21917c6c247f5f7271adc1",
+        "f6803c571c264214e39cf709",
+        "adaadb8b88402bc87ed7e868"
+      ],
+      "id": "s25-slice-borrow-rules-qualification",
+      "inferred": false,
+      "kind": "qualification",
+      "materiality": "core",
+      "modalities": [
+        "speech"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 4036.15,
+      "summary": "Because a slice borrows its source text, borrow-checker rules forbid modifying or moving the String while a slice is in use."
+    },
+    {
+      "confidence": "high",
+      "detail": "Framed as a recurring design question in every Rust project.",
+      "disposition": "included",
+      "end": 4054.31,
+      "evidence_ids": [
+        "0dbd1f878eb037eb759ab8b2",
+        "9971585f254dd1af48689fd8"
+      ],
+      "id": "s25-function-parameter-question",
+      "inferred": false,
+      "kind": "question",
+      "materiality": "supporting",
+      "modalities": [
+        "speech"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 4048.15,
+      "summary": "Which string type should a Rust function accept or return?"
+    },
+    {
+      "confidence": "high",
+      "detail": "Examples shown: fn print_label(code: &str), fn new_parcel(code: String) -> Parcel { Parcel { code } }, and fn label(city: &str) -> String { format!(\"Deliver to {city}\") }.",
+      "disposition": "included",
+      "end": 4085.35,
+      "evidence_ids": [
+        "8a8a9ad0e1d571f8e65a4dba",
+        "323036f388c0753b29e0d69b",
+        "859540a7945afaccd352ab94",
+        "0a14f909cca0a885258962cf",
+        "4286de4d096cfe12edbd6ac2",
+        "822f9a925008b1faed149365",
+        "0877e5c3d7d320e05c54cf55",
+        "e94e1fe9f0a22b19e1bb9ac7",
+        "30933698e1b10180a4ae9956"
+      ],
+      "id": "s25-function-string-parameter-rule",
+      "inferred": false,
+      "kind": "recommendation",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 4054.31,
+      "summary": "Accept &str when only reading text, accept String when storing/owning it, and return String when constructing new text."
+    },
+    {
+      "confidence": "high",
+      "detail": "On-screen example calls print_label(\"CXBP-1042-NY\") and print_label(&code) where code is a String.",
+      "disposition": "included",
+      "end": 4073.75,
+      "evidence_ids": [
+        "323036f388c0753b29e0d69b",
+        "dc0f601b3c584710b67a87bc",
+        "8f7ffd9717ac4bb190bd5ccd",
+        "d23489fbdd7ad9e3fd3eee2f",
+        "51f34ce6fa537e18b94b7f41",
+        "1a03ab59a17a1f23e0541452",
+        "b937a5f42cf1606e7fa41fcb",
+        "e94e1fe9f0a22b19e1bb9ac7"
+      ],
+      "id": "s25-str-vs-ref-string-reason",
+      "inferred": false,
+      "kind": "reason",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 4056.23,
+      "summary": "An &str parameter accepts both string literals and &String (via automatic slice conversion), whereas &String rejects literals."
+    },
+    {
+      "confidence": "high",
+      "detail": "Code: fn total(weights: &[u32]) -> u32 { weights.iter().sum() } called on 5-element array shelf, 2-element array cart, and vec! van. Speech also notes &shelf[1..3] views slots 1 and 2 as &[u32].",
+      "disposition": "included",
+      "end": 4110.87,
+      "evidence_ids": [
+        "b3e6b2590ee44e44d1b0d3c7",
+        "3a70b499b9fb6fe599f744d3",
+        "eca8188b0f6bbf678810579d",
+        "3736956266bbf049525a6fe3",
+        "10675f122460877cc46af0ea",
+        "b3cdc0fe544df83a96979a42",
+        "24f31cec19af30f2b4b44433",
+        "b20dc8b7407657391b2f34b6",
+        "ee9e854d4ee55ac961a17112",
+        "02fe47d61002bcdd3e52f997"
+      ],
+      "id": "s25-array-vec-slice-generalization",
+      "inferred": false,
+      "kind": "definition",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 4085.35,
+      "summary": "Slices (&[T]) also work on arrays and Vec<T>, enabling one function to read sequences of any length without taking ownership or mutating."
+    },
+    {
+      "confidence": "high",
+      "disposition": "included",
+      "end": 4118.63,
+      "evidence_ids": [
+        "d9eae67f1a217ba5e32ea1dd",
+        "6a368b07f9e81c4c68ee7252",
+        "2710b0a57b7564532e2854b8"
+      ],
+      "id": "s25-slice-bounds-panic-warning",
+      "inferred": false,
+      "kind": "warning",
+      "materiality": "core",
+      "modalities": [
+        "speech"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 4110.87,
+      "summary": "Slices check bounds at runtime; requesting a range past the end panics just like out-of-bounds array indexing."
+    },
+    {
+      "confidence": "high",
+      "detail": "Transition visual contrasts ASCII CXBP-1042-NY (1 byte per char) with \"Café\" where 'é' spans multiple bytes.",
+      "disposition": "included",
+      "end": 4132.87,
+      "evidence_ids": [
+        "033c160ceb672f376dec2d66",
+        "b21c221b75e218b154b6b9a2",
+        "559f89b19658bd61ac7202a5",
+        "862c38015666bf8bd226b720",
+        "b96df31ea813e78c340ffe09"
+      ],
+      "id": "s25-byte-vs-letter-qualification",
+      "inferred": false,
+      "kind": "qualification",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 4123.35,
+      "summary": "Byte-based slicing works safely for ASCII tracking codes, but for general text, bytes and letters are not always one-to-one."
+    },
+    {
+      "confidence": "high",
+      "detail": "ASCII letters/digits take 1 byte, 'ü' (in Zürich) takes 2 bytes, many Chinese/Japanese characters take 3 bytes, and emojis (such as a parcel box) take 4 bytes.",
+      "disposition": "included",
+      "end": 4165.03,
+      "evidence_ids": [
+        "aadb2a3d9ef1a5a67ac3018a",
+        "64f37f32afb201cfa0802f81",
+        "6b5ba3bc678c6dcddc4f8e82",
+        "5e055db718874e6249cd0ee9",
+        "0af2432a2c1d73861945c38e",
+        "a5d9761076837f0d167fe52b",
+        "59d8733c8cc1c5b67165035c",
+        "903b1a6dbe1469af5ab15ed0",
+        "301814dd99ef33957f3677cb",
+        "41c9abedda53c9610de1edf1",
+        "73be47032c20ce1e02528fab",
+        "39bd7bfd18244273b59af461",
+        "991e40dfd54d5cb5da70d794",
+        "747881a52ec511d2cc682d3f"
+      ],
+      "id": "s26-utf8-encoding-definition",
+      "inferred": false,
+      "kind": "definition",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 4132.87,
+      "summary": "Rust stores all text as UTF-8, encoding each character in 1 to 4 bytes across almost every writing system."
+    },
+    {
+      "confidence": "high",
+      "detail": "Code & diagram for let city = \"Zürich\"; show city.len() == 7 (bytes 5A, C3 BC, 72, 69, 63, 68) while city.chars().count() == 6.",
+      "disposition": "included",
+      "end": 4183.03,
+      "evidence_ids": [
+        "bfb49e7e52f48c97c02971ac",
+        "ecf81e46270b239b0d87fefc",
+        "46918e7ea5765d211f601633",
+        "07dcda335e34375ba8d4076f",
+        "da9a379abbc4d4a3f4546aad",
+        "bd52b62b18c8e8af043293d6",
+        "24604ec963b268165d6e6075",
+        "7d6e9e8ec3d37a71d6d81351"
+      ],
+      "id": "s26-len-vs-chars-count-distinction",
+      "inferred": false,
+      "kind": "distinction",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 4165.03,
+      "summary": ".len() counts UTF-8 bytes rather than characters; use .chars().count() to count Unicode characters."
+    },
+    {
+      "confidence": "high",
+      "detail": "For most general tasks, .chars() is sufficient; specialized crates handle grapheme-cluster editing.",
+      "disposition": "included",
+      "end": 4200.31,
+      "evidence_ids": [
+        "3fba9fc40972133233db0775",
+        "16c6f585433019ad4775f402",
+        "00e4d92ec3e9d0c399e2fd1e",
+        "1d427f24f5f0b248beb525a4",
+        "b3bcf4d6d9260457016b0639",
+        "393e5c1257359f71be443cb5",
+        "88538a1bb3b8a3d70854dd76",
+        "fb5c827c2f45078f5c5c7587"
+      ],
+      "id": "s26-chars-vs-grapheme-qualification",
+      "inferred": false,
+      "kind": "qualification",
+      "materiality": "supporting",
+      "modalities": [
+        "speech"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 4183.03,
+      "summary": "Even .chars() may differ from user-perceived letters because some symbols (flags, joined accented letters) combine multiple Unicode characters; use a crate when editing text letter-by-letter."
+    },
+    {
+      "confidence": "high",
+      "detail": "On-screen code highlights invalid `let first = city[0];` on `let city = \"Zürich\";`.",
+      "disposition": "included",
+      "end": 4211.91,
+      "evidence_ids": [
+        "45e1275e21034e9addefd867",
+        "99caa5a721f8ba50f63e6e23",
+        "cd6dde3dfd1011eef912ccb6",
+        "4722cfa6334ebd00dcb4723f",
+        "7c5e6a8f80e4a774513644aa",
+        "6be389d53fc806c2b8b49360"
+      ],
+      "id": "s26-no-string-indexing-reason",
+      "inferred": false,
+      "kind": "reason",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 4200.31,
+      "summary": "Rust disallows indexing strings with city[0] because a single byte might be only part of a multi-byte character, forcing you to explicitly choose bytes or chars."
+    },
+    {
+      "confidence": "high",
+      "detail": "Example: &city[0..2] on \"Zürich\" cuts between byte 1 (C3) and byte 2 (BC) of 'ü' (bytes 1..3), causing a panic that reports the byte index, character, and its byte span.",
+      "disposition": "included",
+      "end": 4237.99,
+      "evidence_ids": [
+        "ddcb872459a2ea9552d40cc4",
+        "5805c854c746c76d0afdeae4",
+        "fe36adaeec478d54ef49342a",
+        "af9063fc20b7266d9234c749",
+        "f47571593c1f7a05a47aa989",
+        "1af5a41659192c3ca6beef6c",
+        "b79cf00776b2f922e25ee986",
+        "ff76f344b01a1cbd78785db5",
+        "7f6cd10b58137d943a9cbf37",
+        "f519bb1eecb32716d51ef062",
+        "8a350625e8e79e4bc8f5ec76",
+        "d2e91a74d98cdf8490f1174c"
+      ],
+      "id": "s26-mid-char-slice-panic-warning",
+      "inferred": false,
+      "kind": "warning",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 4211.91,
+      "summary": "Byte slicing inside a multi-byte UTF-8 character panics at runtime with 'byte index N is not a char boundary'."
+    },
+    {
+      "confidence": "high",
+      "detail": "Autocomplete visual lists trim, to_uppercase, starts_with, contains, split, and parse.",
+      "disposition": "included",
+      "end": 4250.31,
+      "evidence_ids": [
+        "bfba3215cee73b5063a79f4a",
+        "a3758c8ee07da9f76a912418",
+        "4b284fa5fbf5d965f3ca844c",
+        "f0ce90024706f974ffc529ec"
+      ],
+      "id": "s26-char-safe-methods-recommendation",
+      "inferred": false,
+      "kind": "recommendation",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 4241.51,
+      "summary": "For everyday text handling, prefer high-level string methods that work on characters/patterns rather than manual byte slicing."
+    },
+    {
+      "confidence": "high",
+      "detail": "Code: let typed = \" cxb-48213-ny \\n\"; let code = typed.trim().to_uppercase(); for part in code.split('-') { println!(\"{part}\"); }. trim strips spaces/newlines returning a slice without copying; starts_with/contains return bool; split('-') yields each segment; parse turns the middle segment into u32.",
+      "disposition": "included",
+      "end": 4285.19,
+      "evidence_ids": [
+        "7c5a24175c62c6ba409433d0",
+        "b08f35bcdb6c2294c3924f99",
+        "612a85656af020ad0923e8c1",
+        "8517b10bb672bbdc11371062",
+        "1e4c2df70e632849d99ea95f",
+        "d8b750c759e28c0e68148479",
+        "14ede716d89faf7bc5bed006",
+        "bdfb2998e7f15dfdc05cb3ec",
+        "dc8b79e697d228a8c0952058",
+        "b004fd70e32485fd36cf7310",
+        "659616ffba6e46d3f0e58ed4",
+        "5b3ebf1b12d95528e7b096db",
+        "f0ce90024706f974ffc529ec",
+        "c07234041975f7dffadcef2b"
+      ],
+      "id": "s26-trim-check-split-parse-example",
+      "inferred": false,
+      "kind": "example",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 4250.31,
+      "summary": "Standard methods clean, inspect, split, and parse tracking codes: .trim(), .starts_with(), .contains(), .split('-'), and .parse()."
+    },
+    {
+      "confidence": "high",
+      "detail": "Code: let depot = \"NY\"; let number = 48213; let label = format!(\"{depot} depot, parcel {number}\"); println!(\"{label}\"); prints \"NY depot, parcel 48213\".",
+      "disposition": "included",
+      "end": 4296.71,
+      "evidence_ids": [
+        "a2132dcc29e3b46c87d920ef",
+        "27dfdf4b5b6392568a9bb1f8",
+        "0e65015526a9aa1d15a65cdd",
+        "2e39a04e30396d097b6f3cea",
+        "72763095be62c2cbf4197ce5",
+        "89e2e695d2f9c4459615db43",
+        "11ebfb5e26d5952e45ff0641"
+      ],
+      "id": "s26-to-uppercase-and-format-example",
+      "inferred": false,
+      "kind": "example",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 4259.91,
+      "summary": ".to_uppercase() and format! construct new owned String values."
+    },
+    {
+      "confidence": "high",
+      "disposition": "included",
+      "end": 4316.79,
+      "evidence_ids": [
+        "77933d54c99137d042061fa2",
+        "c065e927906b176143682fa5",
+        "6d73b7146dcb428b4f26935c",
+        "a45f824c7a2d32112ff4ba99",
+        "b1e4333a18224c2d258946c5",
+        "742201ad70ed798aecba1cd9",
+        "d3c1db871166184a9fb27228",
+        "65a87e00cac14037336214ff"
+      ],
+      "id": "s26-methods-slice-vs-string-distinction",
+      "inferred": false,
+      "kind": "distinction",
+      "materiality": "core",
+      "modalities": [
+        "speech"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 4296.71,
+      "summary": "String methods mirror the &str vs String split: view-only operations (trim, split) return slices, while text-building operations (to_uppercase, format!) return an owned String."
+    },
+    {
+      "confidence": "high",
+      "detail": "Visual shows price_for(weight: u32) -> u32 under Stack & Heap step.",
+      "disposition": "context-only",
+      "disposition_reason": "Recap of earlier Module 3 lectures retained for continuity context.",
+      "end": 4334.47,
+      "evidence_ids": [
+        "d9b9070be31f9ebe3f7bd07e",
+        "810477cec0d16067dc65008f",
+        "d291b0b7da9d2713b83466b5",
+        "6acd9c85d70cc18eaf083332",
+        "d8860b55f81814ba75ba9b06",
+        "98a36952d7e84de968bad861",
+        "e4a9a6a4a87e0baee77a0d15"
+      ],
+      "id": "s27-recap-stack-heap",
+      "inferred": false,
+      "kind": "claim",
+      "materiality": "contextual",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 4319.83,
+      "summary": "Recap: The stack holds fixed-size values in per-call frames freed on return, while the heap holds growable data whose blocks must be explicitly returned."
+    },
+    {
+      "confidence": "high",
+      "detail": "Visual shows load_van(sorted) followed by println!(\"{sorted}\") triggering error[E0382]: borrow of moved value: `sorted`.",
+      "disposition": "context-only",
+      "disposition_reason": "Recap of earlier Module 3 lectures retained for continuity context.",
+      "end": 4353.51,
+      "evidence_ids": [
+        "e0faddd911460d44cdae7586",
+        "a91daa4a56275aa519529140",
+        "ef852f1780c552d8f8f780cd",
+        "33a2316436009f6072e4df98",
+        "109ab03ee1e485f3854ec5c9",
+        "dfabe33d8e74567939120db7",
+        "bb2696831b4903d703d30d0b",
+        "e780730964cef3dc30f7a797",
+        "d03723e2337c38d7b55a6b92"
+      ],
+      "id": "s27-recap-ownership-move-copy-clone",
+      "inferred": false,
+      "kind": "claim",
+      "materiality": "contextual",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 4334.47,
+      "summary": "Recap: Every value has one owner and is dropped at scope end; Strings move on assignment/call (E0382 if reused), numbers copy, and .clone() deep-copies."
+    },
+    {
+      "confidence": "high",
+      "detail": "Visual shows weights, log (File), and code (String) dropped in reverse order at closing brace.",
+      "disposition": "context-only",
+      "disposition_reason": "Recap of earlier Module 3 lectures retained for continuity context.",
+      "end": 4380.07,
+      "evidence_ids": [
+        "17d3b1864df466a0eab945e1",
+        "0395d9dfafaa4fab8be912ff",
+        "73be628a9993143913abc17e",
+        "3e5def73ac54815deb9b51bf",
+        "afd16412cf1bf0700f5a458a",
+        "959e80d6345623d47e129438",
+        "b12c359ee909faa06124b872",
+        "1fe674c88f96740a6d4488f6",
+        "0aa8da04a23f2d7064ff6527",
+        "c3f541d0489ad801a3bb013a",
+        "ebdf8e25fe1357ebaf02e373"
+      ],
+      "id": "s27-recap-borrowing-drop-strings",
+      "inferred": false,
+      "kind": "claim",
+      "materiality": "contextual",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "start": 4353.51,
+      "summary": "Recap: Borrowing enforces many readers or one writer at compile time, Drop frees resources in reverse order, String owns text, &str views it, and .len() counts bytes."
+    },
+    {
+      "confidence": "high",
+      "detail": "Every layer of CXB Parcels relies on ownership and borrowing: each value (`rec`) has one owner, can be borrowed multiple times for reading or once mutably (`&mut rec`), and is freed when its owner leaves scope. These compile-time rules eliminate whole classes of bugs before tests run without runtime GC overhead.",
+      "disposition": "included",
+      "end": 16356.309,
+      "evidence_ids": [
+        "89daad63f91d51e0666f4bf9",
+        "80d7805610ed2682cf194031",
+        "af4a495a49cd8155ac576ae3",
+        "c6f8e6bd955e1239b164955d",
+        "097b1aea20a6a51a3bdf7ff2",
+        "61418a92000b81107bb78299",
+        "4982d71eb29339124a305943",
+        "8acf105191947fcee226c3c4",
+        "596d3598055f6933fb04e91e"
+      ],
+      "id": "u-96-02",
+      "inferred": false,
+      "kind": "reason",
+      "materiality": "core",
+      "modalities": [
+        "speech",
+        "visual"
+      ],
+      "source_id": "youtube-7eInvwz7m7U",
+      "speaker": "Course Narrator",
+      "start": 16336.389,
+      "summary": "Module 3's ownership and borrowing rules—one owner per value, many shared borrows or one mutable borrow, freed on owner drop—underpin Rust's garbage-collector-free speed and compile-time bug prevention."
+    }
+  ],
+  "sources": [
+    {
+      "coverage": "complete",
+      "id": "youtube-7eInvwz7m7U",
+      "title": "RUST Full Course in 4 Hours [FREE]",
+      "url": "https://www.youtube.com/watch?v=7eInvwz7m7U"
+    }
+  ]
+}

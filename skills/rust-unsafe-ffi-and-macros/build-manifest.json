@@ -1,0 +1,73 @@
+{
+  "artifact_language": "English",
+  "build_id": "v2s-64ef44f28144773b6eeb",
+  "curriculum": {
+    "selected_kind": "thematic",
+    "selected_path_id": "thematic-safety-ffi-macros-pipeline"
+  },
+  "edition_lineage": null,
+  "generator": {
+    "name": "video-to-skill",
+    "renderer_contract_version": 3,
+    "version": "0.1.0"
+  },
+  "managed_files": {
+    "SKILL.md": {
+      "sha256": "1167119fefbba1f6fbf98cf0fb4cb40ba4267bc7cdcc469f11ac4370f94f2976"
+    },
+    "provenance.json": {
+      "sha256": "f30f9c1270ef6f98cab81677b5bc0ea365dbcabae0b567d281bcfe9fd823c1a6"
+    },
+    "references/01-unsafe-and-miri.md": {
+      "artifact_id": "learn-unsafe-and-miri",
+      "sha256": "79dc5651e77a294103dacbced68aa094086d1f7fc0030f898dac9c4cd515c31f"
+    },
+    "references/02-safe-c-ffi-wrappers.md": {
+      "artifact_id": "learn-safe-c-ffi-wrappers",
+      "sha256": "aa16da5befc0c71606c95272aa7b7a4aadda007b8d6a61297eba89c9a1c5e688"
+    },
+    "references/03-macros-and-tokens.md": {
+      "artifact_id": "learn-macros-and-tokens",
+      "sha256": "9f56016baac52be46d40b06324e83e5b110675f786086a554c1cd67601d4a445"
+    },
+    "references/04-rustc-pipeline-and-zero-cost.md": {
+      "artifact_id": "learn-rustc-pipeline-and-zero-cost",
+      "sha256": "8f7c92cadd6ffe24ba4e477181700d8b7f0b7aa2933e54c335bdd4162c9021c9"
+    },
+    "references/05-apply-playbook.md": {
+      "artifact_id": "apply-ffi-unsafe-macros-playbook",
+      "sha256": "8a9dd725d4c154e4ecd6336789cee3fe43f63175b3ff9b08b84c6c4092bde4b4"
+    },
+    "references/06-practice-drills.md": {
+      "artifact_id": "practice-drills-and-capstone",
+      "sha256": "9535c79ae105b36a70635546326579b123d3ea35570c567dafbcf1fd97e5b3d4"
+    },
+    "references/07-practice-solutions-rubric.md": {
+      "artifact_id": "practice-solutions-and-rubric",
+      "sha256": "1d3e094096e19dcc96c64b9aa2ece915213b505b219d4bbb9b1b90b35ba908dd"
+    },
+    "references/08-quick-reference-and-decisions.md": {
+      "artifact_id": "reference-quick-guide-and-decisions",
+      "sha256": "b509610c5a97f72435eb0c2f89d4360e54b2afe19c339ed7afdb139a63330483"
+    },
+    "references/09-source-faithful-track.md": {
+      "artifact_id": "track-source-faithful-module-12",
+      "sha256": "5fdd236eb82a67a40cef7c450e35d744dba388549b190b81634940724f40129a"
+    },
+    "references/10-application-first-track.md": {
+      "artifact_id": "track-application-first-workshop",
+      "sha256": "800838c1fb3dfeaf41eddd53012e59ef45834042c3d33694a9a1f59ce470dcc6"
+    },
+    "source-map.md": {
+      "sha256": "de6828960bf2c105e38c495143d9d24c26dba5aacdbfd2cbed52d79788c3909b"
+    },
+    "sources.md": {
+      "sha256": "88629f08209e1cd5eaeff70c5441ccb7456a28abfe27bddd50f1314c530c1722"
+    }
+  },
+  "parent_build_id": null,
+  "schema_version": 2,
+  "semantic_map_digest": "37140b61457789808c67fd70",
+  "source_snapshot_digest": "4cb4b12292e0e35b4643a63d",
+  "workspace_snapshot_digest": "74ec76a5c95128a97914a266"
+}

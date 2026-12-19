@@ -1,0 +1,112 @@
+{
+  "artifact_language": "English",
+  "build_id": "v2s-3c18dc248b9cf68dadd6",
+  "curriculum": {
+    "selected_kind": "thematic",
+    "selected_path_id": "thematic-measure-ship-evaluate"
+  },
+  "edition_lineage": null,
+  "generator": {
+    "name": "video-to-skill",
+    "renderer_contract_version": 3,
+    "version": "0.1.0"
+  },
+  "managed_files": {
+    "SKILL.md": {
+      "sha256": "7065cdaa100e43d2f5f1696aaab7ccfa33e87558c1cb6ee043d4b2acb6cdad70"
+    },
+    "assets/one-library-three-places.png": {
+      "sha256": "6982865957e6d239bc4ae09cea6240fc515f4900b4c96bffb532eef2f879dcd2"
+    },
+    "chapters/01-profiling-and-hotspots.md": {
+      "artifact_id": "ch01-profiling-and-hotspots",
+      "sha256": "56210d864504043d9cec7f05728b1064b54cddd7705af9118c4d4a098cb7dfbc"
+    },
+    "chapters/02-release-profile-tuning.md": {
+      "artifact_id": "ch02-release-profile-tuning",
+      "sha256": "b14315516006279f5c327c2fdf8f829fa81969cb2b417718447e42df17de9c8f"
+    },
+    "chapters/03-criterion-and-rayon.md": {
+      "artifact_id": "ch03-criterion-and-rayon",
+      "sha256": "3406f1ecc82b0548d74bc2474b6f1395b5036b7e9d06cd076b3ac01c2b043c13"
+    },
+    "chapters/04-static-musl-and-containers.md": {
+      "artifact_id": "ch04-static-musl-and-containers",
+      "sha256": "65ac12a1bd25efb237d6592175b8a8f1a524b90a589e288adc25ef0371dba92c"
+    },
+    "chapters/05-wasm-wasi-and-no-std.md": {
+      "artifact_id": "ch05-wasm-wasi-and-no-std",
+      "sha256": "52f981c06b419869163e5977d41ec8a5ba750fc9afb2196d692aca7d656f72dd"
+    },
+    "chapters/06-python-bindings-with-pyo3.md": {
+      "artifact_id": "ch06-python-bindings-with-pyo3",
+      "sha256": "10edd23138238e82293a7865bb58b42aaf4cb13f2020be5d3061839a5fb51242"
+    },
+    "chapters/07-rust-adoption-criteria.md": {
+      "artifact_id": "ch07-rust-adoption-criteria",
+      "sha256": "4833407b0dc1b073d41c5b17ba6b369f4aa74a71b9dfd94b0dd47dcfdb128126"
+    },
+    "chapters/08-cxb-parcels-synthesis.md": {
+      "artifact_id": "ch08-cxb-parcels-synthesis",
+      "sha256": "97b63391e65e90eab2eab06e88d769f2f9a88308aa1f690728852972df670465"
+    },
+    "exercises/performance-and-multi-target.md": {
+      "artifact_id": "ex-performance-and-multi-target",
+      "sha256": "bd67a25e3e5399656f2185433732ee156d073783bf8a4bb34eb5413d4178d435"
+    },
+    "learning-path.md": {
+      "artifact_id": "learning-path",
+      "sha256": "2afa9d9975cd635acb2efa8917fb8401d1d182b0fa8b20b4cbd8c16d349c69ea"
+    },
+    "playbooks/cross-target-core-and-pyo3.md": {
+      "artifact_id": "pb-cross-target-core-and-pyo3",
+      "sha256": "960c563bb7ee7c03b2c542da987fd65572ab22174bd402154fcf5a9009af15b1"
+    },
+    "playbooks/profiling-and-release-tuning.md": {
+      "artifact_id": "pb-profiling-and-release-tuning",
+      "sha256": "9b69a9e25e560fcd3c93538d55854e93b38e13a0e0799c859bc7077e81576cde"
+    },
+    "playbooks/rust-adoption-trial.md": {
+      "artifact_id": "pb-rust-adoption-trial",
+      "sha256": "068c81f37b3a6069cfe92d6097cca5f41cd90631374f0143d2f0cb1077957efa"
+    },
+    "playbooks/static-musl-containers.md": {
+      "artifact_id": "pb-static-musl-containers",
+      "sha256": "aba8a05abcde455343b963caf7ecf7402a4d43930c8392a842b8a46d7db95c09"
+    },
+    "provenance.json": {
+      "sha256": "444dd39acf5774e8fce3c893737eaa9427b8945939f34dddf2c357501d74ede5"
+    },
+    "reference/performance-workflow-recap.md": {
+      "artifact_id": "recap-performance-workflow",
+      "sha256": "81d7e0a63d0a701f9d338e1f10e5bd602ce98c4bca5d918ada6d4b48df6b2ba8"
+    },
+    "reference/post-course-next-steps.md": {
+      "artifact_id": "next-steps",
+      "sha256": "a475d3c74c57b9b92e065fc7c63f7409fc6fb047996d5ef1bac4019e46a29b5a"
+    },
+    "reference/release-targets-and-limits.md": {
+      "artifact_id": "ref-release-targets-and-limits",
+      "sha256": "77336dfb65beabbe727eece7e6d3291e848e94d4dc60698da9898bca12da3153"
+    },
+    "reference/shipping-and-adoption-recap.md": {
+      "artifact_id": "recap-shipping-and-adoption",
+      "sha256": "e2127602ab19b59adc921b67b913221ac9fe9f3ac8508b4bc4aae6dffe846d9d"
+    },
+    "solutions/performance-and-multi-target.md": {
+      "artifact_id": "sol-performance-and-multi-target",
+      "sha256": "12f7372e4936e032927f8713c3b51484201137b5362d858507f66a78500e6caa"
+    },
+    "source-map.md": {
+      "sha256": "f985d0431aebe80590301c85c51acf7dec947352997e7dcf68cc1b2439a51728"
+    },
+    "sources.md": {
+      "sha256": "f92e6001301cebd913319f49e56207172b38cfced1a3e7fe2ce8dc0baf614155"
+    }
+  },
+  "parent_build_id": null,
+  "schema_version": 2,
+  "semantic_map_digest": "cc9c47c872aaa3323c8ff488",
+  "source_snapshot_digest": "4cb4b12292e0e35b4643a63d",
+  "workspace_snapshot_digest": "74ec76a5c95128a97914a266"
+}
